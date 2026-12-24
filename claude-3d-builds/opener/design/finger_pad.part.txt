@@ -1,0 +1,9 @@
+partdown 2
+part "指のすべり止め" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  made by print
+  color "#3a4044"
+  sketch plan on xy(1) { s = (circle(r: 37.1, center: [-24.46768, 56.96782]) - circle(r: 34.05, center: [-24.46768, 56.96782])) & turn(rect(20, 11, center: [30.76737, 0]), 123 deg) }
+  pad = extrude(plan, 44)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

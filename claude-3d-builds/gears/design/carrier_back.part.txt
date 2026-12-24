@@ -1,0 +1,14 @@
+partdown 2
+part "うで（うしろ）" {
+  material "PLA"
+  made by print
+  color "#d9483b"
+  // With the long sleeve that turns in the bearing of the board.
+  sketch plan on xy(4.5) { s = round(circle(r: 30) + spin(slot(from: [0, 0], to: [0, 60.0], width: 26), count: 3), 12) - spin(circle(d: 8, center: [0, 60.0]), count: 3) - circle(d: 12.3) }
+  plate = extrude(plan, 6.5)
+  sketch sl_ on xy(-20) { s = circle(d: 25) - circle(d: 12.3) }
+  sleeve = extrude(sl_, 25)
+  sketch fl_ on xy(0.3) { s = circle(d: 30) - circle(d: 12.3) }
+  collar = extrude(fl_, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

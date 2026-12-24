@@ -1,0 +1,9 @@
+partdown 2
+part "ねじりばね" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  bought
+  designation "ねじりばね 内径9.5 線径1.2 mm"
+  color "#b4bac0"
+  coil = tube(along: helix(d: 11.4, pitch: 1.5, turns: 3), d: 1.2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "ぜんまいのねじ巻き" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  // Two open wings, like the key of an old toy.
+  sketch wings_ on yz(-1.4) {
+    wing = circle(d: 19, center: [10.5, 13]) - circle(d: 9.5, center: [10.5, 13])
+    outline = round(wing + mirror(wing, across: y) + rect(5, 15, center: [0, 9]), 1.2)
+  }
+  wings = extrude(wings_, 2.8)
+  sketch hub_ on xy { hub = circle(d: 8) }
+  hub = extrude(hub_, 6)
+  bore = hole(hub.start, at: [[0, 0]], d: 5, depth: 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

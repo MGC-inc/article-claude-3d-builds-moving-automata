@@ -1,0 +1,15 @@
+partdown 2
+part "クランクピン" {
+  material "1018 steel"
+  bought
+  designation "鋼の丸棒 直径3 × {l} mm"
+  color "#a9adb3"
+  param l: length = 21
+  sketch plan on xy { rod = circle(d: 3) }
+  rod = extrude(plan, l)
+  frame jf = place(origin: [0, 0, 10.8], z: [0, 0, 1], x: [1, 0, 0])
+  frame kf = place(origin: [0, 0, 3.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame jr = place(origin: [0, 0, 10.2], z: [0, 0, -1], x: [1, 0, 0])
+  frame kr = place(origin: [0, 0, 17.4], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

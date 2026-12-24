@@ -1,0 +1,9 @@
+partdown 2
+part "つめの軸" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  sketch side on xz { half = polygon([[0, -4], [1, -4], [1, 3.6], [1.9, 3.6], [1.5, 4.4], [0, 4.4]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,28 @@
+partdown 2
+part "首と頭" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by carve
+  color "#7a4e33"
+  // Carved. Local x is the way that the creature looks backward, y up, z out along the body.
+  sketch hub_plan on xy { outline = round(circle(d: 17) + circle(d: 10, center: [26, 0]) + stroke([0, 0], line([26, 0]), width: 6), 2) }
+  hub = extrude(hub_plan, 5)
+  carved = sculpt([
+    limb([[0, 3, 2.5], [0, 22, 10], [3, 52, 27], [1, 84, 41], [-10, 108, 47], [-30, 118, 48]], d: [[17, 15, 8], [17, 15, 14], 15, 12.5, 11, 13]),
+    group([
+      ball([0, 0, 0], d: [31, 21, 19]),
+      limb([[-7, -1, 0], [-27, -5, 0], [-47, -10, 0]], d: [[18, 17, 16], [13, 11, 11], [7, 4.5, 5]]),
+      limb([[-20, 4, 0], [-9, 8.5, 5.5], [4, 9.5, 6.5]], d: [2.5, 4.5, 3], blend: 2.5),
+      limb([[-20, 4, 0], [-9, 8.5, -5.5], [4, 9.5, -6.5]], d: [2.5, 4.5, 3], blend: 2.5),
+      limb([[7, 6, 5], [23, 17, 9], [44, 21, 12]], d: [7, [6.5, 8, 4], 1.8], blend: 2.5),
+      limb([[7, 6, -5], [23, 17, -9], [44, 21, -12]], d: [7, [6.5, 8, 4], 1.8], blend: 2.5)
+    ], at: [-34, 119, 48], turn: [0, 0, 6 deg], blend: 5)
+  ], blend: 6, detail: 0.7)
+  sketch socket_a on xy(56) { s = circle(d: 5.1, center: [-43.28519, 121.24171]) }
+  sockets = cut(socket_a, depth: 46, both: true)
+  sketch back on xy { all = rect(400, 400) }
+  flat = cut(back, depth: 40)
+  sketch bores on xy(-1) { b = circle(d: 5.2) + circle(d: 3.2, center: [26, 0]) }
+  bore = cut(bores, depth: 24, from: -24)
+  frame lever = place(origin: [26, 0, -3.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "ゴムの輪" {
+  material "Rubber" (density: 0.0012 g/mm3)
+  bought
+  designation "Oリング 内径21 × 太さ2.4 mm"
+  color "#3a3431"
+  sketch side on xz { c = circle(d: 2.4, center: [11.8, 3]) }
+  ring_ = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

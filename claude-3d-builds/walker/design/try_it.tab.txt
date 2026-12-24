@@ -1,0 +1,1551 @@
+{
+ "title": "Try it",
+ "about": "おもりを持ち上げて歩かせる",
+ "show": "world",
+ "format": "2.126",
+ "physics": 6,
+ "result": "simulated",
+ "place": {
+  "like": "dining_table",
+  "edge": -700,
+  "wall": 500
+ },
+ "joints": {
+  "crank": {
+   "damping": "0.0003 N·m·s/deg",
+   "friction": "0.008 N·m"
+  },
+  "click0": {
+   "spring": "0.00002 N·m/deg",
+   "rest": 15,
+   "friction": "0 N·m",
+   "sound": "ratchet"
+  },
+  "click1": {
+   "spring": "0.00002 N·m/deg",
+   "rest": 15,
+   "friction": "0 N·m",
+   "sound": "ratchet"
+  },
+  "drum": {
+   "friction": "0.002 N·m",
+   "start": -388.3,
+   "sound": "ratchet"
+  }
+ },
+ "camera": {
+  "from": [
+   32,
+   9
+  ],
+  "at": [
+   0,
+   -150,
+   70
+  ],
+  "span": 820
+ },
+ "grips": {
+  "weight": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    -1
+   ]
+  }
+ },
+ "design": {
+  "standIns": {
+   "spine": [
+    {
+     "box": [
+      346.4,
+      6,
+      24
+     ],
+     "at": [
+      0,
+      0,
+      118
+     ]
+    }
+   ],
+   "rib_r0": [],
+   "rib_l0": [],
+   "rib_r1": [],
+   "rib_l1": [],
+   "rib_r2": [],
+   "rib_l2": [],
+   "rail_rf": [],
+   "spacer_rf00": [],
+   "spacer_rf01": [],
+   "spacer_rf02": [],
+   "spacer_rf03": [],
+   "spacer_rf10": [],
+   "spacer_rf11": [],
+   "spacer_rf12": [],
+   "spacer_rf13": [],
+   "rail_rb": [],
+   "spacer_rb00": [],
+   "spacer_rb01": [],
+   "spacer_rb02": [],
+   "spacer_rb03": [],
+   "spacer_rb10": [],
+   "spacer_rb11": [],
+   "spacer_rb12": [],
+   "spacer_rb13": [],
+   "dowel_rf": [],
+   "dowel_rb": [],
+   "rail_lf": [],
+   "spacer_lf00": [],
+   "spacer_lf01": [],
+   "spacer_lf02": [],
+   "spacer_lf03": [],
+   "spacer_lf10": [],
+   "spacer_lf11": [],
+   "spacer_lf12": [],
+   "spacer_lf13": [],
+   "rail_lb": [],
+   "spacer_lb00": [],
+   "spacer_lb01": [],
+   "spacer_lb02": [],
+   "spacer_lb03": [],
+   "spacer_lb10": [],
+   "spacer_lb11": [],
+   "spacer_lb12": [],
+   "spacer_lb13": [],
+   "dowel_lf": [],
+   "dowel_lb": [],
+   "axle": [],
+   "crank_pin0": [],
+   "disc0": [],
+   "crank_pin1": [],
+   "disc1": [],
+   "crank_pin2": [],
+   "disc2": [],
+   "disc2e": [],
+   "crank_pin3": [],
+   "disc3": [],
+   "crank_pin4": [],
+   "disc4": [],
+   "crank_pin5": [],
+   "disc5": [],
+   "disc5e": [],
+   "crank_pin6": [],
+   "disc6": [],
+   "crank_pin7": [],
+   "disc7": [],
+   "crank_pin8": [],
+   "disc8": [],
+   "disc8e": [],
+   "crank_pin9": [],
+   "disc9": [],
+   "crank_pin10": [],
+   "disc10": [],
+   "crank_pin11": [],
+   "disc11": [],
+   "disc11e": [],
+   "journal_r1": [],
+   "journal_l1": [],
+   "journal_end_l": [],
+   "journal_end_r": [],
+   "upper0f": [],
+   "j0f": [],
+   "c0f": [],
+   "f0f": [],
+   "k0f": [],
+   "pin1_0f": [],
+   "pin2_0f": [],
+   "pin4_0f": [],
+   "pin3_0f": [],
+   "upper0b": [],
+   "j0b": [],
+   "c0b": [],
+   "f0b": [],
+   "k0b": [],
+   "pin1_0b": [],
+   "pin2_0b": [],
+   "pin4_0b": [],
+   "pin3_0b": [],
+   "upper1f": [],
+   "j1f": [],
+   "c1f": [],
+   "f1f": [],
+   "k1f": [],
+   "pin1_1f": [],
+   "pin2_1f": [],
+   "pin4_1f": [],
+   "pin3_1f": [],
+   "upper1b": [],
+   "j1b": [],
+   "c1b": [],
+   "f1b": [],
+   "k1b": [],
+   "pin1_1b": [],
+   "pin2_1b": [],
+   "pin4_1b": [],
+   "pin3_1b": [],
+   "upper2f": [],
+   "j2f": [],
+   "c2f": [],
+   "f2f": [],
+   "k2f": [],
+   "pin1_2f": [],
+   "pin2_2f": [],
+   "pin4_2f": [],
+   "pin3_2f": [],
+   "upper2b": [],
+   "j2b": [],
+   "c2b": [],
+   "f2b": [],
+   "k2b": [],
+   "pin1_2b": [],
+   "pin2_2b": [],
+   "pin4_2b": [],
+   "pin3_2b": [],
+   "upper3f": [],
+   "j3f": [],
+   "c3f": [],
+   "f3f": [],
+   "k3f": [],
+   "pin1_3f": [],
+   "pin2_3f": [],
+   "pin4_3f": [],
+   "pin3_3f": [],
+   "upper3b": [],
+   "j3b": [],
+   "c3b": [],
+   "f3b": [],
+   "k3b": [],
+   "pin1_3b": [],
+   "pin2_3b": [],
+   "pin4_3b": [],
+   "pin3_3b": [],
+   "upper4f": [],
+   "j4f": [],
+   "c4f": [],
+   "f4f": [],
+   "k4f": [],
+   "pin1_4f": [],
+   "pin2_4f": [],
+   "pin4_4f": [],
+   "pin3_4f": [],
+   "upper4b": [],
+   "j4b": [],
+   "c4b": [],
+   "f4b": [],
+   "k4b": [],
+   "pin1_4b": [],
+   "pin2_4b": [],
+   "pin4_4b": [],
+   "pin3_4b": [],
+   "upper5f": [],
+   "j5f": [],
+   "c5f": [],
+   "f5f": [],
+   "k5f": [],
+   "pin1_5f": [],
+   "pin2_5f": [],
+   "pin4_5f": [],
+   "pin3_5f": [],
+   "upper5b": [],
+   "j5b": [],
+   "c5b": [],
+   "f5b": [],
+   "k5b": [],
+   "pin1_5b": [],
+   "pin2_5b": [],
+   "pin4_5b": [],
+   "pin3_5b": [],
+   "upper6f": [],
+   "j6f": [],
+   "c6f": [],
+   "f6f": [],
+   "k6f": [],
+   "pin1_6f": [],
+   "pin2_6f": [],
+   "pin4_6f": [],
+   "pin3_6f": [],
+   "upper6b": [],
+   "j6b": [],
+   "c6b": [],
+   "f6b": [],
+   "k6b": [],
+   "pin1_6b": [],
+   "pin2_6b": [],
+   "pin4_6b": [],
+   "pin3_6b": [],
+   "upper7f": [],
+   "j7f": [],
+   "c7f": [],
+   "f7f": [],
+   "k7f": [],
+   "pin1_7f": [],
+   "pin2_7f": [],
+   "pin4_7f": [],
+   "pin3_7f": [],
+   "upper7b": [],
+   "j7b": [],
+   "c7b": [],
+   "f7b": [],
+   "k7b": [],
+   "pin1_7b": [],
+   "pin2_7b": [],
+   "pin4_7b": [],
+   "pin3_7b": [],
+   "upper8f": [],
+   "j8f": [],
+   "c8f": [],
+   "f8f": [],
+   "k8f": [],
+   "pin1_8f": [],
+   "pin2_8f": [],
+   "pin4_8f": [],
+   "pin3_8f": [],
+   "upper8b": [],
+   "j8b": [],
+   "c8b": [],
+   "f8b": [],
+   "k8b": [],
+   "pin1_8b": [],
+   "pin2_8b": [],
+   "pin4_8b": [],
+   "pin3_8b": [],
+   "upper9f": [],
+   "j9f": [],
+   "c9f": [],
+   "f9f": [],
+   "k9f": [],
+   "pin1_9f": [],
+   "pin2_9f": [],
+   "pin4_9f": [],
+   "pin3_9f": [],
+   "upper9b": [],
+   "j9b": [],
+   "c9b": [],
+   "f9b": [],
+   "k9b": [],
+   "pin1_9b": [],
+   "pin2_9b": [],
+   "pin4_9b": [],
+   "pin3_9b": [],
+   "upper10f": [],
+   "j10f": [],
+   "c10f": [],
+   "f10f": [],
+   "k10f": [],
+   "pin1_10f": [],
+   "pin2_10f": [],
+   "pin4_10f": [],
+   "pin3_10f": [],
+   "upper10b": [],
+   "j10b": [],
+   "c10b": [],
+   "f10b": [],
+   "k10b": [],
+   "pin1_10b": [],
+   "pin2_10b": [],
+   "pin4_10b": [],
+   "pin3_10b": [],
+   "upper11f": [],
+   "j11f": [],
+   "c11f": [],
+   "f11f": [],
+   "k11f": [],
+   "pin1_11f": [],
+   "pin2_11f": [],
+   "pin4_11f": [],
+   "pin3_11f": [],
+   "upper11b": [],
+   "j11b": [],
+   "c11b": [],
+   "f11b": [],
+   "k11b": [],
+   "pin1_11b": [],
+   "pin2_11b": [],
+   "pin4_11b": [],
+   "pin3_11b": [],
+   "bevel_crank": [],
+   "arbor1": [],
+   "great": [],
+   "arbor2": [],
+   "pinion24": [],
+   "second": [],
+   "arbor3": [],
+   "pinion30": [],
+   "brake_gear": [],
+   "bevel_small": [],
+   "arbor4": [],
+   "pinion18": [],
+   "brake_disc": [],
+   "tower_in": [],
+   "tower_out": [],
+   "pillar0": [],
+   "pillar1": [],
+   "pillar2": [],
+   "pillar3": [],
+   "post0": [],
+   "post1": [],
+   "magnet_arm": [],
+   "magnet_in": [],
+   "magnet_out": [],
+   "drum_": [],
+   "winder": [],
+   "weight": [],
+   "cord": [],
+   "nod_crank": [],
+   "nod_pin": [],
+   "neck_shaft": [],
+   "nod_rod": [],
+   "neck": [],
+   "eye0": [],
+   "eye1": [],
+   "nod_pin2": [],
+   "tail": [],
+   "foot0f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot0b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot1f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot1b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot2f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot2b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot3f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot3b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot4f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot4b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot5f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot5b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot6f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot6b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot7f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot7b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot8f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot8b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot9f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot9b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot10f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot10b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot11f": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ],
+   "foot11b": [
+    {
+     "cylinder": [
+      8,
+      3
+     ],
+     "at": [
+      -7.747,
+      48.384,
+      1.5
+     ]
+    }
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "spine",
+     -18,
+     -37,
+     139.5
+    ],
+    [
+     "weight",
+     0,
+     0,
+     -40.9
+    ]
+   ],
+   "color": "#8a6a44",
+   "d": 1.2,
+   "stiffness": "0.00001 N/mm"
+  }
+ ],
+ "scenes": [
+  {
+   "title": "巻いて歩かせる",
+   "seconds": 24,
+   "expect": [
+    "design stays upright",
+    "travel of spine over 380 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "cord",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 2.2,
+     "drive": "sink",
+     "to": 0,
+     "grip": "weight",
+     "most": "40 N",
+     "steady": false,
+     "button": "おもりを持ち上げる"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "歩いた距離",
+     "travel": "spine"
+    },
+    {
+     "name": "クランクの回転",
+     "turns": "crank"
+    }
+   ]
+  },
+  {
+   "title": "坂を歩いて下る",
+   "seconds": 28,
+   "expect": [
+    "design stays upright",
+    "travel of spine over 150 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "cord",
+     "opacity": 0
+    }
+   ],
+   "floor": {
+    "z": -95.9
+   },
+   "props": {
+    "slope": {
+     "shapes": [
+      {
+       "box": [
+        560,
+        900,
+        12
+       ],
+       "at": [
+        0,
+        0,
+        -6
+       ],
+       "round": 2
+      }
+     ],
+     "material": "plywood",
+     "at": [
+      0,
+      -60,
+      -35.86
+     ],
+     "turn": [
+      6,
+      0,
+      0
+     ],
+     "fixed": true
+    },
+    "block": {
+     "shapes": [
+      {
+       "box": [
+        440,
+        30,
+        85.92
+       ]
+      }
+     ],
+     "material": "oak",
+     "at": [
+      0,
+      337.80875814730933,
+      -52.940000000000005
+     ],
+     "fixed": true
+    }
+   },
+   "camera": {
+    "from": [
+     62,
+     8
+    ],
+    "at": [
+     0,
+     -60,
+     20
+    ],
+    "span": 900
+   },
+   "design": {
+    "at": [
+     0,
+     198.44,
+     88.23
+    ],
+    "turn": [
+     6,
+     0,
+     0
+    ],
+    "standIns": {
+     "spine": [
+      {
+       "box": [
+        346.4,
+        6,
+        24
+       ],
+       "at": [
+        0,
+        0,
+        118
+       ]
+      }
+     ],
+     "rib_r0": [],
+     "rib_l0": [],
+     "rib_r1": [],
+     "rib_l1": [],
+     "rib_r2": [],
+     "rib_l2": [],
+     "rail_rf": [],
+     "spacer_rf00": [],
+     "spacer_rf01": [],
+     "spacer_rf02": [],
+     "spacer_rf03": [],
+     "spacer_rf10": [],
+     "spacer_rf11": [],
+     "spacer_rf12": [],
+     "spacer_rf13": [],
+     "rail_rb": [],
+     "spacer_rb00": [],
+     "spacer_rb01": [],
+     "spacer_rb02": [],
+     "spacer_rb03": [],
+     "spacer_rb10": [],
+     "spacer_rb11": [],
+     "spacer_rb12": [],
+     "spacer_rb13": [],
+     "dowel_rf": [],
+     "dowel_rb": [],
+     "rail_lf": [],
+     "spacer_lf00": [],
+     "spacer_lf01": [],
+     "spacer_lf02": [],
+     "spacer_lf03": [],
+     "spacer_lf10": [],
+     "spacer_lf11": [],
+     "spacer_lf12": [],
+     "spacer_lf13": [],
+     "rail_lb": [],
+     "spacer_lb00": [],
+     "spacer_lb01": [],
+     "spacer_lb02": [],
+     "spacer_lb03": [],
+     "spacer_lb10": [],
+     "spacer_lb11": [],
+     "spacer_lb12": [],
+     "spacer_lb13": [],
+     "dowel_lf": [],
+     "dowel_lb": [],
+     "axle": [],
+     "crank_pin0": [],
+     "disc0": [],
+     "crank_pin1": [],
+     "disc1": [],
+     "crank_pin2": [],
+     "disc2": [],
+     "disc2e": [],
+     "crank_pin3": [],
+     "disc3": [],
+     "crank_pin4": [],
+     "disc4": [],
+     "crank_pin5": [],
+     "disc5": [],
+     "disc5e": [],
+     "crank_pin6": [],
+     "disc6": [],
+     "crank_pin7": [],
+     "disc7": [],
+     "crank_pin8": [],
+     "disc8": [],
+     "disc8e": [],
+     "crank_pin9": [],
+     "disc9": [],
+     "crank_pin10": [],
+     "disc10": [],
+     "crank_pin11": [],
+     "disc11": [],
+     "disc11e": [],
+     "journal_r1": [],
+     "journal_l1": [],
+     "journal_end_l": [],
+     "journal_end_r": [],
+     "upper0f": [],
+     "j0f": [],
+     "c0f": [],
+     "f0f": [],
+     "k0f": [],
+     "pin1_0f": [],
+     "pin2_0f": [],
+     "pin4_0f": [],
+     "pin3_0f": [],
+     "upper0b": [],
+     "j0b": [],
+     "c0b": [],
+     "f0b": [],
+     "k0b": [],
+     "pin1_0b": [],
+     "pin2_0b": [],
+     "pin4_0b": [],
+     "pin3_0b": [],
+     "upper1f": [],
+     "j1f": [],
+     "c1f": [],
+     "f1f": [],
+     "k1f": [],
+     "pin1_1f": [],
+     "pin2_1f": [],
+     "pin4_1f": [],
+     "pin3_1f": [],
+     "upper1b": [],
+     "j1b": [],
+     "c1b": [],
+     "f1b": [],
+     "k1b": [],
+     "pin1_1b": [],
+     "pin2_1b": [],
+     "pin4_1b": [],
+     "pin3_1b": [],
+     "upper2f": [],
+     "j2f": [],
+     "c2f": [],
+     "f2f": [],
+     "k2f": [],
+     "pin1_2f": [],
+     "pin2_2f": [],
+     "pin4_2f": [],
+     "pin3_2f": [],
+     "upper2b": [],
+     "j2b": [],
+     "c2b": [],
+     "f2b": [],
+     "k2b": [],
+     "pin1_2b": [],
+     "pin2_2b": [],
+     "pin4_2b": [],
+     "pin3_2b": [],
+     "upper3f": [],
+     "j3f": [],
+     "c3f": [],
+     "f3f": [],
+     "k3f": [],
+     "pin1_3f": [],
+     "pin2_3f": [],
+     "pin4_3f": [],
+     "pin3_3f": [],
+     "upper3b": [],
+     "j3b": [],
+     "c3b": [],
+     "f3b": [],
+     "k3b": [],
+     "pin1_3b": [],
+     "pin2_3b": [],
+     "pin4_3b": [],
+     "pin3_3b": [],
+     "upper4f": [],
+     "j4f": [],
+     "c4f": [],
+     "f4f": [],
+     "k4f": [],
+     "pin1_4f": [],
+     "pin2_4f": [],
+     "pin4_4f": [],
+     "pin3_4f": [],
+     "upper4b": [],
+     "j4b": [],
+     "c4b": [],
+     "f4b": [],
+     "k4b": [],
+     "pin1_4b": [],
+     "pin2_4b": [],
+     "pin4_4b": [],
+     "pin3_4b": [],
+     "upper5f": [],
+     "j5f": [],
+     "c5f": [],
+     "f5f": [],
+     "k5f": [],
+     "pin1_5f": [],
+     "pin2_5f": [],
+     "pin4_5f": [],
+     "pin3_5f": [],
+     "upper5b": [],
+     "j5b": [],
+     "c5b": [],
+     "f5b": [],
+     "k5b": [],
+     "pin1_5b": [],
+     "pin2_5b": [],
+     "pin4_5b": [],
+     "pin3_5b": [],
+     "upper6f": [],
+     "j6f": [],
+     "c6f": [],
+     "f6f": [],
+     "k6f": [],
+     "pin1_6f": [],
+     "pin2_6f": [],
+     "pin4_6f": [],
+     "pin3_6f": [],
+     "upper6b": [],
+     "j6b": [],
+     "c6b": [],
+     "f6b": [],
+     "k6b": [],
+     "pin1_6b": [],
+     "pin2_6b": [],
+     "pin4_6b": [],
+     "pin3_6b": [],
+     "upper7f": [],
+     "j7f": [],
+     "c7f": [],
+     "f7f": [],
+     "k7f": [],
+     "pin1_7f": [],
+     "pin2_7f": [],
+     "pin4_7f": [],
+     "pin3_7f": [],
+     "upper7b": [],
+     "j7b": [],
+     "c7b": [],
+     "f7b": [],
+     "k7b": [],
+     "pin1_7b": [],
+     "pin2_7b": [],
+     "pin4_7b": [],
+     "pin3_7b": [],
+     "upper8f": [],
+     "j8f": [],
+     "c8f": [],
+     "f8f": [],
+     "k8f": [],
+     "pin1_8f": [],
+     "pin2_8f": [],
+     "pin4_8f": [],
+     "pin3_8f": [],
+     "upper8b": [],
+     "j8b": [],
+     "c8b": [],
+     "f8b": [],
+     "k8b": [],
+     "pin1_8b": [],
+     "pin2_8b": [],
+     "pin4_8b": [],
+     "pin3_8b": [],
+     "upper9f": [],
+     "j9f": [],
+     "c9f": [],
+     "f9f": [],
+     "k9f": [],
+     "pin1_9f": [],
+     "pin2_9f": [],
+     "pin4_9f": [],
+     "pin3_9f": [],
+     "upper9b": [],
+     "j9b": [],
+     "c9b": [],
+     "f9b": [],
+     "k9b": [],
+     "pin1_9b": [],
+     "pin2_9b": [],
+     "pin4_9b": [],
+     "pin3_9b": [],
+     "upper10f": [],
+     "j10f": [],
+     "c10f": [],
+     "f10f": [],
+     "k10f": [],
+     "pin1_10f": [],
+     "pin2_10f": [],
+     "pin4_10f": [],
+     "pin3_10f": [],
+     "upper10b": [],
+     "j10b": [],
+     "c10b": [],
+     "f10b": [],
+     "k10b": [],
+     "pin1_10b": [],
+     "pin2_10b": [],
+     "pin4_10b": [],
+     "pin3_10b": [],
+     "upper11f": [],
+     "j11f": [],
+     "c11f": [],
+     "f11f": [],
+     "k11f": [],
+     "pin1_11f": [],
+     "pin2_11f": [],
+     "pin4_11f": [],
+     "pin3_11f": [],
+     "upper11b": [],
+     "j11b": [],
+     "c11b": [],
+     "f11b": [],
+     "k11b": [],
+     "pin1_11b": [],
+     "pin2_11b": [],
+     "pin4_11b": [],
+     "pin3_11b": [],
+     "bevel_crank": [],
+     "arbor1": [],
+     "great": [],
+     "arbor2": [],
+     "pinion24": [],
+     "second": [],
+     "arbor3": [],
+     "pinion30": [],
+     "brake_gear": [],
+     "bevel_small": [],
+     "arbor4": [],
+     "pinion18": [],
+     "brake_disc": [],
+     "tower_in": [],
+     "tower_out": [],
+     "pillar0": [],
+     "pillar1": [],
+     "pillar2": [],
+     "pillar3": [],
+     "post0": [],
+     "post1": [],
+     "magnet_arm": [],
+     "magnet_in": [],
+     "magnet_out": [],
+     "drum_": [],
+     "winder": [],
+     "weight": [],
+     "cord": [],
+     "nod_crank": [],
+     "nod_pin": [],
+     "neck_shaft": [],
+     "nod_rod": [],
+     "neck": [],
+     "eye0": [],
+     "eye1": [],
+     "nod_pin2": [],
+     "tail": [],
+     "foot0f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot0b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot1f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot1b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot2f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot2b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot3f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot3b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot4f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot4b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot5f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot5b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot6f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot6b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot7f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot7b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot8f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot8b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot9f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot9b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot10f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot10b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot11f": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ],
+     "foot11b": [
+      {
+       "cylinder": [
+        8,
+        3
+       ],
+       "at": [
+        -7.747,
+        48.384,
+        1.5
+       ]
+      }
+     ]
+    }
+   },
+   "readouts": [
+    {
+     "name": "歩いた距離",
+     "travel": "spine"
+    },
+    {
+     "name": "クランクの回転",
+     "turns": "crank"
+    }
+   ]
+  }
+ ]
+}

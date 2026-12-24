@@ -1,0 +1,11 @@
+partdown 2
+part "真ちゅうの軸受け管" {
+  material "360 brass"
+  bought
+  designation "真ちゅう管 外径4 内径2.5 × {l} mm"
+  color "#c9a24b"
+  param l: length = 3
+  sketch plan on xy { t = circle(d: 4) - circle(d: 2.5) }
+  tube_ = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

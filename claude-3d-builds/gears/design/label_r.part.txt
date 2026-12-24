@@ -1,0 +1,10 @@
+partdown 2
+part "目じるし（色ちがいで印刷）" {
+  material "PLA"
+  made by print
+  color "#efe6d3"
+  // Printed in a light colour and glued on, so that the turning can be seen.
+  sketch plan on xy(24) { s = polygon([[-3.6, 95.2], [3.6, 95.2], [0, 100.2]]) + text("72", height: 4.4, font: bold, at: [-97.1, -2.2], align: center) }
+  mark = extrude(plan, 0.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

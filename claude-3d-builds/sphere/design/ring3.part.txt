@@ -1,0 +1,21 @@
+partdown 2
+part "輪 3" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  // Cut from 4 mm walnut. The gears turn on the row of pins, brass weights opposite keep the ring balanced.
+  sketch plan on xy {
+    band = circle(r: 80.70944) - circle(r: 72.70944)
+    flats = rect(5, 11, center: [81.70944, 0]) + rect(5, 11, center: [-81.70944, 0])
+    prong = rect(12.745, 4, center: [67.33694, 13], corner: 0.8)
+    pair_ = prong + mirror(prong, across: x)
+    prongs = turn(pair_, 90 deg) + turn(pair_, 270 deg)
+    outline = round(band + prongs, 1) - flats
+  }
+  plate = extrude(plan, 4, both: true)
+  bores = hole(plate.end, at: [[76.70944, 0], [72.95501, 23.70452], [62.05924, 45.08868], [45.08868, 62.05924], [23.70452, 72.95501]], d: 2.5)
+  far_bore = hole(plate.end, at: [[0, 76.70944]], d: 4)
+  studs = hole(plate.end, at: [[-72.95501, -23.70452], [-62.05924, -45.08868], [-45.08868, -62.05924], [-23.70452, -72.95501]], d: 2)
+  marks = hole(plate.end, at: [[-23.70452, 72.95501], [-34.82536, 68.34861], [-45.08868, 62.05924], [-54.24176, 54.24176], [-62.05924, 45.08868], [-68.34861, 34.82536], [-72.95501, 23.70452], [23.70452, -72.95501], [34.82536, -68.34861], [45.08868, -62.05924], [54.24176, -54.24176], [62.05924, -45.08868], [68.34861, -34.82536], [72.95501, -23.70452]], d: 1.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

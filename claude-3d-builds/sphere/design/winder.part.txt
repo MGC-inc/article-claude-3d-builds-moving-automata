@@ -1,0 +1,12 @@
+partdown 2
+part "巻き上げハンドル" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  sketch plan on xy {
+    lobes = circle(r: 13) + spin(circle(d: 10, center: [14, 0]), count: 5)
+    outline = round(lobes, 3) - spin(circle(d: 5, center: [9.5, 0]), count: 5) - circle(d: 5)
+  }
+  plate = extrude(plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

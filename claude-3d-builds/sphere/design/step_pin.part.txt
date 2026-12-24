@@ -1,0 +1,10 @@
+partdown 2
+part "段付きピン" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  // The thin end is glued in the ring. The gear turns freely on the upper part.
+  sketch side on xz { half = polygon([[0, -2], [1.25, -2], [1.25, 2], [2.4, 2], [2.4, 9.1], [1.2, 9.1], [1.2, 12.5], [2.3, 12.5], [1.8, 13.3], [0, 13.3]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

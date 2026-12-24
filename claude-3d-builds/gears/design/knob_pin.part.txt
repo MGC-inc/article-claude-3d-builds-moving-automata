@@ -1,0 +1,11 @@
+partdown 2
+part "にぎりの軸" {
+  material "304 stainless"
+  made by saw
+  color "#b4bac0"
+  param a: length = 12
+  param l: length = 36
+  sketch plan on xy(a) { s = circle(d: 6) }
+  rod = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

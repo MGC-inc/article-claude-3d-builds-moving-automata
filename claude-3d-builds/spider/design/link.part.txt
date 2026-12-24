@@ -1,0 +1,11 @@
+partdown 2
+part "目を動かす棒" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param l: length = 48 "穴から穴まで"
+  sketch plan on xy { outline = round(rect(l, 3.4, center: [l / 2, 0]) + circle(d: 5.2) + circle(d: 5.2, center: [l, 0]), 1) - circle(d: 2.1) - circle(d: 2.1, center: [l, 0]) }
+  plate = extrude(plan, 3)
+  frame far = place(origin: [l, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

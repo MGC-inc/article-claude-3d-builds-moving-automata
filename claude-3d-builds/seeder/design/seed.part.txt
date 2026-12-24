@@ -1,0 +1,10 @@
+partdown 2
+part "大豆" {
+  material "Soybean" (density: 0.00075 g/mm3)
+  bought
+  designation "大豆の種（直径 約7.5 mm）"
+  color "#e3c27a"
+  sketch side on xz { half = path([0, -3.75], arc([0, 3.75], through: [3.75, 0])) }
+  ball = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

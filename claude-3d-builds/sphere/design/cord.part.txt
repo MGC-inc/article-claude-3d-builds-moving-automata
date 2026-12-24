@@ -1,0 +1,11 @@
+partdown 2
+part "糸" {
+  material "Linen cord" (density: 0.0013 g/mm3)
+  bought
+  designation "麻の糸 太さ1.2 mm × 1 m"
+  color "#8a6a44"
+  param l: length = 40
+  sketch plan on xy { c = circle(d: 1.2) }
+  c = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

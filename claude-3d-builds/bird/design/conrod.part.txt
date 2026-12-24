@@ -1,0 +1,23 @@
+partdown 2
+part "羽のロッド" {
+  material "PLA"
+  made by print(walls: 4, infill: 60)
+  color "#c9a24b"
+  param length: length = 28 in 25..40 "中心から中心まで"
+  // Runs along +y in its own file. Ring round the eccentric, 0.25 a side.
+  sketch rod_plan on yz(3.4) {
+    ring = circle(r: 15.6)
+    neck = polygon([[8, -6], [length, -3.6], [length, 3.6], [8, 6]])
+    eye = circle(r: 4.6, center: [length, 0])
+    hole = circle(r: 12.25)
+    rod = round(ring + neck + eye, 3) - hole
+  }
+  rod = extrude(rod_plan, 4.8)
+  soft = chamfer(edges(rod.end), 0.5)
+  // Pin hole. The pin goes in from the side, through the slot in the frame, and is glued here.
+  sketch pin_plan on yz { pin = circle(d: 4.2, center: [length, 0]) }
+  pin_hole = cut(pin_plan)
+  frame big = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame small = place(origin: [0, length, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(rod.end, at: [0, 0])
+}

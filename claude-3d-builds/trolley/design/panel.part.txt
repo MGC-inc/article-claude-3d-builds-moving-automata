@@ -1,0 +1,9 @@
+partdown 2
+part "荷台の板" {
+  material "6061-T6"
+  made by laser then coat
+  color "#34393d"
+  sketch plan on xy { s = rect(720.0, 364.0, center: [408.0, 0], corner: 6) }
+  sheet = extrude(plan, 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

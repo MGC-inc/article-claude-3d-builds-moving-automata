@@ -1,0 +1,19 @@
+partdown 2
+part "右の板" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by laser then coat
+  color "#2f5d46"
+  // Laser-cut from 4 mm sheet. x is forward, z is up. Both sides are the same.
+  param inner: length = 27 "まん中からの距離"
+  sketch plan on xz(inner) {
+    body = path([282.0, 142.0], arc([252.0, 175.0], through: [275.0, 168.0]), spline([[190, 196], [120, 240], [58, 273]]), line([46, 302.4]), line([-46, 302.4]), line([-58, 273]), spline([[-100, 262], [-168, 262]]), line([-186, 236]), spline([[-176, 190], [-196, 150], [-256.0, 102.0]]), arc([-232.0, 69.0], through: [-248.0, 72.0]), spline([[-170, 92], [-120, 78], [-60, 120], [0, 132], [70, 132], [150, 132], [228.0, 124.0]]), line([258.0, 125.0]), arc([282.0, 142.0], through: [275.0, 132.0]))
+    win1 = path([200, 162], spline([[160, 184], [112, 208], [82, 222]]), line([82, 158]), spline([[140, 154], [200, 162]]))
+    win2 = path([-84, 150], line([-84, 176]), spline([[-120, 176], [-160, 158], [-184, 128]]), spline([[-140, 112], [-84, 150]]))
+    
+    windows = round(win1 + win2, 7)
+    ears = slot(from: [31, 142], to: [31, 116], width: 24) + slot(from: [232, 160], to: [248, 200], width: 17) + slot(from: [226, 140], to: [216, 107], width: 17)
+    outline = round(body + ears, 6) - windows - circle(d: 28, center: [258.0, 150.0]) - circle(d: 24, center: [0, 218.0]) - circle(d: 12, center: [-236.0, 90.0]) - circle(d: 12, center: [134.63442, 187.70854]) - circle(d: 12.4, center: [-128.0, 112.0]) - circle(d: 6.5, center: [31, 116]) - circle(d: 8, center: [-92.0, 92.0]) - repeat(circle(d: 6.5), at: [[-44, 262], [44, 262], [-46, 172], [46, 172], [-104, 196], [-150, 232]])
+  }
+  plate = extrude(plan, 4.0)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

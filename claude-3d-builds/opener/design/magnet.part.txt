@@ -1,0 +1,10 @@
+partdown 2
+part "磁石" {
+  material "Neodymium" (density: 0.0075 g/mm3)
+  bought
+  designation "ネオジム磁石 直径10 × 3 mm"
+  color "#c9ced3"
+  sketch plan on xy { s = circle(d: 10) }
+  disc = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

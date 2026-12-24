@@ -1,0 +1,22 @@
+partdown 2
+part "上下する角棒" {
+  material "PLA"
+  made by print(walls: 4, infill: 100)
+  color "#c9a24b"
+  param length: length = 79.5 "下の穴から上の穴まで"
+  // Origin: the lower hole. Lies flat on the bed on its back.
+  sketch bar_plan on xz(3) { bar = rect(6, length + 4, center: [0, length / 2 - 2]) }
+  bar = extrude(bar_plan, 6, down: true)
+  corners = chamfer(edges(bar.side(left) + bar.side(right), bar.start + bar.end), 0.7)
+  // Head with one hole for each wing's link.
+  sketch head_plan on xz(3) { head = rect(17, 8, center: [0, length], corner: 3.6) }
+  head = extrude(head_plan, 6, down: true)
+  link_holes = hole(head.front, at: [[-4.5, length], [4.5, length]], d: 4.4)
+  frame low = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch low_plan on yz(-10) { low_hole = circle(d: 4.4) }
+  low_hole = cut(low_plan)
+  frame pin_r = place(origin: [4.5, 0, length], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_l = place(origin: [-4.5, 0, length], z: [0, 1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.end, at: [0, 0])
+}

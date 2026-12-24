@@ -1,0 +1,17 @@
+partdown 2
+part "軸" {
+  material "PLA"
+  made by print(walls: 4, infill: 100)
+  color "#c9a24b"
+  param d: length = 8 "直径"
+  param x0: length = -17.5 "左の端"
+  param x1: length = 29.4 "右の端"
+  // Flat along the whole shaft: it lies on the printer's bed, and keys everything on it.
+  param flat: length = 3 "中心から平らな面まで"
+  sketch rod_plan on yz(x0) { rod = circle(d: d) }
+  rod = extrude(rod_plan, x1 - x0)
+  tips = chamfer(edges(rod.start + rod.end, rod.sides), 0.8)
+  key = cut(above: xy(flat))
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [5, 0, flat], z: [0, 0, 1])
+}

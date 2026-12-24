@@ -1,0 +1,11 @@
+partdown 2
+part "後ろの車輪" {
+  material "EPDM rubber" (density: 0.0012 g/mm3)
+  bought
+  designation "ゴム車輪 直径180 × 幅50 mm、内径12"
+  color "#26282a"
+  // Hollow in the middle, so that it firms the soil on both sides of the row.
+  sketch side on xz { s = path([66.0, -25], line([87.0, -25]), arc([90.0, -21], through: [89.1, -24]), line([90.0, -13]), arc([90.0, 13], through: [83.0, 0]), line([90.0, 21]), arc([87.0, 25], through: [89.1, 24]), line([66.0, 25]), line([64.0, 20]), line([64.0, -20])) }
+  tyre = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "ボルト M6" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "六角ボルト M6 × {l} mm"
+  color "#8d9297"
+  param l: length = 70
+  sketch h_ on xy { s = ngon(6, across: 10) }
+  head = extrude(h_, 4)
+  sketch t_ on xy { s = circle(d: 6) }
+  shank = extrude(t_, l + 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "台" {
+  material "PETG"
+  made by print
+  color "#efebe3"
+  // Nest for the bottle, two sockets for the rods and the post of the holding finger. Local origin under the bottle, on the table side.
+  sketch plan on xy(7) { s = round(circle(r: 60) + slot(from: [-74, -44], to: [-74, 44], width: 52) + circle(r: 24, center: [24.46768, -56.96782]) + slot(from: [30, 40], to: [38, 26], width: 60) + slot(from: [44, -38], to: [44, 38], width: 44), 18) }
+  plate = extrude(plan, 10)
+  soft = fillet(edges(plate.end, plate.sides), 3)
+  sketch recess_ on xy(17) { s = circle(r: 37.6) }
+  recess = cut(recess_, depth: 3)
+  sketch wall_ on xy(14) { s = (circle(r: 44.0) - circle(r: 37.2)) & polygon([[4, 0], [4, 80], [-80, 80], [-80, -40], [-34, -40], [0, 0]]) }
+  wall = extrude(wall_, 86)
+  sketch sock_ on xy(16) { s = round(circle(r: 12, center: [-74.0, 30.0]) + circle(r: 12, center: [-74.0, -30.0]) + rect(12, 60.0, center: [-74.0, 0]), 5) }
+  sockets = extrude(sock_, 34)
+  sketch rib_ on xy(16) { s = rect(36, 8, center: [-56, 0]) }
+  rib = extrude(rib_, 34)
+  sketch rods_ on xy(60) { s = circle(d: 10.1, center: [-74.0, 30.0]) + circle(d: 10.1, center: [-74.0, -30.0]) }
+  rod_holes = cut(rods_, depth: 52)
+  sketch post_ on xy(16) { s = circle(d: 22, center: [24.46768, -56.96782]) }
+  post = extrude(post_, 22)
+  sketch pin_ on xy(60) { s = circle(d: 8.1, center: [24.46768, -56.96782]) }
+  pin_hole = cut(pin_, depth: 49)
+  sketch cups_ on xy(7) { s = repeat(circle(d: 9), at: [[48, 44], [48, -46], [-78, 52], [-78, -52]]) }
+  cup_holes = cut(cups_, depth: 12, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

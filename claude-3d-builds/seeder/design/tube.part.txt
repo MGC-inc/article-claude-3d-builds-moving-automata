@@ -1,0 +1,12 @@
+partdown 2
+part "種の通る管" {
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  made by thermoform
+  color "#cfe0e6"
+  // Glued under the seed box, and reaches into the shoe at every depth.
+  sketch top_ on xy(137.0) { s = rect(38, 50, corner: 3) - rect(16, 11) }
+  flange = extrude(top_, 3)
+  sketch t_ on xy(66) { s = rect(20, 15, corner: 2) - rect(16, 11, corner: 1) }
+  tube_ = extrude(t_, 72.0)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

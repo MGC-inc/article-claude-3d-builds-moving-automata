@@ -1,0 +1,18 @@
+partdown 2
+part "荷台の枠" {
+  material "6061-T6"
+  made by saw then weld then coat
+  color "#34393d"
+  // Welded from 40 x 20 x 2 mm tube, with two cheeks for the handle shaft. Origin at the height of the shaft, over x = 0.
+  sketch rim_ on xy(-10) { s = rect(720.0, 364.0, center: [408.0, 0], corner: 6) - rect(640.0, 284.0, center: [408.0, 0]) }
+  rim = extrude(rim_, 20)
+  sketch cross_ on xy(-10) { s = repeat(rect(40, 304.0), at: [[273.0, 0], [438.0, 0], [578.0, 0]]) }
+  bars = extrude(cross_, 20)
+  sketch cheek_ on xz(-160) { s = circle(r: 19) + rect(60, 20, center: [30, 0]) - circle(d: 24) }
+  cheek_a = extrude(cheek_, 8)
+  sketch cheek2_ on xz(152) { s = circle(r: 19) + rect(60, 20, center: [30, 0]) - circle(d: 24) }
+  cheek_b = extrude(cheek2_, 8)
+  sketch mid_ on xz(-5) { s = round(circle(r: 19) + rect(60, 20, center: [30, 0]) + slot(from: [0, 0], to: [0, 27], width: 24), 4) - circle(d: 24) - circle(d: 10.2, center: [0, 27]) }
+  middle = extrude(mid_, 10)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

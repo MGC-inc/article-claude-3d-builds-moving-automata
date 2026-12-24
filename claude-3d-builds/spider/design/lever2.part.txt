@@ -1,0 +1,9 @@
+partdown 2
+part "左の目の腕" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  sketch plan on xy { outline = round(circle(d: 9) + stroke([0, 0], line([-6.5, 0]), width: 4.6) + stroke([0, 0], line([0, -6.5]), width: 4.6) + circle(d: 5.6, center: [-6.5, 0]) + circle(d: 5.6, center: [0, -6.5]), 0.8) - circle(d: 4) - circle(d: 2, center: [-6.5, 0]) - circle(d: 2, center: [0, -6.5]) }
+  plate = extrude(plan, 2.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

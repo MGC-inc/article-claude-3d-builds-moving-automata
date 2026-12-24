@@ -1,0 +1,10 @@
+partdown 2
+part "小さい歯車（16枚）" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  param teeth: count = 16 "歯の数"
+  sketch plan on xy { outline = gear(16, module: 0.8, backlash: 0.22) - circle(d: 5) }
+  plate = extrude(plan, 3.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

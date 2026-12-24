@@ -1,0 +1,16 @@
+partdown 2
+part "二番目の歯車（60枚）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param teeth: count = 60 "歯の数"
+  // Laser cut from birch plywood. The spokes curve, so the layers behind show through.
+  sketch plan on xy {
+    teeth_line = round(gear(60, module: 1.5, backlash: 0.25), 0.25)
+    spoke = stroke([0, 0], spline([[23.59031, 5.88173], [40.25869, 5.44319]]), width: 4.35)
+    windows = round(circle(r: 38.625) - circle(r: 10) - spin(spoke, count: 6), 1.6)
+    outline = teeth_line - windows - circle(d: 5)
+  }
+  plate = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

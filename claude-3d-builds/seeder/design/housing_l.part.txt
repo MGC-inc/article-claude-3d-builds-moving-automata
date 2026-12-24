@@ -1,0 +1,21 @@
+partdown 2
+part "種の箱（左・透明）" {
+  material "Clear PETG" (density: 0.00127 g/mm3)
+  made by print
+  color "#dfe9ea"
+  // One of two halves. Local x is forward, y is up, z = 0 is the split. The seed disc turns inside.
+  param shaft: length = 12.4 "軸の穴"
+  sketch plan on xy {
+    outline = circle(r: 63, center: [0, 218.0]) + rect(110, 108, center: [0, 221.0], corner: 9) + path([-30, 248.0], line([30, 248.0]), line([54, 274.0]), line([54, 284.0]), line([-54, 284.0]), line([-54, 274.0])) + rect(30, 24, center: [0, 152.0], corner: 3)
+  }
+  block = extrude(plan, 26.9)
+  sketch cavity on xy {
+    hole_ = circle(r: 50.5, center: [0, 218.0]) + path([-19, 248.0], line([19, 248.0]), line([30, 288.0]), line([-30, 288.0])) + rect(15, 60, center: [0, 146.0]) + path([14, 172.0], line([7.5, 139.0]), line([-7.5, 139.0]), line([-20, 172.0]))
+  }
+  cavity_cut = cut(cavity, depth: 14.6, both: true)
+  sketch brush_slot on xy { b = move(turn(rect(26, 10.2, center: [60, 0]), 57.0 deg), by: [0, 218.0]) }
+  brush_cut = cut(brush_slot, depth: 14.6, both: true)
+  sketch bore_ on xy { b = circle(d: shaft, center: [0, 218.0]) + repeat(circle(d: 6.5), at: [[-44, 262], [44, 262], [-46, 172], [46, 172]]) }
+  bores = cut(bore_, depth: 120, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

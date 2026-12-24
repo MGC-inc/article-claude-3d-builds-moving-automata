@@ -1,0 +1,9 @@
+partdown 2
+part "太陽歯車（24枚）" {
+  material "PLA"
+  made by print
+  color "#f0ad1e"
+  sketch plan on xy(12) { s = round(gear(24, module: 2.5, backlash: 0.2), 0.3) - (circle(d: 12) & rect(30, 30, center: [-10, 0])) - circle(d: 6, center: [0, -17]) }
+  body = extrude(plan, 12)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

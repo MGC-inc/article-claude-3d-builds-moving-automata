@@ -1,0 +1,57 @@
+partdown 2
+part "本体" {
+  // why: steel, not aluminium. In 6061 the fixed jaw leaned 0.55 mm at 3000 N.
+  material "SS400 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 245 MPa)
+  made by machine then thread then coat
+  color "#5f8479"
+  // x runs from the fixed jaw to the handle. z = 0 is the underside.
+  param width: length = 60 in 50..80 "幅"
+  param bed: length = 26 in 20..30 "ベッドの高さ"
+  param top: length = 66 in 56..76 "口金の上端"
+  param axis_z: length = 46 "ねじの高さ"
+  param slot_w: length = 16 "案内溝の幅"
+
+  // Everything that shows from the side is one outline, milled in one setup.
+  sketch side_plan on xz { side = polygon([[0, 0], [146, 0], [146, 56], [140, 62], [132.5, 62], [128.5, 58], [128.5, bed], [22, bed], [22, 30], [20, 30], [20, top], [8, top], [0, 46]]) }
+  block = extrude(side_plan, width, both: true)
+  // Rounded inside corners, where the clamping force bends the body most.
+  jaw_root = fillet(edges(block.side(edge[6]), block.side(edge[7])), 3)
+  block_root = fillet(edges(block.side(edge[5]), block.side(edge[6])), 3)
+  // Corners taken off above the bed, with an end mill from the top.
+  sketch corners_plan on xy(top + 1) {
+    corners = polygon([[-1, -31], [7, -31], [-1, -23]]) + polygon([[-1, 31], [7, 31], [-1, 23]]) + polygon([[147, -31], [136, -31], [147, -20]]) + polygon([[147, 31], [136, 31], [147, 20]])
+  }
+  corners = cut(corners_plan, depth: top + 1 - bed)
+  // Guide slot for the moving jaw's tongue.
+  sketch slot_plan on xy(bed) { guide = slot(from: [32, 0], to: [110, 0], width: slot_w) }
+  guide = cut(slot_plan, depth: bed)
+  // Underside pocket: the keeper plate runs here.
+  sketch keeper_plan on xy { pocket = rect(98, 24, center: [73, 0], corner: 5) }
+  keeper_way = cut(keeper_plan, depth: 9, from: -9)
+  // Long side grooves, for clamping the vise down.
+  sketch groove_plan on xz { groove = rect(200, 7, center: [73, 14.5]) }
+  side_grooves = cut(groove_plan, depth: 3, from: 27)
+  back_grooves = mirror(side_grooves, across: xz)
+  // Lead screw, tapped straight into the block.
+  screw_hole = hole(block.right, at: [0, axis_z], thread: "M10", depth: 17.5)
+  // Two M5 screws hold the jaw plate.
+  // why: drilled and tapped from the back, because the screw block is in the drill's way from the front.
+  plate_taps = hole(block.left, at: [[-20, 41], [20, 41]], thread: "M5", depth: 20.5)
+  // Scale: the line at the moving jaw's front face reads the opening in mm.
+  sketch scale_plan on block.side(edge[6]) {
+    ticks = rect(0.5, 8, center: [34, -25]) + rect(0.5, 5, center: [39, -26.5]) + rect(0.5, 8, center: [44, -25]) + rect(0.5, 5, center: [49, -26.5]) + rect(0.5, 8, center: [54, -25]) + rect(0.5, 5, center: [59, -26.5]) + rect(0.5, 8, center: [64, -25]) + rect(0.5, 5, center: [69, -26.5]) + rect(0.5, 8, center: [74, -25]) + rect(0.5, 5, center: [79, -26.5]) + rect(0.5, 8, center: [84, -25])
+  }
+  scale = cut(scale_plan, depth: 0.3)
+  // Break the long outer edges.
+  broken_ends = chamfer(edges(block.left + block.right, block.bottom) + edges(block.start + block.end, block.bottom), 1)
+  broken_tops = chamfer(edges(block.start + block.end, block.side(edge[10]) + block.side(edge[3]) + block.side(edge[4])), 0.8)
+  // Recesses for rubber feet.
+  foot_recess = hole(block.bottom, at: [[12, 20], [12, -20], [134, 20], [134, -20]], d: 12.6, depth: 1.5)
+  frame plate_seat = place(origin: [20, 0, 30], z: [1, 0, 0], x: [0, 1, 0])
+  frame way = place(origin: [83.5, 0, bed], z: [-1, 0, 0], x: [0, 1, 0])
+  frame feed = place(origin: [112.5, 0, axis_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame foot_a = place(origin: [12, 20, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_b = place(origin: [12, -20, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_c = place(origin: [134, 20, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_d = place(origin: [134, -20, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+}

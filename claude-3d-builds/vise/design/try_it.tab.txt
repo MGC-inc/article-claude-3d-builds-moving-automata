@@ -1,0 +1,238 @@
+{
+ "title": "Try it",
+ "about": "角材をくわえて、バイスごと持ち上げる",
+ "show": "world",
+ "format": "2.126",
+ "physics": 6,
+ "result": "simulated",
+ "place": "workbench",
+ "joints": {
+  "feed": {
+   "friction": "1.7 N·m",
+   "sound": "plain"
+  },
+  "bar_slide": {
+   "friction": "2 N"
+  }
+ },
+ "design": {
+  "hollow": [
+   "body"
+  ],
+  "standIns": {
+   "lead_screw": [
+    {
+     "cylinder": [
+      10,
+      100
+     ],
+     "at": [
+      50,
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "props": {
+  "work": {
+   "at": [
+    38,
+    0,
+    43
+   ],
+   "grams": "407 g",
+   "shapes": [
+    {
+     "box": [
+      20,
+      90,
+      30
+     ],
+     "round": 0.8,
+     "material": "360 brass",
+     "color": "#c9a24b"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "bar": {
+   "kind": "pinch",
+   "at": [
+    0,
+    36,
+    0
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "work": {
+   "kind": "pinch",
+   "at": [
+    0,
+    -38,
+    8
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "body": {
+   "kind": "palm",
+   "at": [
+    10,
+    0,
+    66
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   32,
+   24
+  ],
+  "at": [
+   85,
+   0,
+   50
+  ],
+  "span": 330
+ },
+ "scenes": [
+  {
+   "title": "締めて持ち上げる",
+   "seconds": 9,
+   "expect": [
+    "feed fails at 0.4 s",
+    "rise of body over 15 mm",
+    "design tips",
+    "work on plate_fixed"
+   ],
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 3.2,
+     "drive": "feed",
+     "to": 1900,
+     "most": "56 N",
+     "button": "締めて持ち上げる",
+     "grip": "bar",
+     "steady": true
+    },
+    {
+     "t": 4.6,
+     "for": 1.6,
+     "carry": "work",
+     "to": [
+      38,
+      0,
+      95
+     ],
+     "lift": 0,
+     "hold": 999,
+     "most": "150 N"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "あごの動き",
+     "joint": "slide"
+    },
+    {
+     "name": "バイスの高さ",
+     "rise": "body"
+    }
+   ]
+  },
+  {
+   "title": "締めずに持ち上げる",
+   "seconds": 4,
+   "expect": [
+    "design stays upright",
+    "rise of body under 1 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 1.6,
+     "carry": "work",
+     "to": [
+      38,
+      0,
+      133
+     ],
+     "lift": 0,
+     "hold": 999,
+     "button": "締めずに持ち上げる"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "バイスの高さ",
+     "rise": "body"
+    }
+   ]
+  },
+  {
+   "title": "開け閉め",
+   "seconds": 13,
+   "expect": [
+    "design stays upright"
+   ],
+   "props": {
+    "work": null
+   },
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 4,
+     "drive": "feed",
+     "to": -5760,
+     "most": "4 N·m",
+     "button": "いっぱいに開く"
+    },
+    {
+     "t": 5,
+     "for": 7,
+     "drive": "feed",
+     "to": 6100,
+     "most": "4 N·m",
+     "button": "閉じる"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "あごの動き",
+     "joint": "slide"
+    }
+   ]
+  }
+ ]
+}

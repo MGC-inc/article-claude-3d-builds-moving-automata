@@ -1,0 +1,11 @@
+partdown 2
+part "ハンドルの棒" {
+  material "Class 5.8 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 400 MPa)
+  bought
+  designation ""
+  color "#b4bac1"
+  // Slides in the hub. End caps keep it in.
+  sketch half on xy { half = path([0, -40], line([3.4, -40]), arc([5.4, -38], radius: 2, way: ccw), line([5.4, -34]), line([4, -33]), line([4, 33]), line([5.4, 34]), line([5.4, 38]), arc([3.4, 40], radius: 2, way: ccw), line([0, 40])) }
+  bar = revolve(half, axis: y)
+  frame middle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

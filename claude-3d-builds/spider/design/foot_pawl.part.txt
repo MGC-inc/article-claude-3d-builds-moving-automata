@@ -1,0 +1,13 @@
+partdown 2
+part "車輪のつめ" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  sketch plan on xy {
+    nose = polygon([[10.07428, 0.37486], [9.55957, -1.46552], [4.96891, -2.37964], [5.38068, -0.90734], [7.43822, -0.53641]])
+    neck_ = stroke([0, 0], line([6.21561, -0.49]), width: 2.1)
+    outline = round(circle(d: 4.6) + neck_, 0.5) + nose - circle(d: 2)
+  }
+  plate = extrude(plan, 2.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

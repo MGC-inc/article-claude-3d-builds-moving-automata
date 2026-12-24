@@ -1,0 +1,13 @@
+partdown 2
+part "真ちゅうの関節ピン" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  param below: length = 0 "下へ出る長さ"
+  param above: length = 6.6 "上へ出る長さ"
+  sketch side on xz {
+    half = polygon([[0, -below - 1.2], [1.6, -below - 1.2], [2.6, -below - 0.2], [1.5, -below - 0.2], [1.5, above + 0.2], [2.6, above + 0.2], [1.6, above + 1.2], [0, above + 1.2]])
+  }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

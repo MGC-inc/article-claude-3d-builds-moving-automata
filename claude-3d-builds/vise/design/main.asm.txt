@@ -1,0 +1,43 @@
+partdown 2
+assembly "机に置く小さなバイス" {
+  use body = part("body.part")
+  use jaw = part("jaw.part")
+  use plate_fixed = part("jaw_plate.part")
+  use plate_moving = part("jaw_plate.part")
+  use keeper = part("keeper.part")
+  use lead_screw = part("lead_screw.part")
+  use pad = part("pad.part")
+  use tee_nut = part("tee_nut.part")
+  use bar = part("bar.part")
+  use screws_fixed = part("csk.part", copies: 2)
+  use screws_moving = part("csk.part", copies: 2)
+  use screws_keeper = part("csk.part", copies: 2)
+  use foot_a = part("foot.part")
+  use foot_b = part("foot.part")
+  use foot_c = part("foot.part")
+  use foot_d = part("foot.part")
+
+  // The handle turns the screw: 1.5 mm a turn. The jaw is carried along by the pad.
+  // 0 is wide open, 49.5 is shut.
+  joint feed = cylindrical(body.feed, lead_screw.tip, same_way: true, pitch: 1.5, limit_z: 0..49.5, at_z: 24)
+  joint slide = prismatic(body.way, jaw.way, same_way: true, follows: feed, per_turn: 1.5, at: 24)
+  joint j_nut = fixed(lead_screw.handle, tee_nut.seat, same_way: true)
+  joint bar_slide = prismatic(tee_nut.bar, bar.middle, same_way: true, limit: -23..23, at: 0)
+  joint j_pad = fixed(jaw.pad_seat, pad.face, same_way: true)
+
+  joint j_plate_fixed = fixed(body.plate_seat, plate_fixed.back, same_way: true)
+  joint j_plate_moving = fixed(jaw.plate_seat, plate_moving.back, same_way: true)
+  joint j_keeper = fixed(jaw.keeper_seat, keeper.top, same_way: true)
+  joint j_screws_fixed = fixed(plate_fixed.holes, screws_fixed.head, same_way: true)
+  joint j_screws_moving = fixed(plate_moving.holes, screws_moving.head, same_way: true)
+  joint j_screws_keeper = fixed(keeper.holes, screws_keeper.head, same_way: true)
+  joint j_foot_a = fixed(body.foot_a, foot_a.top, same_way: true)
+  joint j_foot_b = fixed(body.foot_b, foot_b.top, same_way: true)
+  joint j_foot_c = fixed(body.foot_c, foot_c.top, same_way: true)
+  joint j_foot_d = fixed(body.foot_d, foot_d.top, same_way: true)
+
+  fit t_feed = threaded(lead_screw, body)
+  fit t_fixed = threaded(screws_fixed, body)
+  fit t_moving = threaded(screws_moving, jaw)
+  fit t_keeper = threaded(screws_keeper, jaw)
+}

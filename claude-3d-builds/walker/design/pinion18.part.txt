@@ -1,0 +1,10 @@
+partdown 2
+part "小さい歯車（18枚）" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  param teeth: count = 18 "歯の数"
+  sketch plan on xy { outline = round(gear(18, module: 1.25, backlash: 0.25), 0.2) - circle(d: 5) }
+  plate = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

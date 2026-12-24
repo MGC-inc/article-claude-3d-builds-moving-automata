@@ -1,0 +1,16 @@
+partdown 2
+part "送りねじ" {
+  material "Class 5.8 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 400 MPa)
+  bought
+  designation "押しねじ DIN 6332 M10 × {length}（先端が丸いもの）"
+  color "#8f959c"
+  param length: length = 100 "長さ"
+  // The rounded tip is at the origin, the shank runs along +x.
+  // rough: groove and tip lengths; catalogs give d 8 and 7.2 for M10.
+  sketch half on xy { half = path([0, 0], arc([1.2, 3.3], center: [5.137, 0], way: cw), line([2, 4]), line([4.4, 4]), line([4.4, 3.6]), line([7.6, 3.6]), line([9, 5]), line([length - 1, 5]), line([length, 4]), line([length, 0])) }
+  shank = revolve(half, axis: x)
+  // Drawn as a real thread because it shows.
+  turns = thread(shank.near([50, 5, 0]), pitch: 1.5)
+  frame tip = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame handle = place(origin: [length - 15, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

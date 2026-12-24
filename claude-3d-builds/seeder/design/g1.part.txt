@@ -1,0 +1,12 @@
+partdown 2
+part "前の歯車（22枚）" {
+  material "POM" (density: 0.00141 g/mm3)
+  made by machine
+  color "#e07b2c"
+  param teeth: count = 22 "歯の数"
+  sketch plan on xy { outline = round(gear(22, module: 3.0, backlash: 0.25), 0.4) - turn(circle(d: 15) & rect(30, 30, center: [-8.7, 0]), 0 deg) }
+  body = extrude(plan, 10)
+  sketch hub_ on xy(-3.5) { h = circle(d: 30) - turn(circle(d: 15) & rect(30, 30, center: [-8.7, 0]), 0 deg) }
+  hub = extrude(hub_, 3.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

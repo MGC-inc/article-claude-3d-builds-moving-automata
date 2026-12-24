@@ -1,0 +1,17 @@
+partdown 2
+part "T形ハンドルの胴" {
+  material "Class 5.8 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 400 MPa)
+  bought
+  designation "T形ハンドルナット DIN 6307 M10（棒が動くもの）"
+  color "#8f959c"
+  // rough: overall height and thread depth; catalogs give hub 18, bar 8 x 80, bar at 20.
+  sketch hub_plan on yz { hub = circle(d: 18) }
+  hub = extrude(hub_plan, 28)
+  ends = chamfer(edges(hub.start + hub.end, hub.sides), 1.2)
+  sketch bore_plan on yz { bore = circle(d: 10) }
+  bore = cut(bore_plan, depth: 15, from: -15)
+  sketch bar_plan on xz { bar = circle(d: 8.2, center: [20, 0]) }
+  bar_hole = cut(bar_plan)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame bar = place(origin: [20, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

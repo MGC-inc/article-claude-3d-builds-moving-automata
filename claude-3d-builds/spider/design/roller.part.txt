@@ -1,0 +1,9 @@
+partdown 2
+part "カムのころ" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  sketch plan on xy { c = circle(d: 6) - circle(d: 1.7) }
+  roll_ = extrude(plan, 2.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

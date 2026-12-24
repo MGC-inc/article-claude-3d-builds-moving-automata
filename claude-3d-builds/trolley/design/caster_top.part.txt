@@ -1,0 +1,14 @@
+partdown 2
+part "キャスターの台座" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  bought
+  designation "キャスター 車輪100 mm・高さ128 mm の台座"
+  color "#aeb3b8"
+  param swivel: count = 1
+  sketch plan on xy(-4) { s = rect(84, 48, corner: 4) - repeat(circle(d: 8), at: mirrored([[33, 16]], across: both)) }
+  plate = extrude(plan, 4)
+  sketch head_ on xy(-15) { s = circle(d: 46) }
+  head = extrude(head_, 11.5)
+  soft = fillet(edges(head.start, head.sides), 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

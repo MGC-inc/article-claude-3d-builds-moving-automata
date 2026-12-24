@@ -1,0 +1,10 @@
+partdown 2
+part "目のふち" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  // A brass ring. Local z points out of the eye.
+  sketch side on xz { half = path([6.6, 0], line([9.9, 0]), line([9.9, 1.6]), arc([6.6, 3.2], through: [8.5, 2.6]), line([6.6, 0])) }
+  ring_ = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

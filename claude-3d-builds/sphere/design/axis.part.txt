@@ -1,0 +1,11 @@
+partdown 2
+part "地球の軸" {
+  material "360 brass"
+  bought
+  designation "真ちゅうの丸棒 直径4 × {l} mm"
+  color "#c9a24b"
+  param l: length = 76
+  sketch plan on xy { rod = circle(d: 4) }
+  rod = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

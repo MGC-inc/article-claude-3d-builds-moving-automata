@@ -1,0 +1,13 @@
+partdown 2
+part "つまみ" {
+  material "PLA"
+  made by print(walls: 3, infill: 20)
+  color "#c8452e"
+  // Along +x from the arm. Turns freely on the peg, 0.25 a side.
+  sketch half on xy { half = path([0.4, 0], line([0.4, 5.6]), spline([[6, 7.4], [14, 7.8], [19.6, 6.4]]), line([19.6, 0])) }
+  knob = revolve(half, axis: x)
+  sketch bore_plan on yz { bore = circle(d: 7.5) }
+  bore = cut(bore_plan, depth: 40, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(knob.right, at: [0, 5])
+}

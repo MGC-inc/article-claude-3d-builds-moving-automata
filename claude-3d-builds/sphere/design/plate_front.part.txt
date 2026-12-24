@@ -1,0 +1,23 @@
+partdown 2
+part "時計の板（前）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  // Laser cut from 4 mm birch plywood. Drawn with the main arbor at [0, 0]. Open, so that every wheel can be seen.
+  sketch plan on xy {
+    legr = stroke([16, 33], spline([[36, 10], [47, -30], [55, -85], [72, -145], [96, -199]]), width: 8.5)
+    toe = polygon([[87, -206], [105, -206], [103, -192], [89, -192]])
+    boss = circle(d: 11, center: [15.5, 33]) + circle(d: 11, center: [58, -100]) + circle(d: 11, center: [47, -30])
+    half_ = legr + toe + boss
+    bridge = stroke([-15.5, 33], arc([15.5, 33], through: [0, 38.5]), width: 6)
+    brace = stroke([-58, -100], spline([[-30, -88], [0, -84], [30, -88], [58, -100]]), width: 6)
+    hoop_ = circle(r: 47, center: [0, -24]) - circle(r: 41, center: [0, -24])
+    inner_ = hoop_ + stroke([0, 20], line([0, 0]), width: 6) + stroke([0, -45], line([0, -70]), width: 6) + stroke([-31.5, -24.6], line([-45, -24.6]), width: 6) + stroke([0, 0], line([0, -11]), width: 9)
+    eyes_ = circle(d: 13, center: [0, 0]) + circle(d: 14, center: [0, -45]) + circle(d: 14, center: [-31.5, -24.6])
+    solid = round(half_ + mirror(half_, across: y) + bridge + brace + inner_ + eyes_, 2)
+    pegs = circle(d: 4, center: [15.5, 33]) + circle(d: 4, center: [-15.5, 33]) + circle(d: 4, center: [58, -100]) + circle(d: 4, center: [-58, -100]) + circle(d: 4, center: [47, -30]) + circle(d: 4, center: [-47, -30])
+    outline = solid - pegs - circle(d: 7, center: [0, 0]) - circle(d: 7, center: [0, -45]) - circle(d: 7, center: [-31.5, -24.6]) - circle(d: 3, center: [0, -8.04554])
+  }
+  plate = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

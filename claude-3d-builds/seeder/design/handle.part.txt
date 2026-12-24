@@ -1,0 +1,11 @@
+partdown 2
+part "持ち手のパイプ" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by bend then coat
+  color "#2f5d46"
+  // Steel tube 25 x 1.6 mm. One side; the other is its mirror image. y is measured from the middle of the machine.
+  pipe = tube(along: [[-70, 43.7, 172], [-190, 43.7, 268], [-640, 205, 880], [-700, 215, 930], [-850, 215, 930]], d: 25, wall: 1.6, bend: 70)
+  sketch flat_ on xz(-43.7) { s = repeat(circle(d: 6.5), at: [[-104, 196], [-150, 232]]) }
+  bolt_holes = cut(flat_, depth: 40, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

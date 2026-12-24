@@ -1,0 +1,32 @@
+partdown 2
+part "動く側のあご" {
+  material "SS400 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 245 MPa)
+  made by machine then thread then coat
+  color "#5f8479"
+  // x = 0 is the lower front face. z is measured from the vise's underside.
+  param width: length = 60 in 50..80 "幅"
+  let bed = 26
+  let axis_z = 46
+  sketch side_plan on xz { side = polygon([[0, bed], [44, bed], [44, 54], [36, 66], [2, 66], [2, 30], [0, 30]]) }
+  block = extrude(side_plan, width, both: true)
+  // Rear corners taken off, as on the body.
+  sketch corners_plan on xy(67) { corners = polygon([[45, -31], [34, -31], [45, -20]]) + polygon([[45, 31], [34, 31], [45, 20]]) }
+  corners = cut(corners_plan)
+  broken = chamfer(edges(block.start + block.end, block.top), 0.8)
+  // Clears the body's rounded corner when wide open.
+  heel = chamfer(edges(block.side(edge[0]), block.side(edge[1])), 3.5)
+  // Tongue: slides in the guide slot, 0.05 a side. Ends 0.1 below the bed's underside.
+  sketch tongue_plan on xy(bed) { tongue = rect(23, 15.9, center: [11.5, 0]) }
+  tongue = extrude(tongue_plan, bed - 8.9, down: true)
+  // Nest for the thrust pad, milled from below, so the jaw drops over the screw.
+  sketch nest_plan on xy(bed) { nest = rect(13, 32, center: [30.5, 0], corner: 5.3) }
+  nest = cut(nest_plan, depth: 57 - bed, from: bed - 57)
+  sketch neck_plan on yz(30) { neck = rect(11, 24, center: [0, 34]) + circle(d: 11, center: [0, axis_z]) }
+  neck = cut(neck_plan, depth: 20, from: -20)
+  plate_taps = hole(block.side(edge[4]), at: [[2, -20, 41], [2, 20, 41]], thread: "M5", depth: 12)
+  keeper_taps = hole(tongue.end, at: [[6, 0], [18, 0]], thread: "M5", depth: 13)
+  frame plate_seat = place(origin: [2, 0, 30], z: [-1, 0, 0], x: [0, -1, 0])
+  frame way = place(origin: [0, 0, bed], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pad_seat = place(origin: [24, 0, axis_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame keeper_seat = place(origin: [12, 0, 8.9], z: [0, 0, 1], x: [1, 0, 0])
+}

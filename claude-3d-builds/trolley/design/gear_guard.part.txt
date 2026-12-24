@@ -1,0 +1,17 @@
+partdown 2
+part "歯車のカバー" {
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  made by thermoform
+  color "#cfe0e6"
+  // Clear, so the gears can be seen and fingers stay out. Local origin on the crossing of the axes, x forward, y outward, z up.
+  sketch o_ on xy(-37) { s = rect(81, 85, center: [2.5, 3], corner: 14) }
+  box = extrude(o_, 74)
+  soft = fillet(edges(box.start, box.sides) + edges(box.end, box.sides), 3)
+  sketch i_ on xy(35) { s = rect(76.4, 81, center: [2.5, 3], corner: 12) }
+  hollow = cut(i_, depth: 70)
+  sketch h1_ on xz(60) { s = circle(d: 23) }
+  shaft_hole = cut(h1_, depth: 60)
+  sketch h2_ on yz(60) { s = circle(d: 23) }
+  rail_hole = cut(h2_, depth: 60)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

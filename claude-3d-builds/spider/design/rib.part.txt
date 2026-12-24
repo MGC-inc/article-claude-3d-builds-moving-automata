@@ -1,0 +1,14 @@
+partdown 2
+part "長い肋骨" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  // Local x is along the body's cross axis, y is the distance from its middle line.
+  sketch plan on xy {
+    band = path([-37, 44], spline([[-31, 52], [-20, 57.6], [0, 61.5], [20, 57.6], [31, 52], [37, 44]]), line([37, 49]), spline([[32, 56.8], [20, 62.6], [0, 66.5], [-20, 62.6], [-32, 56.8], [-37, 49]]), line([-37, 44]))
+    feet_ = rect(7, 7, center: [-34, 46.5]) + rect(7, 7, center: [34, 46.5]) + rect(6, 5.4, center: [1.5, 62.2]) + rect(6, 4.4, center: [16.5, 58.4]) + rect(6, 4.4, center: [-16.5, 58.4])
+    outline = round(band + feet_, 0.8) - rect(4.05, 20, center: [34, 33]) - rect(4.05, 20, center: [-34, 33]) - rect(3.05, 20, center: [1.5, 49.5]) - rect(3.05, 20, center: [16.5, 46.2]) - rect(3.05, 20, center: [-16.5, 46.2])
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

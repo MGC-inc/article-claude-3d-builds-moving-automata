@@ -1,0 +1,18 @@
+partdown 2
+part "レバー" {
+  material "PETG"
+  made by print
+  color "#ee6f4a"
+  // Ring with three scroll slots and one long arm. Nothing has to be gripped: push the round end with the palm. Local x along the arm.
+  sketch plan on xy(3.7) {
+    slots = spin(stroke([33.57581, 11.91557], spline([[33.60378, 9.83207], [33.47573, 7.75611], [33.1927, 5.69951], [32.75663, 3.67397], [32.17034, 1.69102], [31.43751, -0.23807], [30.56267, -2.10232]]), width: 5.4), count: 3)
+    ends = spin(circle(d: 5.4, center: [33.57581, 11.91557]) + circle(d: 5.4, center: [30.56267, -2.10232]), count: 3)
+    outer = round(circle(r: 45.5) + slot(from: [30, 0], to: [195.0, 0], width: 40, end_width: 26) + circle(d: 56, center: [195.0, 0]), 14)
+    s = outer - circle(r: 22.5) - turn(slots + ends, 0 deg) - slot(from: [66, 0], to: [146, 0], width: 14, end_width: 9)
+  }
+  body = extrude(plan, 8)
+  sketch pad_ on xy(3.7) { s = circle(d: 56, center: [195.0, 0]) }
+  palm = extrude(pad_, 23)
+  soft = fillet(edges(palm.end, palm.sides), 6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

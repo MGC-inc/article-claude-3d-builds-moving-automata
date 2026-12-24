@@ -1,0 +1,15 @@
+partdown 2
+part "ゆっくり回る歯車（48枚）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param teeth: count = 48 "歯の数"
+  sketch plan on xy {
+    teeth_line = round(gear(48, module: 0.8, backlash: 0.22), 0.15)
+    spoke = stroke([0, 0], spline([[10.86226, 3.1147], [16.89871, 2.61606]]), width: 2.2)
+    windows = round(circle(r: 15.6) - circle(r: 7) - spin(spoke, count: 5), 1.04)
+    outline = teeth_line - windows - circle(d: 5)
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

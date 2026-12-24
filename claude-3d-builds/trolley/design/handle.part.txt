@@ -1,0 +1,15 @@
+partdown 2
+part "持ち手" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by bend then weld then coat
+  color "#f0b323"
+  // Steel tube 28 x 1.6 mm. The two plates are welded to the tube and fixed on the shaft. x forward, z up, origin on the shaft.
+  pipe = tube(along: [[-36.0, 120.0, -16], [-36.0, 120.0, 758.0], [-36.0, -120.0, 758.0], [-36.0, -120.0, -16]], d: 28, wall: 1.8, bend: 55)
+  sketch lug_ on xz(-127.0) { s = round(circle(r: 17) + polygon([[0, -17], [-36.0, -14], [-36.0, 44], [0, 17]]), 3) - circle(d: 20) }
+  lug_a = extrude(lug_, 14)
+  sketch lug2_ on xz(113.0) { s = round(circle(r: 17) + polygon([[0, -17], [-36.0, -14], [-36.0, 44], [0, 17]]), 3) - circle(d: 20) }
+  lug_b = extrude(lug2_, 14)
+  sketch rung_ on xz(-120.0) { s = circle(d: 20, center: [-36.0, 300]) }
+  rung = extrude(rung_, 240.0)
+  frame base = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "持ち手の受けゴム" {
+  material "EPDM rubber" (density: 0.0012 g/mm3)
+  bought
+  designation "ゴム足 直径20 × 7 mm"
+  color "#24272a"
+  sketch plan on xy { s = circle(d: 20) }
+  pad = extrude(plan, 6.9)
+  soft = fillet(edges(pad.end, pad.sides), 1.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

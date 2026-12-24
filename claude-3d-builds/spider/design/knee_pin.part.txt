@@ -1,0 +1,10 @@
+partdown 2
+part "ひざのピン" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  param g: length = 7 "長さ"
+  sketch side on xz { half = polygon([[0, 0], [1.5, 0], [1.5, g + 0.2], [2.8, g + 0.2], [2.3, g + 1], [0, g + 1]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

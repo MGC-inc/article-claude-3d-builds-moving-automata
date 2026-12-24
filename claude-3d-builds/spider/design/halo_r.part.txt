@@ -1,0 +1,13 @@
+partdown 2
+part "目をつる板（右）" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  // Horizontal half ring with an arm for one eye. Its edge lies in notches of the hoop.
+  sketch plan on xy {
+    band = (circle(r: 47) - circle(r: 36.4)) & polygon([[3, -60], [31.6, -60], [31.6, 60], [3, 60]])
+    outline = round(band + stroke([26.5, -34], spline([[27.2, -50], [26, -64], [24.0, -76.0]]), width: 8) + circle(d: 12, center: [24.0, -76.0]), 1.2) - (rect(3.1, 30, center: [16.5, 55.34802]) + rect(3.1, 30, center: [16.5, -55.34802]) + rect(4.1, 30, center: [34, 31.94265]) + rect(4.1, 30, center: [34, -31.94265])) - circle(d: 7, center: [24.0, -76.0])
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

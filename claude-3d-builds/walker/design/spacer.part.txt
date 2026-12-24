@@ -1,0 +1,11 @@
+partdown 2
+part "真ちゅうの間隔管" {
+  material "360 brass"
+  bought
+  designation "真ちゅう管 外径6 内径3.1 × {l} mm"
+  color "#c9a24b"
+  param l: length = 11
+  sketch plan on xy { ring_ = circle(d: 6) - circle(d: 3.1) }
+  tube_ = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "小さいかさ歯車（16枚）" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  param x: count = 16
+  sketch big on xy(6.4) { outline = gear(16, module: 0.8, cone: 45.0000 deg, backlash: 0.12) }
+  sketch small on xy(4.352) { outline = gear(16, module: 0.544, cone: 45.0000 deg, backlash: 0.0816) }
+  teeth_ = loft([small, big])
+  sketch hub_plan on xy(5.9) { hub = circle(d: 5.4) }
+  hub = extrude(hub_plan, 3.35)
+  sketch bore_plan on xy(-0.648) { bore = circle(d: 2.5) }
+  bore = cut(bore_plan, depth: 60, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

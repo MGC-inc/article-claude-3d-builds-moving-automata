@@ -1,0 +1,9 @@
+partdown 2
+part "止めピンのさや" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by turn
+  color "#34393d"
+  sketch side on xz { s = polygon([[5.1, 5.05], [11, 5.05], [11, 9], [8.5, 9], [8.5, 23], [5.1, 23]]) }
+  body = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

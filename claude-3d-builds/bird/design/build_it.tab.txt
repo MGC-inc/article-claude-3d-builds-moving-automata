@@ -1,0 +1,335 @@
+{
+ "title": "Build it",
+ "about": "印刷する部品と組み立ての順番",
+ "show": "build",
+ "format": "2.126",
+ "buy": [
+  {
+   "name": "PLAフィラメント（生成り・黒灰・真鍮色・青灰・朱）",
+   "note": "1色でも作れます"
+  },
+  {
+   "name": "瞬間接着剤（ゼリー状）",
+   "count": 1
+  },
+  {
+   "name": "1.75 mm フィラメントの切れ端",
+   "note": "長さ9 mm × 6本。胴体と首の位置合わせ用"
+  }
+ ],
+ "tools": [
+  "細い棒やすり",
+  "4.5 mm のドリル刃（穴がきついとき手で回す）",
+  "カッター"
+ ],
+ "before": [
+  {
+   "title": "先に小さい部品で試す",
+   "note": "「羽のリンク」と「羽の付け根」を1個ずつ印刷。\nリンクの軸が穴の中で軽く回れば、そのまま全部を印刷。\nきつければ穴を 4.5 mm の刃で手でさらう。"
+  }
+ ],
+ "steps": [
+  {
+   "title": "台座の裏にゴム足を貼る",
+   "note": "4つのくぼみに1個ずつ。\nこれがないと、片手で回したときに台座がすべります。",
+   "moves": [
+    {
+     "on": "plinth",
+     "up": "-z"
+    },
+    {
+     "add": [
+      "foot_a",
+      "foot_b",
+      "foot_c",
+      "foot_d"
+     ],
+     "on": "plinth",
+     "from": "-z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "フレームを台座に接着する",
+   "note": "丸い肩のある側が、鳥の頭の側です。",
+   "moves": [
+    {
+     "on": "plinth",
+     "up": "+z"
+    },
+    {
+     "add": "frame_",
+     "on": "plinth",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "支柱をフレームに接着する",
+   "note": "四角い差し込みを奥まで。\n中の角穴に接着剤を入れないこと。",
+   "moves": [
+    {
+     "add": "post",
+     "on": "frame_",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "角棒を支柱の上から入れる",
+   "note": "自分の重さで、すとんと落ちればよし。\n引っかかるなら角をやすりで軽くこする。",
+   "moves": [
+    {
+     "add": "slider",
+     "on": "post",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "羽のロッドと長い軸を入れる",
+   "note": "羽のロッドの輪を、大きい偏心カムにはめる。\n2枚の板のあいだに置き、長い軸を右から通す。\n接着剤は偏心カムの中だけに1滴。",
+   "moves": [
+    {
+     "add": "rod_wing",
+     "on": "cam_wing",
+     "from": "-x"
+    },
+    {
+     "add": "cam_wing",
+     "on": "frame_",
+     "from": "-y"
+    },
+    {
+     "add": "shaft_a",
+     "on": "frame_",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "短いピンで角棒とつなぐ",
+   "note": "フレームの縦長の窓から、11.4 mm のピンを通す。\n接着剤はロッドの穴だけ。角棒の穴では回るように。",
+   "moves": [
+    {
+     "add": "rod_pin_part",
+     "on": "rod_wing",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "リンクと羽の付け根を掛ける",
+   "note": "接着しない。リンク2個を角棒の頭に、前から差す。\nもう一方の軸に、羽の付け根の短い腕を掛ける。",
+   "moves": [
+    {
+     "add": [
+      "link_r",
+      "link_l"
+     ],
+     "on": "slider",
+     "from": "-y"
+    },
+    {
+     "add": "rocker_r",
+     "on": "link_r",
+     "from": "+y"
+    },
+    {
+     "add": "rocker_l",
+     "on": "link_l",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "首のロッドと短い軸を入れる",
+   "note": "小さい偏心カムと短い軸で、同じ手順。\nどちらの軸も、指で軽く回ることを確かめる。",
+   "moves": [
+    {
+     "add": "rod_neck",
+     "on": "cam_neck",
+     "from": "-x"
+    },
+    {
+     "add": "cam_neck",
+     "on": "frame_",
+     "from": "-y"
+    },
+    {
+     "add": "shaft_b",
+     "on": "frame_",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "歯車を2つはめる",
+   "note": "2本の軸の平らな面を、両方とも真上に向ける。\nその向きのまま、大小の歯車を右から差して接着。",
+   "moves": [
+    {
+     "add": "gear_large",
+     "on": "shaft_b",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "gear_small",
+     "on": "shaft_a",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "首の左右と赤い頭頂を貼る",
+   "note": "フィラメントの切れ端2本で位置を合わせて接着。\n乾いたら、横穴に 25.6 mm のピンが軽く通るか確かめる。\nてこの穴に、首のロッドの軸を差す。",
+   "moves": [
+    {
+     "add": "neck_l",
+     "on": "rod_neck",
+     "from": "-x"
+    },
+    {
+     "add": "neck_r",
+     "on": "neck_l",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "crown",
+     "on": "neck_l",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "neck_pin",
+     "on": "neck_l",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "胴体で全部をはさむ",
+   "note": "長い軸を回して、羽の付け根をほぼ水平にする。\n左の胴体に尾羽、脚、位置合わせの4本を入れる。\n支柱のつばと首のピンをはさみ、右の胴体を閉じる。\n接着剤は合わせ面のふちだけ。",
+   "moves": [
+    {
+     "add": "body_l",
+     "on": "post",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "tail",
+      "legs"
+     ],
+     "on": "body_l",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "body_r",
+     "on": "body_l",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "羽の軸を後ろから差す",
+   "note": "48 mm のピンを2本。\n羽の付け根の穴を通し、前で止まるまで。\n接着剤は最後の 5 mm だけ。",
+   "moves": [
+    {
+     "add": [
+      "hinge_pin_r",
+      "hinge_pin_l"
+     ],
+     "on": "body_r",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "羽を貼り合わせて付ける",
+   "note": "黒い風切羽を、白い羽の平らな裏に貼る。\n裏のくぼみを羽の付け根の板にかぶせて接着。\n胴体の窓に接着剤をはみ出させないこと。",
+   "moves": [
+    {
+     "add": "wing_r",
+     "on": "rocker_r",
+     "from": [
+      0.7571,
+      0,
+      0.6534
+     ],
+     "glue": true
+    },
+    {
+     "add": "wing_l",
+     "on": "rocker_l",
+     "from": [
+      -0.7571,
+      0,
+      0.6534
+     ],
+     "glue": true
+    },
+    {
+     "add": "feathers_r",
+     "on": "wing_r",
+     "from": [
+      0.6534,
+      0,
+      -0.7571
+     ],
+     "glue": true
+    },
+    {
+     "add": "feathers_l",
+     "on": "wing_l",
+     "from": [
+      -0.6534,
+      0,
+      -0.7571
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "ハンドルを付けて回す",
+   "note": "腕を長い軸に接着し、つまみを差して留めを接着。\nつまみ自体は回るように。\n一晩おいてから、ゆっくり1回転。重い所があれば無理に回さず、そこを削る。",
+   "moves": [
+    {
+     "add": "handle",
+     "on": "shaft_a",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "knob",
+     "on": "handle",
+     "from": "+x"
+    },
+    {
+     "add": "knob_cap",
+     "on": "handle",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "rocker_r",
+  "rocker_l"
+ ]
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "立て軸の受け" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  // Glued to the left side plate. Local z is up.
+  sketch plan on xy { outline = round(circle(d: 9) + rect(10, 9, center: [-3, 0], corner: 1), 0.8) - circle(d: 4.1) }
+  plate = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "にぎり" {
+  material "EPDM rubber" (density: 0.0012 g/mm3)
+  bought
+  designation "スポンジグリップ 内径28 × 124 mm"
+  color "#24272a"
+  sketch side on xz { s = path([14.05, -62], line([17.5, -62]), arc([19, -59], through: [18.6, -61]), line([19, 59]), arc([17.5, 62], through: [18.6, 61]), line([14.05, 62])) }
+  grip = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

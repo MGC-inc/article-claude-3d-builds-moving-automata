@@ -1,0 +1,26 @@
+partdown 2
+part "偏心カム" {
+  material "PLA"
+  made by print(walls: 4, infill: 40)
+  color "#c9a24b"
+  param throw: length = 6 in 3..8 "ずらす量"
+  param x0: length = 3.2 "カムの左の面"
+  param x1: length = 8.5 "カムの右の面"
+  param phase: angle = 0 "向き"
+  let r = throw + 6
+  let c = [throw * cos(phase), throw * sin(phase)]
+  // Flange: keeps the rod's ring on, and runs against the right side plate.
+  sketch flange_plan on yz(10.2) { flange = circle(r: r + 2, center: c) }
+  flange = extrude(flange_plan, 10.2 - x1, down: true)
+  sketch cam_plan on yz(x0) { cam = circle(r: r, center: c) }
+  cam = extrude(cam_plan, x1 - x0)
+  // Sleeve to the left side plate, so the shaft can't wander.
+  sketch sleeve_plan on yz(-10.2) { sleeve = circle(d: 13) }
+  sleeve = extrude(sleeve_plan, x0 + 10.2)
+  // D-shaped bore, 0.1 a side: pushes on by hand, with a drop of glue.
+  sketch bore_plan on yz(-11) { bore = circle(d: 8.2) & rect(20, 20, center: [0, 3.1 - 10]) }
+  bore = cut(bore_plan)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [0, throw * cos(phase), throw * sin(phase)], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(flange.start, at: [0, 0])
+}

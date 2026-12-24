@@ -1,0 +1,10 @@
+partdown 2
+part "足の台" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by saw then drill
+  color "#7a4e33"
+  // One on each side. The three clock plates stand in its slots.
+  sketch side on yz(-9) { outline = path([-78, 0], line([104, 0]), line([104, 5]), spline([[74, 13], [40, 16], [0, 16], [-40, 13], [-78, 5]]), line([-78, 0])) - rect(4.1, 40, center: [-28, 24]) - rect(4.1, 40, center: [26, 24]) - rect(4.1, 40, center: [78, 24]) }
+  body = extrude(side, 18)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

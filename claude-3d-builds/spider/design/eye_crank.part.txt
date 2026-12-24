@@ -1,0 +1,9 @@
+partdown 2
+part "目を動かすクランク" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  sketch plan on xy { outline = circle(d: 13) - circle(d: 4) - circle(d: 2, center: [3.6, 0]) }
+  plate = extrude(plan, 2.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

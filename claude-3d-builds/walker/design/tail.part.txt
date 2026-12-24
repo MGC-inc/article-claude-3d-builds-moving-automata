@@ -1,0 +1,16 @@
+partdown 2
+part "尾" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by carve
+  color "#7a4e33"
+  // Carved, with a slot that slides over the end of the spine.
+  tail = sculpt([
+    limb([[-182.2, 0, 65], [-201.2, 0, 74], [-221.2, 2, 95], [-231.2, 5, 122], [-223.2, 7, 148], [-208.2, 8, 156]], d: [[16, 14, 20], [15, 12, 17], 12, 9, 6.5, 3]),
+    limb([[-195.2, 0, 72], [-217.2, -1, 80], [-241.2, -4, 100], [-247.2, -6, 116]], d: [10, 9, 6, 2.5])
+  ], blend: 5, detail: 0.7)
+  sketch slot_ on xz { s = rect(40, 60, center: [-172.6, 64]) }
+  slot_cut = cut(slot_, depth: 6.1, both: true)
+  sketch trim on xz { s = rect(40, 80, center: [-157.6, 64]) }
+  trim_cut = cut(trim)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

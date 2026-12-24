@@ -1,0 +1,9 @@
+partdown 2
+part "スタンド" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by bend then coat
+  color "#3a3f42"
+  // One bent rod, 12 mm. Swings back and up while sowing. Local origin on the pivot, x forward.
+  leg = tube(along: [[-22, -128, -105.8], [-16, -96, -105.8], [0, -39, 0], [0, 39, 0], [-16, 96, -105.8], [-22, 128, -105.8]], d: 12, bend: 16)
+  frame base = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

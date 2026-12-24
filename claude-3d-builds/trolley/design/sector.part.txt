@@ -1,0 +1,10 @@
+partdown 2
+part "止め板" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by laser
+  color "#aeb3b8"
+  // Two holes, 90 degrees apart: handle up, handle down. Local z along the shaft, y down, x forward.
+  sketch plan on xy { s = round(circle(r: 18) + slot(from: [0, 0], to: [0, -27], width: 22) + slot(from: [0, 0], to: [-27, 0], width: 22) + (circle(r: 38) & rect(40, 40, center: [-20, -20])), 4) - circle(d: 20) - circle(d: 10.3, center: [0, -27]) - circle(d: 10.3, center: [-27, 0]) }
+  plate = extrude(plan, 6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

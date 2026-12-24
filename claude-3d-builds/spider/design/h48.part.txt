@@ -1,0 +1,15 @@
+partdown 2
+part "ブレーキの歯車（48枚）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param teeth: count = 48 "歯の数"
+  sketch plan on xy {
+    teeth_line = round(gear(48, module: 0.6, backlash: 0.18), 0.15)
+    spoke = stroke([0, 0], spline([[8.62732, 2.47385], [12.79756, 1.98117]]), width: 2.2)
+    windows = round(circle(r: 11.45) - circle(r: 6.5) - spin(spoke, count: 5), 0.88)
+    outline = teeth_line - windows - circle(d: 5)
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

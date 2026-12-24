@@ -1,0 +1,25 @@
+partdown 2
+part "種を入れる箱" {
+  material "Clear PP" (density: 0.000905 g/mm3)
+  made by thermoform
+  color "#dfe9ea"
+  // Vacuum-formed. The foot sits in the mouth of the two housing halves.
+  sketch a0 on xy(286.0) { s = rect(37, 13.6, corner: 2) }
+  sketch a1 on xy(338.0) { s = rect(176, 136, corner: 16) }
+  funnel = loft([a0, a1])
+  sketch neck_ on xy(272.0) { s = rect(37, 13.6, corner: 2) }
+  neck = extrude(neck_, 14.2)
+
+  sketch b1 on xy(338.0) { s = rect(176, 136, corner: 16) }
+  box = extrude(b1, 92.0)
+  sketch lip_ on xy(427.0) { s = rect(204, 148, center: [-8, 0], corner: 20) }
+  lip = extrude(lip_, 3)
+  sketch c0 on xy(285.5) { s = rect(33, 9.6, corner: 1) }
+  sketch c1 on xy(339.0) { s = rect(171, 131, corner: 14) }
+  hollow1 = cut(loft: [c0, c1])
+  sketch n1 on xy(287.0) { s = rect(33, 9.6, corner: 1) }
+  hollow0 = cut(n1, depth: 60)
+  sketch d1 on xy(435.0) { s = rect(171, 131, corner: 14) }
+  hollow2 = cut(d1, depth: 96.2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "ボトルをおさえる指" {
+  material "PETG"
+  made by print
+  color "#2b7a80"
+  // Swings on the post. When the bottle is dragged round, it wedges tighter. Local origin on the pivot.
+  sketch plan on xy { s = round(circle(d: 24) + slot(from: [0, 0], to: [-11.28084, 17.37097], width: 20) + slot(from: [0, 0], to: [23.72345, -10.82581], width: 14), 4) - circle(d: 8.4) - circle(r: 37.2, center: [-24.46768, 56.96782]) }
+  finger = extrude(plan, 46)
+  soft = chamfer(edges(finger.start, finger.sides) + edges(finger.end, finger.sides), 1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

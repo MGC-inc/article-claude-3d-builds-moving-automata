@@ -1,0 +1,10 @@
+partdown 2
+part "にぎり" {
+  material "PLA"
+  made by print
+  color "#2f8f6b"
+  // Pushed on a 6 mm steel pin.
+  sketch side on xz { s = path([3, 28], line([6.6, 28]), spline([[6.2, 32], [8.6, 41], [8, 48]]), arc([4, 51], through: [6.9, 50.3]), line([0, 51]), line([0, 44]), line([3, 44])) }
+  knob = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

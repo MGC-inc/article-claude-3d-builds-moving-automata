@@ -1,0 +1,9 @@
+partdown 2
+part "台" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e3c999"
+  sketch plan on xy { s = rect(300, 150, corner: 14) - rect(80, 8.1, center: [-90, 4]) - rect(80, 8.1, center: [90, 4]) - rect(8.1, 40, center: [-110, 34.05]) - rect(8.1, 40, center: [110, 34.05]) }
+  board = extrude(plan, 12)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "円板の軸" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  made by turn
+  color "#b9bdc1"
+  sketch plan on xy { s = turn(circle(d: 12) & rect(24, 24, center: [-6.96, 0]), 0 deg) }
+  rod = extrude(plan, 92)
+  ends = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

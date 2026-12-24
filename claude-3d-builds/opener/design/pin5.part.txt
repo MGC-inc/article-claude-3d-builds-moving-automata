@@ -1,0 +1,12 @@
+partdown 2
+part "ピン 5 mm" {
+  material "304 stainless"
+  bought
+  designation "平行ピン 直径5 × {l} mm"
+  color "#b4bac0"
+  param l: length = 18
+  sketch plan on xy { s = circle(d: 5) }
+  rod = extrude(plan, l)
+  ends = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 0.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

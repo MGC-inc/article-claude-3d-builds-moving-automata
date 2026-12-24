@@ -1,0 +1,14 @@
+partdown 2
+part "皿ねじ" {
+  material "Class 8.8 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 640 MPa)
+  bought
+  designation "六角穴付き皿ねじ ISO 10642 M5 × {length}"
+  color "#8f959c"
+  param length: length = 16 "長さ"
+  // Top of the head at the origin, the shank runs down -z.
+  sketch half on xz { half = polygon([[0, -0.5], [4.9, -0.5], [2.5, -2.9], [2.5, -length + 0.5], [2, -length], [0, -length]]) }
+  screw = revolve(half, axis: y)
+  sketch hex on xy { hex = ngon(6, across: 3) }
+  socket = cut(hex, depth: 2.4)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

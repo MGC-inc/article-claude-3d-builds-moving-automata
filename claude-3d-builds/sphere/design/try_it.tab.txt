@@ -1,0 +1,337 @@
+{
+ "title": "Try it",
+ "about": "おもりを巻いて輪を回す",
+ "show": "world",
+ "format": "2.126",
+ "physics": 6,
+ "result": "simulated",
+ "place": {
+  "like": "dining_table"
+ },
+ "joints": {
+  "esc": {
+   "friction": "0.0002 N·m"
+  },
+  "click0": {
+   "spring": "0.00001 N·m/deg",
+   "rest": 12,
+   "friction": "0 N·m",
+   "sound": "ratchet"
+  },
+  "click1": {
+   "spring": "0.00001 N·m/deg",
+   "rest": 12,
+   "friction": "0 N·m",
+   "sound": "ratchet"
+  },
+  "drum": {
+   "friction": "0.001 N·m",
+   "sound": "ratchet",
+   "start": -486.667
+  },
+  "t_pivot1": {
+   "friction": "0.0008 N·m"
+  },
+  "t_pivot2": {
+   "friction": "0.0006 N·m"
+  },
+  "t_pivot3": {
+   "friction": "0.0004 N·m"
+  },
+  "t_pivot4": {
+   "friction": "0.00025 N·m"
+  },
+  "t_axis_g": {
+   "friction": "0.0001 N·m"
+  },
+  "swing": {
+   "friction": "0 N·m",
+   "damping": "0.0000005 N·m·s/deg"
+  }
+ },
+ "design": {
+  "standIns": {
+   "hoop": [],
+   "sun1": [],
+   "bush1": [],
+   "pivot1": [],
+   "tail_pivot1": [],
+   "ring1": [],
+   "ax1_0": [],
+   "m1_0": [],
+   "g1_0": [],
+   "b1_1": [],
+   "g1_1": [],
+   "p1_1": [],
+   "b1_2": [],
+   "g1_2": [],
+   "p1_2": [],
+   "b1_3": [],
+   "g1_3": [],
+   "p1_3": [],
+   "b1_4": [],
+   "g1_4": [],
+   "p1_4": [],
+   "b1_5": [],
+   "g1_5": [],
+   "p1_5": [],
+   "b1_6": [],
+   "g1_6": [],
+   "p1_6": [],
+   "b1_7": [],
+   "g1_7": [],
+   "p1_7": [],
+   "b1_8": [],
+   "g1_8": [],
+   "p1_8": [],
+   "b1_9": [],
+   "ax1_1": [],
+   "g1_9": [],
+   "m1_1": [],
+   "stud1_1": [],
+   "stud1_2": [],
+   "stud1_3": [],
+   "stud1_4": [],
+   "stud1_5": [],
+   "stud1_6": [],
+   "stud1_7": [],
+   "stud1_8": [],
+   "sun2": [],
+   "bush2": [],
+   "pivot2": [],
+   "tail_pivot2": [],
+   "ring2": [],
+   "ax2_0": [],
+   "m2_0": [],
+   "g2_0": [],
+   "b2_1": [],
+   "g2_1": [],
+   "p2_1": [],
+   "b2_2": [],
+   "g2_2": [],
+   "p2_2": [],
+   "b2_3": [],
+   "g2_3": [],
+   "p2_3": [],
+   "b2_4": [],
+   "g2_4": [],
+   "p2_4": [],
+   "b2_5": [],
+   "g2_5": [],
+   "p2_5": [],
+   "b2_6": [],
+   "g2_6": [],
+   "p2_6": [],
+   "b2_7": [],
+   "ax2_1": [],
+   "g2_7": [],
+   "m2_1": [],
+   "stud2_1": [],
+   "stud2_2": [],
+   "stud2_3": [],
+   "stud2_4": [],
+   "stud2_5": [],
+   "stud2_6": [],
+   "driven2": [],
+   "sun3": [],
+   "bush3": [],
+   "pivot3": [],
+   "tail_pivot3": [],
+   "ring3": [],
+   "ax3_0": [],
+   "m3_0": [],
+   "g3_0": [],
+   "b3_1": [],
+   "g3_1": [],
+   "p3_1": [],
+   "b3_2": [],
+   "g3_2": [],
+   "p3_2": [],
+   "b3_3": [],
+   "g3_3": [],
+   "p3_3": [],
+   "b3_4": [],
+   "g3_4": [],
+   "p3_4": [],
+   "b3_5": [],
+   "ax3_1": [],
+   "g3_5": [],
+   "m3_1": [],
+   "stud3_1": [],
+   "stud3_2": [],
+   "stud3_3": [],
+   "stud3_4": [],
+   "driven3": [],
+   "sun4": [],
+   "bush4": [],
+   "pivot4": [],
+   "tail_pivot4": [],
+   "ring4": [],
+   "ax4_0": [],
+   "m4_0": [],
+   "g4_0": [],
+   "b4_1": [],
+   "g4_1": [],
+   "p4_1": [],
+   "b4_2": [],
+   "g4_2": [],
+   "p4_2": [],
+   "b4_3": [],
+   "ax4_1": [],
+   "g4_3": [],
+   "m4_1": [],
+   "stud4_1": [],
+   "stud4_2": [],
+   "driven4": [],
+   "axis_g": [],
+   "globe": [],
+   "bush5a": [],
+   "bush5b": [],
+   "driven5": [],
+   "plate_front": [],
+   "plate_back": [],
+   "plate_rear": [],
+   "eye_front_b": [],
+   "eye_front_e": [],
+   "eye_front_c": [],
+   "eye_back_b": [],
+   "eye_back_e": [],
+   "eye_back_c": [],
+   "eye_back_g": [],
+   "eye_rear_g": [],
+   "post_fr": [],
+   "post_br": [],
+   "post_rr": [],
+   "low_fr": [],
+   "low_rr": [],
+   "post_fl": [],
+   "post_bl": [],
+   "post_rl": [],
+   "low_fl": [],
+   "low_rl": [],
+   "esc_arbor": [],
+   "arbor_b": [],
+   "arbor_c": [],
+   "bevel_ring": [],
+   "bevel_b": [],
+   "wheel_b": [],
+   "pinion_e": [],
+   "pinion_b": [],
+   "wheel_c": [],
+   "pinion_c": [],
+   "great": [],
+   "arbor_g": [],
+   "drum_": [],
+   "winder": [],
+   "weight": [],
+   "pallet_pin": [],
+   "pendulum": [],
+   "bob": [],
+   "cord": []
+  }
+ },
+ "camera": {
+  "from": [
+   24,
+   8
+  ],
+  "at": [
+   0,
+   0,
+   -120
+  ],
+  "span": 1050
+ },
+ "scenes": [
+  {
+   "title": "巻いて時を刻む",
+   "seconds": 30,
+   "floor": {
+    "z": -405.68
+   },
+   "expect": [
+    "design stays upright",
+    "turns of esc over 1.5",
+    "turns of t_pivot1 over 0.35"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.05,
+     "change": "cord",
+     "opacity": 0
+    },
+    {
+     "t": 0.6,
+     "for": 2.2,
+     "drive": "sink",
+     "to": 0,
+     "grip": "weight",
+     "most": "40 N",
+     "steady": false,
+     "button": "おもりを持ち上げる"
+    },
+    {
+     "t": 4.2,
+     "for": 0.6,
+     "drive": "swing",
+     "to": 6,
+     "steady": false,
+     "hand": false,
+     "button": "振り子をつつく"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "がんぎ車の回転",
+     "turns": "esc"
+    },
+    {
+     "name": "輪 1 の回転",
+     "turns": "t_pivot1"
+    }
+   ]
+  }
+ ],
+ "grips": {
+  "weight": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    -1
+   ]
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "hoop",
+     -2.9,
+     52,
+     -195.68
+    ],
+    [
+     "weight",
+     0,
+     0,
+     -31.9
+    ]
+   ],
+   "color": "#8a6a44",
+   "d": 1.2,
+   "stiffness": "0.00001 N/mm"
+  }
+ ]
+}

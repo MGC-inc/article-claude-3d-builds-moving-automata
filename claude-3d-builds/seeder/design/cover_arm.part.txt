@@ -1,0 +1,14 @@
+partdown 2
+part "土をかぶせる板" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by laser then bend then weld then coat
+  color "#2f5d46"
+  // Swings on its pivot and drags the soil back over the row. Local origin on the pivot.
+  sketch hub_ on xz(-26) { s = circle(d: 16) - circle(d: 8.3) }
+  hub = extrude(hub_, 52)
+  sketch arm_ on xz(-3) { s = stroke([0, 0], spline([[-12, -34], [-34, -66]]), width: 13) - circle(d: 8.3) }
+  arm = extrude(arm_, 6)
+  sketch wing_ on xy(-88) { s = stroke([-26, 0], line([-62, 44]), width: 4) + stroke([-26, 0], line([-62, -44]), width: 4) + rect(16, 9, center: [-30, 0]) }
+  wing = extrude(wing_, 30)
+  frame base = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

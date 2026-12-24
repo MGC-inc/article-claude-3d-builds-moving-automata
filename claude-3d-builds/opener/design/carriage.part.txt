@@ -1,0 +1,22 @@
+partdown 2
+part "上下する頭" {
+  material "PETG"
+  made by print
+  color "#efebe3"
+  // Slides on the two rods and rests on the cap by its own weight.
+  sketch ring_ on xy(-12) { s = round(circle(r: 57) + polygon([[0, 50], [-74.0, 43.0], [-74.0, -43.0], [0, -50]]) + slot(from: [-74.0, -30.0], to: [-74.0, 30.0], width: 27), 5) - circle(r: 47) }
+  body = extrude(ring_, 12)
+  sketch sleeve_ on xy(-12) { s = circle(r: 12, center: [-74.0, 30.0]) + circle(r: 12, center: [-74.0, -30.0]) }
+  sleeves = extrude(sleeve_, 38)
+  sketch seat_ on xy(0) { s = circle(r: 50.4) }
+  seat = cut(seat_, depth: 6.6)
+  sketch rods_ on xy(40) { s = circle(d: 10.4, center: [-74.0, 30.0]) + circle(d: 10.4, center: [-74.0, -30.0]) }
+  rod_holes = cut(rods_, depth: 80)
+  sketch lift_ on xy(-1) { s = rect(20, 26, center: [-74.0, 0], corner: 4) }
+  lift = extrude(lift_, 28.2)
+  sketch mag_ on xy(27.2) { s = circle(d: 10.1, center: [-74.0, 0]) }
+  magnet_hole = cut(mag_, depth: 3.1)
+  sketch scr_ on xy(0) { s = repeat(circle(d: 2.6), at: [[-4.67155, 53.39604], [-41.05998, 34.45342], [-41.05998, -34.45342], [-4.67155, -53.39604]]) }
+  screw_holes = cut(scr_, depth: 9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+partdown 2
+part "糸を巻く胴" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by turn
+  color "#7a4e33"
+  sketch side on xz { half = polygon([[3, 0], [23, 0], [23, 2.5], [17.4, 4], [17.4, 18], [23, 19.5], [23, 22], [3, 22]]) }
+  drum = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

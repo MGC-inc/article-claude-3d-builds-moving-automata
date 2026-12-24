@@ -1,0 +1,11 @@
+partdown 2
+part "軸受け" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  // Pressed into the plate, so that steel turns in brass.
+  param l: length = 4 "長さ"
+  sketch plan on xy { t = circle(d: 7) - circle(d: 5.1) }
+  tube_ = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "深さを決めるつまみ" {
+  material "PETG"
+  made by print
+  color "#e07b2c"
+  sketch plan on xy { s = round(circle(d: 26) + spin(circle(d: 9, center: [13, 0]), count: 5), 3) - circle(d: 6) }
+  body = extrude(plan, 12)
+  soft = chamfer(edges(body.end, body.sides), 1.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

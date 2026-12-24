@@ -1,0 +1,14 @@
+partdown 2
+part "ゴム足" {
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  bought
+  designation "貼り付けゴム足 直径{d} × 高さ{h} mm"
+  color "#7a7f84"
+  param d: length = 12 "直径"
+  param h: length = 3.5 "高さ"
+  // Top at the origin; it hangs down.
+  sketch disc_plan on xy { disc = circle(d: d) }
+  disc = extrude(disc_plan, h, down: true)
+  soft = fillet(edges(disc.end, disc.sides), 0.8)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

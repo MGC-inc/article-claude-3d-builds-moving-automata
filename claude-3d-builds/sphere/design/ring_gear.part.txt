@@ -1,0 +1,16 @@
+partdown 2
+part "輪の上の歯車（24枚）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param bore: length = 2.5 "穴の直径"
+  param teeth: count = 24 "歯の数"
+  sketch plan on xy {
+    teeth_line = round(gear(24, module: 1.0, backlash: 0.2), 0.2)
+    spoke = stroke([0, 0], spline([[6.07998, 1.74341], [10.72228, 1.6599]]), width: 2)
+    windows = round(circle(r: 8.85) - circle(r: 3.8) - spin(spoke, count: 5), 0.855)
+    outline = teeth_line - windows - circle(d: bore)
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

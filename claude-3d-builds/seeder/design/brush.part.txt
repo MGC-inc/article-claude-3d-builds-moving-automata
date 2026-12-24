@@ -1,0 +1,12 @@
+partdown 2
+part "はけ" {
+  material "PETG"
+  made by print
+  color "#3a3f42"
+  // Sweeps every seed but one off a pocket. Local origin in the middle of the bristle ends, y points away from the disc.
+  sketch hold_ on xy(-6.8) { h = rect(9, 7, center: [0, 11.5], corner: 1) }
+  holder = extrude(hold_, 13.6)
+  sketch hair_ on xy(-6.2) { h = repeat(rect(1.1, 8.6, center: [0, 4.2]), at: row(from: [-3, 0], to: [3, 0], count: 5)) }
+  hair = extrude(hair_, 12.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "ピン 8 mm" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "平行ピン 直径8 × {l} mm"
+  color "#8d9297"
+  param l: length = 70
+  sketch plan on xy { s = circle(d: 8) }
+  rod = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

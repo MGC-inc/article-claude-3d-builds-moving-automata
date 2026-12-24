@@ -1,0 +1,11 @@
+partdown 2
+part "脚をつる真ちゅう棒" {
+  material "360 brass"
+  bought
+  designation "真ちゅうの丸棒 直径3 × {l} mm"
+  color "#c9a24b"
+  param l: length = 130
+  sketch plan on xy { rod = circle(d: 3) }
+  rod = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

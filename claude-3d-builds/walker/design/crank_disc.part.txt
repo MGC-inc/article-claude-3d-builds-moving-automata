@@ -1,0 +1,17 @@
+partdown 2
+part "クランク円板" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  // Laser cut from 3 mm birch plywood.
+  // Every disc is the same: its two pin holes are 45 degrees apart, which makes the wave.
+  sketch plan on xy {
+    rim = circle(d: 42)
+    ring_zone = circle(r: 16.6) - circle(r: 8.2)
+    slice_ = polygon([[0, 0], [40, -10], [40, 28]])
+    windows = round(ring_zone & turn(slice_, 104 deg), 1.6) + round(ring_zone & turn(slice_, 156 deg), 1.6) + round(ring_zone & turn(slice_, 208 deg), 1.6) + round(ring_zone & turn(slice_, 260 deg), 1.6)
+    outline = rim - windows - circle(d: 6) - circle(d: 3, center: [15, 0]) - circle(d: 3, center: [15 * cos(45 deg), 15 * sin(45 deg)])
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

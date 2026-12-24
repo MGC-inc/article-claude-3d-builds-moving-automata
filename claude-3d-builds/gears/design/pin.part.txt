@@ -1,0 +1,10 @@
+partdown 2
+part "遊星歯車の軸" {
+  material "304 stainless"
+  made by saw
+  color "#b4bac0"
+  sketch plan on xy(4.5) { s = circle(d: 8) }
+  rod = extrude(plan, 26.5)
+  ends = chamfer(edges(rod.end, rod.sides) + edges(rod.start, rod.sides), 0.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

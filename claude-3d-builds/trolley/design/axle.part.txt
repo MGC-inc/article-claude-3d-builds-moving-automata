@@ -1,0 +1,14 @@
+partdown 2
+part "車輪の軸" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "低頭ボルト M8 × 45 mm とナット"
+  color "#aeb3b8"
+  sketch s_ on xy(-24.5) { s = circle(d: 8) }
+  rod = extrude(s_, 49)
+  sketch h_ on xy(21.1) { s = circle(d: 15) }
+  head = extrude(h_, 3.6)
+  sketch n_ on xy(-24.7) { s = ngon(6, across: 13) }
+  nut = extrude(n_, 3.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

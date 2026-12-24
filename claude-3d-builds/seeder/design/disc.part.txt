@@ -1,0 +1,25 @@
+partdown 2
+part "種をひろう円板" {
+  material "POM" (density: 0.00141 g/mm3)
+  made by machine
+  color "#e07b2c"
+  // Six pockets, each for one soybean. Local z is the shaft.
+  sketch plan on xy {
+    lighten = spin(slot(from: [21, 0], to: [27, 0], width: 12), count: 6, step: 60.0 deg)
+    outline = circle(r: 50.0) - turn(circle(d: 12) & rect(24, 24, center: [-6.96, 0]), -90 deg) - turn(lighten, 30.0 deg)
+  }
+  disc = extrude(plan, 14.0)
+  frame pf0 = place(origin: [50, 0, 7.0], z: [1, 0, 0], x: [0, 0, 1])
+  pocket0 = hole(pf0, at: [[0, 0]], d: 8.4, depth: 8.0)
+  frame pf1 = place(origin: [25, 43.30127, 7.0], z: [0.5, 0.86603, 0], x: [0, 0, 1])
+  pocket1 = hole(pf1, at: [[0, 0]], d: 8.4, depth: 8.0)
+  frame pf2 = place(origin: [-25, 43.30127, 7.0], z: [-0.5, 0.86603, 0], x: [0, 0, 1])
+  pocket2 = hole(pf2, at: [[0, 0]], d: 8.4, depth: 8.0)
+  frame pf3 = place(origin: [-50, 0, 7.0], z: [-1, 0, 0], x: [0, 0, 1])
+  pocket3 = hole(pf3, at: [[0, 0]], d: 8.4, depth: 8.0)
+  frame pf4 = place(origin: [-25, -43.30127, 7.0], z: [-0.5, -0.86603, 0], x: [0, 0, 1])
+  pocket4 = hole(pf4, at: [[0, 0]], d: 8.4, depth: 8.0)
+  frame pf5 = place(origin: [25, -43.30127, 7.0], z: [0.5, -0.86603, 0], x: [0, 0, 1])
+  pocket5 = hole(pf5, at: [[0, 0]], d: 8.4, depth: 8.0)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

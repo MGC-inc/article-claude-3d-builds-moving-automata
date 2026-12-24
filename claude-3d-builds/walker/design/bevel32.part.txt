@@ -1,0 +1,14 @@
+partdown 2
+part "かさ歯車（32枚）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by machine
+  color "#e8d3ab"
+  sketch big on xy(9.6) { outline = gear(32, module: 1.2, cone: 63.4349 deg, backlash: 0.12, turn: 0 deg) }
+  sketch small on xy(6.9) { outline = gear(32, module: 0.8625, cone: 63.4349 deg, backlash: 0.08625, turn: 0 deg) }
+  teeth_ = loft([small, big])
+  sketch hub_plan on xy(9.1) { hub = circle(d: 16) }
+  hub = extrude(hub_plan, 5.5)
+  sketch bore_plan on xy(1.9) { bore = circle(d: 6) }
+  bore = cut(bore_plan, depth: 60, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

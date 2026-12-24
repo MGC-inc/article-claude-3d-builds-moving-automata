@@ -1,0 +1,9 @@
+partdown 2
+part "振り子の玉" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  sketch side on xz { half = path([0, 0], line([17, 0]), line([19, 2]), arc([0, 9], through: [11, 7])) }
+  lens = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "かさ歯車（24枚）" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  made by machine
+  color "#f0b323"
+  // Mitre gear, 45 degrees. Local z points to the crossing of the two axes; z = 0 is the large end.
+  param bore: length = 20 "軸の穴"
+  sketch big on xy { s = gear(24, module: 2.5, cone: 45 deg, backlash: 0.15) }
+  sketch small on xy(12) { s = gear(24, module: 1.5, cone: 45 deg, backlash: 0.09) }
+  teeth = loft([big, small])
+  sketch hub_ on xy(-8) { s = circle(d: 40) }
+  hub = extrude(hub_, 8.5)
+  sketch b_ on xy(-9) { s = circle(d: bore) }
+  bore_cut = cut(b_, depth: 60, both: true)
+  soft = chamfer(edges(hub.start, hub.sides), 1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

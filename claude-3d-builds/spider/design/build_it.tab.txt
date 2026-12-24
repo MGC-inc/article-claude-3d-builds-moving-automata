@@ -1,0 +1,1005 @@
+{
+ "title": "Build it",
+ "about": "切る部品と組み立ての順番",
+ "show": "build",
+ "format": "2.126",
+ "buy": [
+  {
+   "name": "白樺合板 3 mm（300 × 300 mm）",
+   "count": 2
+  },
+  {
+   "name": "白樺合板 4 mm（300 × 200 mm）",
+   "count": 1
+  },
+  {
+   "name": "ウォールナット板 3 mm（300 × 300 mm）",
+   "count": 2
+  },
+  {
+   "name": "白樺の丸棒 直径30 mm",
+   "note": "目玉と車輪",
+   "count": 1
+  },
+  {
+   "name": "木と金属用の接着剤",
+   "count": 1
+  },
+  {
+   "name": "時計用の油",
+   "note": "金属の軸に1滴ずつ",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "直径 1・1.6・2・3・4・5 mm のドリル刃",
+  "紙やすり #240",
+  "ピンセット",
+  "ノギス"
+ ],
+ "before": [
+  {
+   "title": "先に脚を1本だけ組む",
+   "note": "車輪のつめが軽く動き、後ろに回らないか確かめる。"
+  }
+ ],
+ "cut": {
+  "laser": {
+   "sheet": [
+    300,
+    300
+   ],
+   "kerf": 0.15
+  }
+ },
+ "steps": [
+  {
+   "title": "四本の脚に車輪を付ける",
+   "note": "つめ車を車輪に接着し、ゴムの輪をはめる。\nつめは軽いばねで、つめ車に当てておく。\n車輪が前にだけ回ることを、一つずつ確かめる。\n前の脚と後ろの脚は、同じ形を裏返したもの。",
+   "moves": [
+    {
+     "on": "leg_FR",
+     "up": "+x"
+    },
+    {
+     "add": "sp_pawl_FR",
+     "on": "leg_FR",
+     "from": "+x"
+    },
+    {
+     "add": "fpawl_FR",
+     "on": "leg_FR",
+     "from": "+x"
+    },
+    {
+     "add": "fpin_FR",
+     "on": "leg_FR",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "tyre_FR",
+     "on": "wheel_FR",
+     "from": "+x"
+    },
+    {
+     "add": "frat_FR",
+     "on": "wheel_FR",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "sp_axle_FR",
+     "on": "leg_FR",
+     "from": "+x"
+    },
+    {
+     "add": "wheel_FR",
+     "on": "leg_FR",
+     "from": "+x"
+    },
+    {
+     "add": "axle_FR",
+     "on": "leg_FR",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_pawl_RR",
+     "on": "leg_RR",
+     "from": "+x"
+    },
+    {
+     "add": "fpawl_RR",
+     "on": "leg_RR",
+     "from": "+x"
+    },
+    {
+     "add": "fpin_RR",
+     "on": "leg_RR",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "tyre_RR",
+     "on": "wheel_RR",
+     "from": "+x"
+    },
+    {
+     "add": "frat_RR",
+     "on": "wheel_RR",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "sp_axle_RR",
+     "on": "leg_RR",
+     "from": "+x"
+    },
+    {
+     "add": "wheel_RR",
+     "on": "leg_RR",
+     "from": "+x"
+    },
+    {
+     "add": "axle_RR",
+     "on": "leg_RR",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_pawl_FL",
+     "on": "leg_FL",
+     "from": "-x"
+    },
+    {
+     "add": "fpawl_FL",
+     "on": "leg_FL",
+     "from": "-x"
+    },
+    {
+     "add": "fpin_FL",
+     "on": "leg_FL",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "tyre_FL",
+     "on": "wheel_FL",
+     "from": "-x"
+    },
+    {
+     "add": "frat_FL",
+     "on": "wheel_FL",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "sp_axle_FL",
+     "on": "leg_FL",
+     "from": "-x"
+    },
+    {
+     "add": "wheel_FL",
+     "on": "leg_FL",
+     "from": "-x"
+    },
+    {
+     "add": "axle_FL",
+     "on": "leg_FL",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_pawl_RL",
+     "on": "leg_RL",
+     "from": "-x"
+    },
+    {
+     "add": "fpawl_RL",
+     "on": "leg_RL",
+     "from": "-x"
+    },
+    {
+     "add": "fpin_RL",
+     "on": "leg_RL",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "tyre_RL",
+     "on": "wheel_RL",
+     "from": "-x"
+    },
+    {
+     "add": "frat_RL",
+     "on": "wheel_RL",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "sp_axle_RL",
+     "on": "leg_RL",
+     "from": "-x"
+    },
+    {
+     "add": "wheel_RL",
+     "on": "leg_RL",
+     "from": "-x"
+    },
+    {
+     "add": "axle_RL",
+     "on": "leg_RL",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "輪と肋骨で丸いかごを作る",
+   "note": "軸受けと、ぜんまいを止める柱をまん中の輪に付ける。\n細い輪を左右に立て、6本の肋骨を外から差して接着。\n2枚の目の板は、かごの中から外へ滑らせて切りこみに入れる。",
+   "moves": [
+    {
+     "on": "mid",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "eye_im",
+      "eye_sm",
+      "eye_bm",
+      "eye_wm"
+     ],
+     "on": "mid",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "post",
+     "on": "mid",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "hoop_r",
+     "on": "mid",
+     "from": "+x"
+    },
+    {
+     "add": "hoop_l",
+     "on": "mid",
+     "from": "-x"
+    },
+    {
+     "add": "rib0",
+     "on": "mid",
+     "from": [
+      0.0,
+      0.788,
+      0.6157
+     ],
+     "glue": true
+    },
+    {
+     "add": "rib1",
+     "on": "mid",
+     "from": [
+      0.0,
+      0.9613,
+      0.2756
+     ],
+     "glue": true
+    },
+    {
+     "add": "rib2",
+     "on": "mid",
+     "from": [
+      0.0,
+      0.9962,
+      -0.0872
+     ],
+     "glue": true
+    },
+    {
+     "add": "rib4",
+     "on": "mid",
+     "from": [
+      0.0,
+      -0.0523,
+      -0.9986
+     ],
+     "glue": true
+    },
+    {
+     "add": "rib5",
+     "on": "mid",
+     "from": [
+      0.0,
+      -0.454,
+      -0.891
+     ],
+     "glue": true
+    },
+    {
+     "add": "rib6",
+     "on": "mid",
+     "from": [
+      0.0,
+      -0.9962,
+      -0.0872
+     ],
+     "glue": true
+    },
+    {
+     "add": "halo_front",
+     "on": "mid",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "halo_back",
+     "on": "mid",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "eye_lift",
+     "on": "halo_back",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "eye_v",
+     "on": "halo_back",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "eye_top_r",
+     "on": "halo_front",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "eye_top_l",
+     "on": "halo_front",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "右がわの歯車を軸に付ける",
+   "note": "軸をまん中の輪に通し、右から歯車を入れて接着。\nぜんまいは内のはしを軸に、外のはしを柱にかける。\n銅の円板は最後に、軸にまっすぐ付ける。",
+   "moves": [
+    {
+     "add": "shaft_k",
+     "on": "mid",
+     "from": "+x"
+    },
+    {
+     "add": "k64",
+     "on": "shaft_k",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "b16",
+     "on": "shaft_b1",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "b48",
+     "on": "shaft_b1",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "shaft_b1",
+     "on": "eye_im",
+     "from": "+x"
+    },
+    {
+     "add": "shaft_m",
+     "on": "mid",
+     "from": "+x"
+    },
+    {
+     "add": "mainspring",
+     "on": "shaft_m",
+     "from": "+x"
+    },
+    {
+     "add": "m36",
+     "on": "shaft_m",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "w36",
+     "on": "shaft_w",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "shaft_w",
+     "on": "eye_wm",
+     "from": "+x"
+    },
+    {
+     "add": "c16",
+     "on": "shaft_b2",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "disc",
+     "on": "shaft_b2",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "shaft_b2",
+     "on": "eye_bm",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "カムの棒を入れる",
+   "note": "棒の先の二またに、ころとピンを付ける。\n棒を下から板の穴に通す。\n横の軸が入るまで、上に上げておく。\n下が通れたら、最後の肋骨を差して接着。",
+   "moves": [
+    {
+     "add": "roller",
+     "on": "lifter",
+     "from": "+y"
+    },
+    {
+     "add": "roller_pin",
+     "on": "lifter",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "lifter",
+     "on": "eye_lift",
+     "from": "-z"
+    },
+    {
+     "add": "rib3",
+     "on": "mid",
+     "from": [
+      0.0,
+      0.3584,
+      -0.9336
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "左がわの歯車を軸に付ける",
+   "note": "大きな歯車につめを2つ付け、軸の上で回るようにする。\nつめ車だけを軸に接着する。\nカムは先に中へ入れ、軸を通してから接着。\n最後に目の立て軸を上から通し、かさ歯車に接着。",
+   "moves": [
+    {
+     "add": [
+      "pawl0",
+      "pawl1"
+     ],
+     "on": "great",
+     "from": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "add": [
+      "pawl_pin0",
+      "pawl_pin1"
+     ],
+     "on": "great",
+     "from": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "by": "press"
+    },
+    {
+     "add": "ratchet",
+     "on": "shaft_m",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "great",
+     "on": "shaft_m",
+     "from": "-x"
+    },
+    {
+     "add": "s48",
+     "on": "shaft_s",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "bevel_s",
+     "on": "shaft_s",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "i24",
+     "on": "shaft_i",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "i40",
+     "on": "shaft_i",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "shaft_i",
+     "on": "mid",
+     "from": "-x"
+    },
+    {
+     "add": "cam",
+     "on": "lifter",
+     "from": "-x"
+    },
+    {
+     "add": "k20",
+     "on": "shaft_k",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "shaft_s",
+     "on": "eye_sm",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "k16",
+     "on": "shaft_k",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "bevel_v",
+     "on": "bevel_s",
+     "from": "+y"
+    },
+    {
+     "add": "bracket",
+     "on": "bevel_v",
+     "from": "+y"
+    },
+    {
+     "add": "shaft_v",
+     "on": "eye_v",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "左右の板をかぶせる",
+   "note": "軸受けを先に押しこむ。\n全部の軸が軽く回るのを見てから、肋骨に接着。\n磁石の腕は、前の開いた所から銅の円板をはさむように入れる。\n磁石と円板のすき間は 1 mm。磁石は強いので、指をはさまないこと。",
+   "moves": [
+    {
+     "add": [
+      "eye_kr",
+      "eye_mr",
+      "eye_ir",
+      "eye_br",
+      "eye_wr"
+     ],
+     "on": "side_r",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "magnet_in",
+     "on": "side_r",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "eye_kl",
+      "eye_ml",
+      "eye_il",
+      "eye_sl"
+     ],
+     "on": "side_l",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "side_r",
+     "on": "mid",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "side_l",
+     "on": "mid",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "magnet_out",
+     "on": "magnet_arm",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "magnet_arm",
+     "on": "side_r",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "クランクと脚を付ける",
+   "note": "左右のクランクは90度ずらして、軸に接着。\n支え棒、前の脚、後ろの脚の順に、間の輪をはさんで重ねる。\nピンは最後に外から差して、奥の部品にだけ接着。\nどの脚も軽く動くか見る。",
+   "moves": [
+    {
+     "add": "crank_r",
+     "on": "shaft_k",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "sp_hip_FR",
+     "on": "side_r",
+     "from": "+x"
+    },
+    {
+     "add": "rock_FR",
+     "on": "side_r",
+     "from": "+x"
+    },
+    {
+     "add": "hip_FR",
+     "on": "side_r",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_hip_RR",
+     "on": "side_r",
+     "from": "+x"
+    },
+    {
+     "add": "rock_RR",
+     "on": "side_r",
+     "from": "+x"
+    },
+    {
+     "add": "hip_RR",
+     "on": "side_r",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_ci_r",
+     "on": "crank_r",
+     "from": "+x"
+    },
+    {
+     "add": "sp_knee_FR",
+     "on": "rock_FR",
+     "from": "+x"
+    },
+    {
+     "add": "leg_FR",
+     "on": "crank_r",
+     "from": "+x"
+    },
+    {
+     "add": "sp_co_r",
+     "on": "crank_r",
+     "from": "+x"
+    },
+    {
+     "add": "sp_knee_RR",
+     "on": "rock_RR",
+     "from": "+x"
+    },
+    {
+     "add": "leg_RR",
+     "on": "crank_r",
+     "from": "+x"
+    },
+    {
+     "add": "cpin_r",
+     "on": "crank_r",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "knee_FR",
+     "on": "rock_FR",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "knee_RR",
+     "on": "rock_RR",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "crank_l",
+     "on": "shaft_k",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "sp_hip_FL",
+     "on": "side_l",
+     "from": "-x"
+    },
+    {
+     "add": "rock_FL",
+     "on": "side_l",
+     "from": "-x"
+    },
+    {
+     "add": "hip_FL",
+     "on": "side_l",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_hip_RL",
+     "on": "side_l",
+     "from": "-x"
+    },
+    {
+     "add": "rock_RL",
+     "on": "side_l",
+     "from": "-x"
+    },
+    {
+     "add": "hip_RL",
+     "on": "side_l",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "sp_ci_l",
+     "on": "crank_l",
+     "from": "-x"
+    },
+    {
+     "add": "sp_knee_FL",
+     "on": "rock_FL",
+     "from": "-x"
+    },
+    {
+     "add": "leg_FL",
+     "on": "crank_l",
+     "from": "-x"
+    },
+    {
+     "add": "sp_co_l",
+     "on": "crank_l",
+     "from": "-x"
+    },
+    {
+     "add": "sp_knee_RL",
+     "on": "rock_RL",
+     "from": "-x"
+    },
+    {
+     "add": "leg_RL",
+     "on": "crank_l",
+     "from": "-x"
+    },
+    {
+     "add": "cpin_l",
+     "on": "crank_l",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "knee_FL",
+     "on": "rock_FL",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "knee_RL",
+     "on": "rock_RL",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "目を付ける",
+   "note": "目玉を板の穴の下に当て、腕を付けた軸を上から通して接着。\n両方の腕を同じ向きにし、2本の棒でつなぐ。\nクランクを回すと、両方の目が同じ方を見る。",
+   "moves": [
+    {
+     "add": "iris_r",
+     "on": "eye_r",
+     "from": [
+      -0.4889,
+      -0.8724,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "pupil_r",
+     "on": "eye_r",
+     "from": [
+      -0.4889,
+      -0.8724,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "eye_r",
+     "on": "halo_front",
+     "from": "-y"
+    },
+    {
+     "add": "lever_r",
+     "on": "eye_axle_r",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "eye_axle_r",
+     "on": "eye_r",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "iris_l",
+     "on": "eye_l",
+     "from": [
+      -0.4889,
+      -0.8724,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "pupil_l",
+     "on": "eye_l",
+     "from": [
+      -0.4889,
+      -0.8724,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "eye_l",
+     "on": "halo_front",
+     "from": "-y"
+    },
+    {
+     "add": "lever_l",
+     "on": "eye_axle_l",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "eye_axle_l",
+     "on": "eye_l",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "eye_crank",
+     "on": "shaft_v",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "link",
+     "on": "eye_crank",
+     "from": "+z"
+    },
+    {
+     "add": "tie",
+     "on": "lever_r",
+     "from": "+z"
+    },
+    {
+     "add": "spin_v",
+     "on": "eye_crank",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "spin_1",
+      "spin_2"
+     ],
+     "on": "lever_l",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "spin_3",
+     "on": "lever_r",
+     "from": "+z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "子どもとねじ巻き",
+   "note": "子どもの目と帽子を接着し、カムの棒の先に付ける。\nねじ巻きを軸に接着。\n巻くときは、もう片方の手で体をおさえる。",
+   "moves": [
+    {
+     "add": [
+      "baby_eye0",
+      "baby_eye1"
+     ],
+     "on": "baby",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "hat",
+     "on": "baby",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "baby",
+     "on": "lifter",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "key",
+     "on": "shaft_w",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "mainspring",
+  "tyre_FR",
+  "tyre_RR",
+  "tyre_FL",
+  "tyre_RL",
+  "bevel_s",
+  "bevel_v",
+  "halo_front",
+  "halo_back"
+ ]
+}

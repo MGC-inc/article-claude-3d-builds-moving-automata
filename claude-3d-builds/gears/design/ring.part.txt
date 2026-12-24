@@ -1,0 +1,12 @@
+partdown 2
+part "外の歯車（72枚）" {
+  material "PLA"
+  made by print
+  color "#2f8f6b"
+  // Inner teeth. The flange at the back has 12 notches for the lock.
+  sketch plan on xy(10) { s = circle(r: 102.0) - turn(round(gear(72, module: 2.5, inside: true, backlash: 0.2), 0.3), 2.5 deg) - circle(d: 6, center: [0, -97.6]) }
+  body = extrude(plan, 14)
+  sketch fl_ on xy(5) { s = circle(r: 108.0) - circle(r: 95) - spin(rect(12, 8.4, center: [108.0, 0]), count: 12) }
+  flange = extrude(fl_, 5.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

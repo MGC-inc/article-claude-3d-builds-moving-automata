@@ -1,0 +1,17 @@
+partdown 2
+part "子どもを上げる棒" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  // Local origin on the roller's axle, z up.
+  sketch rod_ on xy(4.4) { rod = circle(d: 3) }
+  rod = extrude(rod_, 54.35572)
+  sketch fork_ on yz(-2.35) { fork = round(circle(d: 4.4) + rect(4.4, 6, center: [0, 3]), 0.4) }
+  fork = extrude(fork_, 4.7)
+  sketch gap_ on yz { gap = rect(9, 8.2, center: [0, 0]) }
+  gap = cut(gap_, depth: 2.7, both: true)
+  sketch eye_ on yz { e = circle(d: 1.6) }
+  eye_cut = cut(eye_, both: true)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

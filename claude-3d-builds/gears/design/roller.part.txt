@@ -1,0 +1,9 @@
+partdown 2
+part "外の歯車を支えるコロ" {
+  material "PLA"
+  made by print
+  color "#efe6d3"
+  sketch side on xz { s = path([2.6, 10.4], line([10, 10.4]), line([10, 24.4]), line([11, 25.2]), line([11, 27.4]), line([2.6, 27.4])) }
+  roller = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

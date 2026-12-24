@@ -1,0 +1,17 @@
+partdown 2
+part "外の輪（動かない）" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  // Two arms rise from the clock and close over the top. The shaft of ring 1 passes between them. Drawn about the middle of the sphere.
+  sketch plan on xz(-3) {
+    band = circle(r: 173.2105) - circle(r: 164.2105)
+    gap = rect(22, 40, center: [0, -168.2105])
+    leg_ = path([11, -170.68456], line([20, -170.68456]), line([20, -169.68456]), spline([[34, -166.7105], [58, -162.91115]]), line([58, -153.92646]), spline([[32, -161.26238], [15, -152.28456]]), line([11, -152.28456]))
+    prong = rect(12.92595, 4, center: [158.74753, 13], corner: 0.8)
+    top_ = turn(prong + mirror(prong, across: x), 90 deg)
+    outline = round(band - gap + leg_ + mirror(leg_, across: y) + top_, 1) - circle(d: 4, center: [15.5, -162.68456]) - circle(d: 4, center: [-15.5, -162.68456])
+  }
+  plate = extrude(plan, 6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

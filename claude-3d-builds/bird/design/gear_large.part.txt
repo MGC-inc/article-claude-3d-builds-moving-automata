@@ -1,0 +1,25 @@
+partdown 2
+part "大きい歯車" {
+  material "PLA"
+  made by print(walls: 4, infill: 40)
+  color "#c9a24b"
+  param teeth: count = 36 in 12..60 "歯の数"
+  param m: length = 1.5 "モジュール"
+  param width: length = 7 in 5..10 "歯幅"
+  sketch gear_plan on yz(16.5) { teeth_line = round(gear(teeth, module: m, backlash: 0.2, turn: 5 deg), 0.2) }
+  wheel = extrude(gear_plan, width)
+  // Thinner web, so the rim and the hub stand out.
+  sketch dish_plan on wheel.end { dish = circle(r: 22.4) - circle(r: 8) }
+  dish = cut(dish_plan, depth: 2)
+  // Five spokes.
+  sketch window_plan on yz(16.5) {
+    spokes = spin(rect(30, 5, center: [15, 0]), count: 5)
+    windows = round(circle(r: 20.6) - circle(r: 9.6) - spokes, 1.8)
+  }
+  windows = cut(window_plan)
+  // D-shaped bore, same fit as the eccentrics.
+  sketch bore_plan on yz(16) { bore = circle(d: 8.2) & rect(20, 20, center: [0, 3.1 - 10]) }
+  bore = cut(bore_plan)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(wheel.start, at: [24, 0])
+}

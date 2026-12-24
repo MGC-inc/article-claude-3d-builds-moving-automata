@@ -1,0 +1,23 @@
+partdown 2
+part "支柱" {
+  material "PLA"
+  made by print(walls: 4, infill: 40)
+  color "#5d7c8a"
+  param length: length = 46 in 40..80 "フレームから胴体まで"
+  param bore: length = 6.6 in 6.4..7 "角棒の通る穴"
+  // The spigot goes 6 down into the bridge. Square, so it can't turn.
+  sketch spigot_plan on xy { spigot = rect(11, 11, corner: 1.4) }
+  spigot = extrude(spigot_plan, 6, down: true)
+  // Waisted column, like a turned stand.
+  sketch column_half on xz { half = path([0, 0], line([12, 0]), line([12, 1.6]), spline([[8.4, 9], [6.9, 22], [7.0, length - 3.5]]), line([0, length - 3.5])) }
+  column = revolve(column_half, axis: y)
+  // Flange that both halves of the body close over.
+  sketch flange_plan on xy(length - 3.5) { flange = rect(24, 17, corner: 2) }
+  flange = extrude(flange_plan, 3.5)
+  sketch bore_plan on xy { bore = rect(bore, bore) }
+  bore_cut = cut(bore_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame guide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.top, at: [9, 0])
+}

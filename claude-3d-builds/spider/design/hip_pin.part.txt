@@ -1,0 +1,10 @@
+partdown 2
+part "脚の付け根のピン" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  param s: length = 5 "板から棒まで"
+  sketch side on xz { half = polygon([[0, -4], [1.5, -4], [1.5, s + 3.05], [2.8, s + 3.05], [2.5, s + 3.7], [0, s + 3.7]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

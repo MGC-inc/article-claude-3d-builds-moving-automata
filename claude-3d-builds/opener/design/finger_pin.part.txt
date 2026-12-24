@@ -1,0 +1,11 @@
+partdown 2
+part "指の軸" {
+  material "304 stainless"
+  bought
+  designation "平行ピン 直径8 × 80 mm"
+  color "#b4bac0"
+  sketch plan on xy { s = circle(d: 8) }
+  rod = extrude(plan, 80)
+  ends = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 0.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

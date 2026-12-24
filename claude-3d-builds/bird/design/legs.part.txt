@@ -1,0 +1,16 @@
+partdown 2
+part "脚" {
+  material "PLA"
+  made by print(walls: 4, infill: 100)
+  color "#5a6068"
+  sketch legs_plan on xy(0) {
+    leg = slot(from: [4, 48], to: [5, 122], width: 3.6, end_width: 3)
+    toe_a = slot(from: [5, 121], to: [3, 142], width: 2.6, end_width: 1.6)
+    toe_b = slot(from: [5, 121], to: [8, 140], width: 2.6, end_width: 1.6)
+    root = rect(12, 8, center: [0, 50], corner: 1.5)
+    legs = leg + toe_a + toe_b + mirror(leg + toe_a + toe_b, across: y) + root
+  }
+  legs = extrude(legs_plan, 3)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(legs.start, at: [0, 50])
+}

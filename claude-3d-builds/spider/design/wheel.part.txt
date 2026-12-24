@@ -1,0 +1,12 @@
+partdown 2
+part "足の車輪" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by turn
+  color "#e8d3ab"
+  // Turned from birch, with a groove for the rubber ring. The brass ratchet is glued to its inner side.
+  sketch side on xz { half = polygon([[1.6, 0], [5, 0], [5, 0.8], [11.6, 0.8], [11.60759, 1.78514], [11.27629, 1.88706], [10.98659, 2.07736], [10.76148, 2.34093], [10.61884, 2.65684], [10.57, 3], [10.61884, 3.34316], [10.76148, 3.65907], [10.98659, 3.92264], [11.27629, 4.11294], [11.60759, 4.21486], [11.6, 5.2], [5, 5.2], [5, 6], [1.6, 6]]) }
+  body = revolve(side, axis: y)
+  sketch holes_ on xy { h = spin(circle(d: 2.6, center: [7.8, 0]), count: 6) }
+  holes_cut = cut(holes_, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "赤い頭頂" {
+  material "PLA"
+  made by print(walls: 3, infill: 100)
+  color "#c8452e"
+  // The top of the head itself, cut off level, so it always fits the neck.
+  shape = import("neck_shape.part")
+  level = cut(below: xy(25.2))
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -74, 25.2], z: [0, 0, -1])
+}

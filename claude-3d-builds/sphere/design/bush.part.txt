@@ -1,0 +1,15 @@
+partdown 2
+part "軸受け" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  param slot: length = 4.05 "輪の板の厚さ"
+  // Fixed to the outer ring, so it stays still while the inner ring turns.
+  sketch hub_plan on xy(11.5) { hub = circle(d: 8) - circle(d: 4.2) }
+  hub = extrude(hub_plan, 3)
+  sketch bar_plan on xy(14) { bar = rect(31, slot + 3, corner: 1.5) - circle(d: 4.2) }
+  bar = extrude(bar_plan, 4)
+  sketch slots on xy(13) { s = rect(6, slot, center: [14, 0]) + rect(6, slot, center: [-14, 0]) }
+  slots_cut = cut(slots, depth: 10, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

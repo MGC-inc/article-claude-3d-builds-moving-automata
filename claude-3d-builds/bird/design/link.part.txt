@@ -1,0 +1,16 @@
+partdown 2
+part "羽のリンク" {
+  material "PLA"
+  made by print(walls: 4, infill: 100)
+  color "#c9a24b"
+  param length: length = 11 "ピンの間隔"
+  // Two pegs printed upright on a small plate. Runs along +x in its own file.
+  sketch plate_plan on xz(3.4) { plate = slot(from: [0, 0], to: [length, 0], width: 7.4) }
+  plate = extrude(plate_plan, 3.2)
+  sketch peg_plan on xz(3.4) { peg_a = circle(d: 4) + circle(d: 4, center: [length, 0]) }
+  pegs = extrude(peg_plan, 6.2, down: true)
+  tips = chamfer(edges(pegs.end), 0.5)
+  frame a = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame b = place(origin: [length, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [5, 0])
+}

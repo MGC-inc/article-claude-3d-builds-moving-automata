@@ -1,0 +1,16 @@
+partdown 2
+part "つめの台" {
+  material "PETG"
+  made by print
+  color "#2b7a80"
+  // Turns in the head and carries the three jaws. Three tabs rest on the cap. z = 0 is its top.
+  sketch plan on xy(-6) {
+    arcs = spin(stroke([33.87622, 11.03257], spline([[32.93475, 11.56628], [31.95215, 12.01982], [30.93524, 12.39007], [29.89105, 12.67446], [28.82682, 12.871], [27.74994, 12.97835]]), width: 7.4), count: 3)
+    ends = spin(circle(d: 7.4, center: [33.87622, 11.03257]) + circle(d: 7.4, center: [27.74994, 12.97835]), count: 3)
+    s = circle(r: 46.2) - circle(r: 22) + spin(polygon([[3.7082, -11.41268], [6.10313, -11.47832], [7.38794, -9.45613], [18.87961, -23.31438], [8.77115, -28.68914]], corner: 0.7), count: 3) - arcs - ends - spin(circle(d: 5, center: [27.0, 0]), count: 3)
+  }
+  plate = extrude(plan, 9.4)
+  sketch lip_ on xy(-6) { s = circle(r: 50) - circle(r: 45) }
+  lip = extrude(lip_, 5.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "ころのピン" {
+  material "1018 steel"
+  bought
+  designation "鋼の丸棒 直径1.6 × 4.8 mm"
+  color "#a9adb3"
+  sketch plan on xy { p = circle(d: 1.6) }
+  pin = extrude(plan, 4.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

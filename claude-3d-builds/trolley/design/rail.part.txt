@@ -1,0 +1,14 @@
+partdown 2
+part "横のレール" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by saw then weld
+  color "#aeb3b8"
+  // Turns by 90 degrees and carries two casters. z = 0 is under the handle shaft; the rail runs toward the front.
+  sketch plan on xy { s = circle(d: 28) - circle(d: 23) }
+  tube_ = extrude(plan, 705.0)
+  sketch neck_ on xy(-24) { s = circle(d: 20) }
+  neck = extrude(neck_, 30)
+  sketch plug_ on xy { s = circle(d: 28) }
+  plug = extrude(plug_, 6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

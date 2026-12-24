@@ -1,0 +1,10 @@
+partdown 2
+part "ひとみ" {
+  material "Black glass" (density: 0.0025 g/mm3)
+  bought
+  designation "黒いガラスのボタン 直径13 mm"
+  color "#17120f"
+  sketch side on xz { half = path([0, 0], line([6.35, 0]), line([6.35, 3.2]), arc([0, 5.0], through: [3.4, 4.5]), line([0, 0])) }
+  lens = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

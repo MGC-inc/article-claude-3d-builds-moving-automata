@@ -1,0 +1,24 @@
+partdown 2
+part "羽の付け根" {
+  material "PLA"
+  made by print(walls: 4, infill: 60)
+  color "#f0ebdf"
+  // Origin: the hinge. The lever points into the body, the tongue out to the wing.
+  // why: separate from the wing, or the wing could not pass the slot when the body closes.
+  let bed = -3.6
+  sketch tongue_plan on xy(bed) { tongue = rect(22, 28, center: [11, 0]) }
+  tongue = extrude(tongue_plan, 2.8)
+  sketch barrel_plan on xz(14) { barrel = circle(d: 8.2) }
+  barrel = extrude(barrel_plan, 28, down: true)
+  sketch lever_plan on xz(2.9) { lever = slot(from: [0, 0], to: [-11, 0], width: 7.2) }
+  lever = extrude(lever_plan, 5.8, down: true)
+  // One flat face for the printer's bed.
+  flat_floor = cut(below: xy(bed))
+  sketch bore_plan on xz(14) { bore = circle(d: 4.4) }
+  bore = cut(bore_plan)
+  sketch link_plan on xz(14) { link = circle(d: 4.4, center: [-11, 0]) }
+  link_hole = cut(link_plan)
+  frame hinge = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame lever_pin = place(origin: [-11, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [11, 0, bed], z: [0, 0, -1])
+}

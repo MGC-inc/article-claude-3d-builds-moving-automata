@@ -1,0 +1,14 @@
+partdown 2
+part "目玉" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by turn
+  color "#efe2c6"
+  // The axle runs through it from top to bottom. Local -y is where it looks.
+  sketch side on xz { half = path([0, -15.0], arc([0, 15.0], through: [15.0, 0])) }
+  ball = revolve(side, axis: y)
+  sketch bore_ on xy(-20) { b = circle(d: 4) }
+  bore_cut = cut(bore_, both: true)
+  sketch front on xz(16.6) { p = circle(d: 20.2) }
+  seat = cut(front, depth: 12, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

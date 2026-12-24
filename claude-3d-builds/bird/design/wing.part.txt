@@ -1,0 +1,68 @@
+partdown 2
+part "羽（白）" {
+  material "PLA"
+  made by print(walls: 3, infill: 15)
+  color "#f0ebdf"
+  // Origin: the hinge. The wing runs along +x, its flat underside at z = -3.6.
+  let bed = -3.6
+
+  // First row of white feathers, 2 thick.
+  sketch row_a on xy(bed) {
+    c0 = slot(from: [18, -8], to: [17.48, 10.2], width: 9.4)
+    c1 = slot(from: [26, -8], to: [26, 11.24], width: 9.4)
+    c2 = slot(from: [34, -8], to: [34.52, 11.76], width: 9.4)
+    c3 = slot(from: [42, -8], to: [43.04, 11.76], width: 9.4)
+    c4 = slot(from: [50, -8], to: [52.08, 11.24], width: 9.4)
+    c5 = slot(from: [58, -8], to: [61.12, 10.2], width: 9.4)
+    c6 = slot(from: [66, -8], to: [70.68, 9.16], width: 9.4)
+    c7 = slot(from: [72, -9], to: [79.35, 6.68], width: 9.2, end_width: 8.61)
+    c8 = slot(from: [78, -10], to: [88.12, 3.8], width: 8.8, end_width: 7.97)
+    c9 = slot(from: [84, -12], to: [96.47, -0.39], width: 8.4, end_width: 7.37)
+    c10 = slot(from: [88, -14], to: [102.4, -5.2], width: 8, end_width: 6.96)
+    c11 = slot(from: [92, -17], to: [106.8, -11.08], width: 7.6, end_width: 6.64)
+    c12 = slot(from: [92, -20], to: [106.6, -16.6], width: 7, end_width: 6.18)
+    arm = polygon([[11, -23], [30, -29], [58, -32], [92, -26], [98, -18], [84, -3], [11, 6]], corner: 2)
+    root = rect(8, 46, center: [15, 0.5], corner: 3)
+  }
+  feathers_a = extrude(row_a, 2)
+  // Second, shorter row, another 1.6.
+  sketch row_b on xy(bed) {
+    c0 = slot(from: [18, -8], to: [17.78, -0.3], width: 9.4)
+    c1 = slot(from: [26, -8], to: [26, 0.14], width: 9.4)
+    c2 = slot(from: [34, -8], to: [34.22, 0.36], width: 9.4)
+    c3 = slot(from: [42, -8], to: [42.44, 0.36], width: 9.4)
+    c4 = slot(from: [50, -8], to: [50.88, 0.14], width: 9.4)
+    c5 = slot(from: [58, -8], to: [59.32, -0.3], width: 9.4)
+    c6 = slot(from: [66, -8], to: [67.98, -0.74], width: 9.4)
+    c7 = slot(from: [72, -9], to: [75.3, -1.96], width: 9.2, end_width: 8.94)
+    c8 = slot(from: [78, -10], to: [81.52, -5.2], width: 8.8, end_width: 8.51)
+    c9 = slot(from: [84, -12], to: [88.64, -7.68], width: 8.4, end_width: 8.02)
+    c10 = slot(from: [88, -14], to: [93.76, -10.48], width: 8, end_width: 7.58)
+    c11 = slot(from: [92, -17], to: [98.4, -14.44], width: 7.6, end_width: 7.18)
+    c12 = slot(from: [92, -20], to: [98.88, -18.4], width: 7, end_width: 6.62)
+    arm = polygon([[12.5, -21], [30, -27], [58, -30], [90, -24], [97, -17], [84, -6], [12.5, -3]], corner: 2)
+  }
+  feathers_b = extrude(row_b, 3.6)
+  // Arm: a smooth ridge that is the leading edge. It reaches past both rows,
+  // so that no two edges nearly coincide.
+  sketch arm_plan on xy(bed) { arm = path([10.4, -25.5], arc([106, -19.5], through: [60, -35]), line([105, -17]), arc([10.4, -15.4], through: [58, -21.5])) }
+  arm = extrude(arm_plan, 5.4)
+  arm_soft = fillet(edges(arm.end, arm.sides), 1.6)
+
+  // Shoulder feathers: a third short row, over the joint with the rocker.
+  sketch row_c on xy(bed) {
+    s0 = slot(from: [14.9, -17], to: [14.9, 14.6], width: 8.6)
+    s1 = slot(from: [21, -17], to: [21.6, 15], width: 8.8)
+    s2 = slot(from: [28.4, -17], to: [30, 9], width: 8.8)
+    s3 = slot(from: [35.6, -18], to: [38, 1], width: 8.8)
+    s4 = slot(from: [43, -19], to: [45.6, -7], width: 8.8)
+  }
+  feathers_c = extrude(row_c, 4.7)
+  // Nest for the rocker's tongue, open toward the body, 0.15 a side.
+  sketch nest_plan on xy(bed) { nest = rect(24, 28.3, center: [10.2, 0]) }
+  nest = cut(nest_plan, depth: 3, from: -3)
+
+  frame hinge = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame under = place(origin: [0, 0, bed], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [40, 0, bed], z: [0, 0, -1])
+}

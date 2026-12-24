@@ -1,0 +1,21 @@
+partdown 2
+part "前の車輪" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by laser then weld then coat
+  color "#3a3f42"
+  // Rim 40 mm wide with 20 cleats, welded to a 4 mm disc. Local z is the axle, z = 0 the middle.
+  sketch rim_ on xy(-20) { r = circle(r: 144.0) - circle(r: 140.5) }
+  rim = extrude(rim_, 40)
+  sketch cleat_ on xy(-20) { c = spin(rect(8.2, 5, center: [145.8, 0], corner: 0.8), count: 20) }
+  cleats = extrude(cleat_, 40)
+  sketch web_ on xy(-2) {
+    spoke = stroke([0, 0], spline([[52, 9], [142.0, 0]]), width: 19)
+    solid = circle(r: 142.0) - circle(r: 126.0) + spin(spoke, count: 6) + circle(d: 74)
+    s = round(solid, 7) - turn(circle(d: 15) & rect(30, 30, center: [-8.7, 0]), 0 deg)
+  }
+  web = extrude(web_, 4)
+  sketch hub_ on xy(-22) { h = circle(d: 34) - turn(circle(d: 15) & rect(30, 30, center: [-8.7, 0]), 0 deg) }
+  hub = extrude(hub_, 44)
+  soft = fillet(edges(web.end, hub.sides, concave) + edges(web.start, hub.sides, concave), 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

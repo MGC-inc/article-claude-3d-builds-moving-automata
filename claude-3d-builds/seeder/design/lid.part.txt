@@ -1,0 +1,21 @@
+partdown 2
+part "ふた" {
+  material "PETG"
+  made by print
+  color "#2f5d46"
+  // Local origin on the hinge, x forward.
+  sketch plan on xy(-7.6) { s = rect(188, 156, center: [103, 0], corner: 20) }
+  top = extrude(plan, 4)
+  sketch rim_ on xy(-15) { s = rect(168, 128, center: [101, 0], corner: 12) - rect(162, 122, center: [101, 0], corner: 10) }
+  rim = extrude(rim_, 8)
+  sketch eye_ on xz(-40) { s = circle(d: 11) + rect(16, 4, center: [8, -3.5], corner: 0.5) }
+  eye_a = extrude(eye_, 14)
+  sketch eye2_ on xz(26) { s = circle(d: 11) + rect(16, 4, center: [8, -3.5], corner: 0.5) }
+  eye_b = extrude(eye2_, 14)
+  sketch pin_ on xz(0) { s = circle(d: 4.3) }
+  pin_hole = cut(pin_, depth: 200, both: true)
+  sketch grip_ on xz(-30) { s = rect(18, 4, center: [201, -5.6], corner: 1.8) }
+  grip = extrude(grip_, 60)
+  rounded = fillet(edges(top.end, top.sides), 1.6)
+  frame base = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

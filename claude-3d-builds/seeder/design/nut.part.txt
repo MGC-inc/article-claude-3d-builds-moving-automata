@@ -1,0 +1,15 @@
+partdown 2
+part "ナット" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "六角ナット M{d} 平径{a}"
+  color "#8d9297"
+  param d: length = 12
+  param a: length = 19
+  param h: length = 8
+  param hole: length = 12
+  sketch plan on xy { s = ngon(6, across: a) - circle(d: hole) }
+  nut = extrude(plan, h)
+  soft = chamfer(edges(nut.end, nut.sides), 0.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "かさ歯車（16枚）" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by machine
+  color "#7a4e33"
+  sketch big on xy(19.2) { outline = gear(16, module: 1.2, cone: 26.5651 deg, backlash: 0.12, turn: 0 deg) }
+  sketch small on xy(14.4) { outline = gear(16, module: 0.9, cone: 26.5651 deg, backlash: 0.09, turn: 0 deg) }
+  teeth_ = loft([small, big])
+  sketch hub_plan on xy(18.7) { hub = circle(d: 10) }
+  hub = extrude(hub_plan, 1.9)
+  sketch bore_plan on xy(9.4) { bore = circle(d: 5) }
+  bore = cut(bore_plan, depth: 60, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

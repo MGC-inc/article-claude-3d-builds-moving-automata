@@ -1,0 +1,9 @@
+partdown 2
+part "止めピンのつまみ" {
+  material "PETG"
+  made by print
+  color "#e2622b"
+  sketch side on xz { s = path([3, 26], line([12, 26]), arc([15, 29], through: [14.2, 26.8]), spline([[13, 36], [14, 43]]), arc([11, 46], through: [13.2, 45.2]), line([0, 46]), line([0, 40.05]), line([3, 40.05])) }
+  knob = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

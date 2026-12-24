@@ -1,0 +1,13 @@
+partdown 2
+part "つめ" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  sketch plan on xy {
+    nose = polygon([[14.39183, 0.53552], [13.65653, -2.09359], [7.09844, -3.39949], [7.68669, -1.2962], [10.62603, -0.76631]])
+    neck_ = stroke([0, 0], line([8.87944, -0.7]), width: 2.9)
+    outline = round(circle(d: 6.2) + neck_, 1) + nose - circle(d: 2.5)
+  }
+  plate = extrude(plan, 2.6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

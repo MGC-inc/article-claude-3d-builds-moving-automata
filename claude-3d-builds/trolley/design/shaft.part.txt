@@ -1,0 +1,10 @@
+partdown 2
+part "持ち手の軸" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  made by turn
+  color "#aeb3b8"
+  sketch plan on xy(-241) { s = circle(d: 20) }
+  rod = extrude(plan, 482)
+  ends = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 1)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

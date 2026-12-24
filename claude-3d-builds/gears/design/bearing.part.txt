@@ -1,0 +1,10 @@
+partdown 2
+part "玉軸受け" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "深溝玉軸受 6805（25×37×7）"
+  color "#9aa0a6"
+  sketch side on xz { s = rect(6, 7, center: [15.5, -4]) - rect(3, 1.4, center: [15.5, -0.6]) }
+  body = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

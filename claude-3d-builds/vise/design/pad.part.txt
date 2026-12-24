@@ -1,0 +1,11 @@
+partdown 2
+part "押し金" {
+  material "Hardened steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 600 MPa)
+  bought
+  designation "スラストパッド DIN 6311 直径20 S形（M10用）"
+  color "#8f959c"
+  // Flat face at the origin, socket for the screw's tip toward +x. 11 high.
+  sketch half on xy { half = path([0, 0], line([0, 10]), line([5, 10]), line([11, 7.5]), line([11, 4.05]), line([5, 4.05]), line([5, 0])) }
+  pad = revolve(half, axis: x)
+  frame face = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

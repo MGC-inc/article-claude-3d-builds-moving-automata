@@ -1,0 +1,16 @@
+partdown 2
+part "脚" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  // One curved piece from the crank pin over the knee to the foot. Both sides and both ends use this shape, front legs turned over.
+  sketch plan on xy {
+    thigh = path([0, -4.2], spline([[34.3125, 0.6], [76.25, -5.4]]), line([76.25, 5.4]), spline([[34.3125, 8.6], [0, 4.2]]), line([0, -4.2]))
+    shin = path([81.45, 0], spline([[61, -43.285], [-9.15, -80.2]]), line([-13.35, -75.5]), spline([[53.375, -36.202], [71.25, -1]]), line([81.45, 0]))
+    eyes_ = circle(d: 10.5) + circle(d: 11.5, center: [76.25, 0]) + circle(d: 10, center: [-12.35, -78.7]) + circle(d: 8.5, center: [0.47462, -71.51535])
+    outline = round(thigh + shin + eyes_, 1.5) - circle(d: 4.1) - circle(d: 3.1, center: [76.25, 0]) - circle(d: 3.1, center: [-12.35, -78.7]) - circle(d: 1.8, center: [0.47462, -71.51535])
+  }
+  plate = extrude(plan, 3)
+  frame knee = place(origin: [76.25, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

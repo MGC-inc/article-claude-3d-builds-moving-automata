@@ -1,0 +1,83 @@
+{
+ "title": "強く締めた本体",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 0.15,
+ "body": "body",
+ "dependsOn": [
+  "jaw",
+  "plate_fixed",
+  "lead_screw"
+ ],
+ "partMaterial": "SS400 steel",
+ "partMade": {
+  "formedBy": "",
+  "mark": 3637985209,
+  "figuresMark": 1736686049,
+  "yieldWhenRun": 245,
+  "others": "d1pj61an2166136261:1wvx8,7tmys ejcun c57fb 0.684 151000 0 81.5 0 37.4,9mo9l rkbeb uqwmb 0.257 34600 16.8 40.8 0 48,cie9w,kuef2,n2yfn,q7pe1,rge3z muyrv v65lk 0.0491 10000 0 138.5 0 46,x6cjd",
+  "touchedWhenRun": [1,1,1,1,1,1],
+  "ranOn": "d1pj61an2166136261z 2436463220 671130796 [0,0,1] 434022420 2"
+ },
+ "partBox": [
+  [0,-30,0],
+  [146,30,66]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "送りねじ",
+   "faces": [
+    "screw_hole hole [-1,0,0] from [128.5,-4.25,41.75] to [146,4.25,50.25] 0t7z-lpm3-314-@83c6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "口金の上端",
+   "faces": [
+    "block flat [1,0,0] from [20,-30,30] to [20,30,66] 0t7z-bqqz-99-8app-8vwa-@v1xb"
+   ],
+   "through": [20,0,62],
+   "newtons": [-3000,0,0],
+   "supports": false
+  },
+  {
+   "name": "あごの後ろ 右",
+   "faces": [
+    "block flat [0,0,1] from [25,-30,26] to [125.5,30,26] 0t7z-em1k-75-yqm7-2j3s-@531y"
+   ],
+   "spot": [100,20,26],
+   "newtons": [0,0,-800],
+   "supports": false
+  },
+  {
+   "name": "あごの後ろ 左",
+   "faces": [
+    "block flat [0,0,1] from [25,-30,26] to [125.5,30,26] 0t7z-em1k-75-yqm7-2j3s-@531y"
+   ],
+   "spot": [100,-20,26],
+   "newtons": [0,0,-800],
+   "supports": false
+  },
+  {
+   "name": "抜け止め 右",
+   "faces": [
+    "keeper_way flat [0,0,-1] from [24,0,9] to [117,12,9] 0t7z-o4ff-35-7fhb-@5ufl"
+   ],
+   "spot": [70,10,9],
+   "newtons": [0,0,800],
+   "supports": false
+  },
+  {
+   "name": "抜け止め 左",
+   "faces": [
+    "keeper_way flat [0,0,-1] from [24,-12,9] to [122,12,9] 0t7z-s0yb-21-ngnn-@5ufl"
+   ],
+   "spot": [70,-10,9],
+   "newtons": [0,0,800],
+   "supports": false
+  }
+ ]
+}

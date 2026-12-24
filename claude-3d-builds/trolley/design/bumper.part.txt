@@ -1,0 +1,11 @@
+partdown 2
+part "前のゴム" {
+  material "EPDM rubber" (density: 0.0012 g/mm3)
+  bought
+  designation "ゴム角材 26 × 14 mm"
+  color "#24272a"
+  sketch plan on xy(-12) { s = path([768.0, -178.0], line([774.0, -178.0]), arc([781.0, -168.0], through: [779.0, -175.0]), line([781.0, 168.0]), arc([774.0, 178.0], through: [779.0, 175.0]), line([768.0, 178.0])) }
+  bar = extrude(plan, 26)
+  soft = fillet(edges(bar.start, bar.sides) + edges(bar.end, bar.sides), 1.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

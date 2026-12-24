@@ -1,0 +1,10 @@
+partdown 2
+part "ささえ" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e3c999"
+  // Drawn seen from the side: x backward from the board, y up from the foot.
+  sketch plan on xy(-4) { s = path([0, 0], line([58, 0]), line([58, 8]), spline([[30, 44], [12, 112]]), line([0, 112])) + rect(39.6, 14, center: [26, -5]) }
+  plate = extrude(plan, 8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

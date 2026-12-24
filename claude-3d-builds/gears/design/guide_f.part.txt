@@ -1,0 +1,11 @@
+partdown 2
+part "案内（まえ）" {
+  material "PLA"
+  made by print
+  color "#efe6d3"
+  sketch plan on xy { s = rect(34, 14, center: [0, 124], corner: 3) }
+  block = extrude(plan, 13)
+  sketch s_ on xz(-100) { s = rect(12.4, 5.5, center: [0, 7.5]) }
+  slot_ = cut(s_, depth: 120, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

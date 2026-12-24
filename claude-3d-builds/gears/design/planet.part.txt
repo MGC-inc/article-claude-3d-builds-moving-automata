@@ -1,0 +1,9 @@
+partdown 2
+part "遊星歯車（24枚）" {
+  material "PLA"
+  made by print
+  color "#3a7fc1"
+  sketch plan on xy(12) { s = turn(round(gear(24, module: 2.5, backlash: 0.2), 0.3), 7.5 deg) - circle(d: 8.3) }
+  body = extrude(plan, 12)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "レールの端のつば" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  made by turn
+  color "#aeb3b8"
+  // On the rail beside the front bearing: it keeps the rail from sliding. Origin over the handle shaft.
+  param zoff: length = 0 "位置"
+  sketch plan on xy { s = circle(r: 17.6) - circle(d: 28) }
+  ring_ = extrude(plan, 8)
+  frame base = place(origin: [0, 0, -zoff], z: [0, 0, 1], x: [1, 0, 0])
+}

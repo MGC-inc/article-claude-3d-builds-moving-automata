@@ -1,0 +1,292 @@
+{
+ "title": "Try it",
+ "about": "ハンドルを回して羽ばたかせる",
+ "show": "world",
+ "format": "2.126",
+ "physics": 6,
+ "result": "simulated",
+ "place": "desk",
+ "joints": {
+  "crank": {
+   "friction": "0.004 N·m",
+   "sound": "plain"
+  }
+ },
+ "grips": {
+  "knob": {
+   "kind": "pinch",
+   "at": [
+    10,
+    0,
+    0
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   38,
+   9
+  ],
+  "at": [
+   0,
+   -8,
+   150
+  ],
+  "span": 460
+ },
+ "scenes": [
+  {
+   "title": "羽ばたき",
+   "seconds": 7,
+   "expect": [
+    "design stays upright",
+    "turns of crank over 1.9",
+    "travel of plinth under 5 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 6,
+     "drive": "crank",
+     "to": 2600,
+     "grip": "knob",
+     "most": "0.15 N·m",
+     "button": "ハンドルを回す"
+    }
+   ]
+  },
+  {
+   "title": "中のしくみ",
+   "seconds": 9,
+   "expect": [
+    "design stays upright",
+    "turns of crank over 1.9"
+   ],
+   "camera": {
+    "from": [
+     58,
+     7
+    ],
+    "at": [
+     0,
+     -10,
+     130
+    ],
+    "span": 330
+   },
+   "steps": [
+    {
+     "t": 0.3,
+     "for": 0.8,
+     "change": "body_r",
+     "opacity": 0.12,
+     "button": "胴体を透かして回す"
+    },
+    {
+     "t": 0.3,
+     "for": 0.8,
+     "change": "body_l",
+     "opacity": 0.12
+    },
+    {
+     "t": 1.2,
+     "for": 7,
+     "drive": "crank",
+     "to": 2460,
+     "most": "0.15 N·m"
+    }
+   ]
+  },
+  {
+   "title": "速く回す",
+   "seconds": 6,
+   "expect": [
+    "design stays upright",
+    "turns of crank over 3.9"
+   ],
+   "steps": [
+    {
+     "t": 0.4,
+     "for": 3.5,
+     "drive": "crank",
+     "to": 3180,
+     "grip": "knob",
+     "most": "0.15 N·m",
+     "button": "1秒に1回転より速く"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "台座のずれ",
+     "travel": "plinth"
+    }
+   ]
+  }
+ ],
+ "design": {
+  "standIns": {
+   "wing_r": [
+    {
+     "box": [
+      100,
+      40,
+      5
+     ],
+     "at": [
+      58,
+      -10,
+      0
+     ]
+    }
+   ],
+   "feathers_r": [
+    {
+     "box": [
+      110,
+      40,
+      2
+     ],
+     "at": [
+      70,
+      5,
+      -1
+     ]
+    }
+   ],
+   "wing_l": [
+    {
+     "box": [
+      100,
+      40,
+      5
+     ],
+     "at": [
+      58,
+      -10,
+      0
+     ]
+    }
+   ],
+   "feathers_l": [
+    {
+     "box": [
+      110,
+      40,
+      2
+     ],
+     "at": [
+      70,
+      5,
+      -1
+     ]
+    }
+   ],
+   "gear_small": [
+    {
+     "cylinder": [
+      29,
+      7
+     ],
+     "at": [
+      20,
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "gear_large": [
+    {
+     "cylinder": [
+      56,
+      7
+     ],
+     "at": [
+      20,
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      90,
+      0
+     ]
+    }
+   ],
+   "body_r": [
+    {
+     "ball": [
+      44,
+      115,
+      44
+     ],
+     "at": [
+      0,
+      14,
+      0
+     ]
+    }
+   ],
+   "body_l": [],
+   "frame_": [
+    {
+     "box": [
+      32,
+      88,
+      5
+     ],
+     "at": [
+      0,
+      -16,
+      2.5
+     ]
+    },
+    {
+     "box": [
+      32,
+      30,
+      95
+     ],
+     "at": [
+      0,
+      0,
+      52
+     ]
+    }
+   ],
+   "plinth": [
+    {
+     "cylinder": [
+      124,
+      11
+     ],
+     "at": [
+      0,
+      -14,
+      5.5
+     ]
+    }
+   ],
+   "rod_neck": [],
+   "rod_wing": [],
+   "link_r": [],
+   "link_l": [],
+   "rocker_r": [],
+   "rocker_l": []
+  }
+ }
+}

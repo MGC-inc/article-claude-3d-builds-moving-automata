@@ -1,0 +1,12 @@
+partdown 2
+part "抜け止め板" {
+  material "SS400 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 245 MPa)
+  made by machine then drill
+  color "#c3c8cc"
+  // Runs under the bed and keeps the moving jaw from lifting. Top at the origin.
+  sketch plan on xy { plate = rect(28, 22, corner: 2) }
+  plate = extrude(plan, 5.5, down: true)
+  screws = hole(plate.end, at: [[-6, 0], [6, 0]], d: 5.5, countersink_d: 11)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame holes = axis(screws, at: plate.end)
+}

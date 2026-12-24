@@ -1,0 +1,20 @@
+partdown 2
+part "ハンドルの腕" {
+  material "PLA"
+  made by print(walls: 4, infill: 50)
+  color "#5d7c8a"
+  param turned: angle = 100 "軸の平らな面に対する向き"
+  param radius: length = 26 in 20..32 "回す半径"
+  // Runs along +y in its own file.
+  sketch arm_plan on yz(25) { arm = slot(from: [0, 0], to: [radius, 0], width: 16, end_width: 12) }
+  arm = extrude(arm_plan, 6)
+  soft = fillet(edges(arm.end, arm.sides), 1.5)
+  sketch peg_plan on arm.end { peg = circle(d: 7, center: [radius, 0]) }
+  peg = extrude(peg_plan, 22)
+  // Blind D-shaped bore, so the outer face stays clean.
+  sketch bore_plan on yz(29.6) { bore = turn(circle(d: 8.2) & rect(20, 20, center: [0, 3.1 - 10]), -turned) }
+  bore = cut(bore_plan, depth: 10)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, cos(turned), -sin(turned)])
+  frame peg_axis = place(origin: [31, radius, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(arm.start, at: [10, 0])
+}

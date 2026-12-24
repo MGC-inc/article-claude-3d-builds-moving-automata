@@ -1,0 +1,1497 @@
+{
+ "title": "Build it",
+ "about": "切る部品と組み立ての順番",
+ "show": "build",
+ "format": "2.126",
+ "buy": [
+  {
+   "name": "白樺合板 3 mm（600 × 300 mm）",
+   "count": 3
+  },
+  {
+   "name": "白樺合板 4 mm（600 × 300 mm）",
+   "count": 2
+  },
+  {
+   "name": "ウォールナット板 3 mm（400 × 150 mm）",
+   "note": "背骨は2枚を貼り合わせて 6 mm に",
+   "count": 3
+  },
+  {
+   "name": "木工用接着剤",
+   "count": 1
+  },
+  {
+   "name": "蜜ろうワックス",
+   "note": "回る所すべてに",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "小さい玄能（ピンの頭をつぶす）",
+  "直径 3.2・5.3・6.3 mm のドリル刃",
+  "紙やすり #240",
+  "ノギス"
+ ],
+ "before": [
+  {
+   "title": "先に脚を1本だけ組む",
+   "note": "切り幅が合っているか確かめる。\n棒の先を持ち、足が自分の重みで落ちるくらい軽く動けば合格。\nきつければ穴を 3.2 mm の刃でさらう。"
+  }
+ ],
+ "cut": {
+  "laser": {
+   "sheet": [
+    600,
+    300
+   ],
+   "kerf": 0.15
+  }
+ },
+ "steps": [
+  {
+   "title": "歯車の軸を板に通す",
+   "note": "時計の内側の板を平らに置く。\n軸はワックスを薄くぬり、軽く回るか確かめる。",
+   "moves": [
+    {
+     "on": "tower_in",
+     "up": "+y"
+    },
+    {
+     "add": "arbor2",
+     "on": "tower_in",
+     "from": "+y"
+    },
+    {
+     "add": "arbor3",
+     "on": "tower_in",
+     "from": "+y"
+    },
+    {
+     "add": "arbor4",
+     "on": "tower_in",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "大きな歯車とつめを置く",
+   "note": "つめは軸で軽く揺れること。\n接着剤は軸と大きな歯車の間だけ。",
+   "moves": [
+    {
+     "add": "great",
+     "on": "tower_in",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pawl0",
+      "pawl1"
+     ],
+     "on": "great",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "pawl_pin0",
+      "pawl_pin1"
+     ],
+     "on": "great",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "ratchet",
+     "on": "great",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "残りの歯車を軸に接着する",
+   "note": "下の段から順に。\n歯にほんの少し遊びがあるのを確かめてから接着。",
+   "moves": [
+    {
+     "add": "pinion24",
+     "on": "arbor2",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "second",
+     "on": "arbor2",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "pinion30",
+     "on": "arbor3",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "brake_gear",
+     "on": "arbor3",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "pinion18",
+     "on": "arbor4",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "柱を立てて外側の板をかぶせる",
+   "note": "4本の柱を内側の板に差し、外側の板の穴を軸と柱に合わせる。\n全部の歯車が指で軽く回ること。",
+   "moves": [
+    {
+     "add": [
+      "pillar0",
+      "pillar1",
+      "pillar2",
+      "pillar3"
+     ],
+     "on": "tower_in",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "tower_out",
+     "on": "pillar0",
+     "from": "+y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "銅の円板と磁石を付ける",
+   "note": "磁石は引き合う向きに。指をはさまないこと。\n円板と磁石の間は両側とも 1 mm。\n磁石は子どもの手の届かない所で扱う。",
+   "moves": [
+    {
+     "add": "magnet_in",
+     "on": "tower_out",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "brake_disc",
+     "on": "arbor4",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "magnet_out",
+     "on": "magnet_arm",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "magnet_arm",
+     "on": "tower_out",
+     "from": [
+      -1,
+      0,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "かさ歯車と短い柱を付ける",
+   "note": "裏返して、小さいかさ歯車を軸の先に接着。\n短い柱を2本差す。\nこれで時計ができあがり。",
+   "moves": [
+    {
+     "on": "tower_in",
+     "up": "-y"
+    },
+    {
+     "add": "bevel_small",
+     "on": "arbor3",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": [
+      "post0",
+      "post1"
+     ],
+     "on": "tower_in",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "まん中の軸に歯車とあばら板",
+   "note": "大きいかさ歯車を、軸のまん中に接着。\n背の高いあばら板を両側から通す。",
+   "moves": [
+    {
+     "on": "axle",
+     "up": "+z"
+    },
+    {
+     "add": "bevel_crank",
+     "on": "axle",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "rib_r0",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "rib_l0",
+     "on": "axle",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "右側の棒を差す",
+   "note": "真ちゅうの棒2本と木の丸棒2本を、あばら板に接着。\nほかの板で平行を確かめる。",
+   "moves": [
+    {
+     "add": [
+      "rail_rf",
+      "rail_rb",
+      "dowel_rf",
+      "dowel_rb"
+     ],
+     "on": "rib_r0",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "右側の脚を組む（内側の3組）",
+   "note": "前脚と後ろ脚を1組にして、クランクピンの上で組む。\n下から順に、棒 k、三角板と棒、三角板と棒、棒 k の4段。\nピンの頭は軽くつぶし、どの関節も軽く動くこと。",
+   "moves": [
+    {
+     "add": "k6f",
+     "on": "crank_pin6",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper6f",
+      "foot6f",
+      "j6b",
+      "c6b",
+      "f6b"
+     ],
+     "on": "k6f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j6f",
+      "c6f",
+      "f6f",
+      "upper6b",
+      "foot6b"
+     ],
+     "on": "k6f",
+     "from": "+x"
+    },
+    {
+     "add": "k6b",
+     "on": "crank_pin6",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_6f",
+      "pin2_6f",
+      "pin3_6f",
+      "pin4_6f",
+      "pin1_6b",
+      "pin2_6b",
+      "pin3_6b",
+      "pin4_6b"
+     ],
+     "on": "k6f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k7f",
+     "on": "crank_pin7",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper7f",
+      "foot7f",
+      "j7b",
+      "c7b",
+      "f7b"
+     ],
+     "on": "k7f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j7f",
+      "c7f",
+      "f7f",
+      "upper7b",
+      "foot7b"
+     ],
+     "on": "k7f",
+     "from": "+x"
+    },
+    {
+     "add": "k7b",
+     "on": "crank_pin7",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_7f",
+      "pin2_7f",
+      "pin3_7f",
+      "pin4_7f",
+      "pin1_7b",
+      "pin2_7b",
+      "pin3_7b",
+      "pin4_7b"
+     ],
+     "on": "k7f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k8f",
+     "on": "crank_pin8",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper8f",
+      "foot8f",
+      "j8b",
+      "c8b",
+      "f8b"
+     ],
+     "on": "k8f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j8f",
+      "c8f",
+      "f8f",
+      "upper8b",
+      "foot8b"
+     ],
+     "on": "k8f",
+     "from": "+x"
+    },
+    {
+     "add": "k8b",
+     "on": "crank_pin8",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_8f",
+      "pin2_8f",
+      "pin3_8f",
+      "pin4_8f",
+      "pin1_8b",
+      "pin2_8b",
+      "pin3_8b",
+      "pin4_8b"
+     ],
+     "on": "k8f",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "右側の脚を通す（内側の3組）",
+   "note": "円板、間隔管、組んだ脚、次の円板の順。\nピンは円板の穴に接着。\nとなりの円板は45度ずつ先へ回して接着。\n1組ごとに、軸が1回転するか確かめる。",
+   "moves": [
+    {
+     "add": "disc6",
+     "on": "axle",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf00",
+      "spacer_rb00"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "crank_pin6",
+     "on": "disc6",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc7",
+     "on": "crank_pin6",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf01",
+      "spacer_rb01"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "crank_pin7",
+     "on": "disc7",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc8",
+     "on": "crank_pin7",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf02",
+      "spacer_rb02"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "crank_pin8",
+     "on": "disc8",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc8e",
+     "on": "crank_pin8",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf03",
+      "spacer_rb03"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "journal_r1",
+     "on": "disc8e",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "rib_r1",
+     "on": "journal_r1",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "右側の脚を組む（外側の3組）",
+   "note": "組み方は前と同じ。\nどの関節も軽く動くこと。",
+   "moves": [
+    {
+     "add": "k9f",
+     "on": "crank_pin9",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper9f",
+      "foot9f",
+      "j9b",
+      "c9b",
+      "f9b"
+     ],
+     "on": "k9f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j9f",
+      "c9f",
+      "f9f",
+      "upper9b",
+      "foot9b"
+     ],
+     "on": "k9f",
+     "from": "+x"
+    },
+    {
+     "add": "k9b",
+     "on": "crank_pin9",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_9f",
+      "pin2_9f",
+      "pin3_9f",
+      "pin4_9f",
+      "pin1_9b",
+      "pin2_9b",
+      "pin3_9b",
+      "pin4_9b"
+     ],
+     "on": "k9f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k10f",
+     "on": "crank_pin10",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper10f",
+      "foot10f",
+      "j10b",
+      "c10b",
+      "f10b"
+     ],
+     "on": "k10f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j10f",
+      "c10f",
+      "f10f",
+      "upper10b",
+      "foot10b"
+     ],
+     "on": "k10f",
+     "from": "+x"
+    },
+    {
+     "add": "k10b",
+     "on": "crank_pin10",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_10f",
+      "pin2_10f",
+      "pin3_10f",
+      "pin4_10f",
+      "pin1_10b",
+      "pin2_10b",
+      "pin3_10b",
+      "pin4_10b"
+     ],
+     "on": "k10f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k11f",
+     "on": "crank_pin11",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper11f",
+      "foot11f",
+      "j11b",
+      "c11b",
+      "f11b"
+     ],
+     "on": "k11f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j11f",
+      "c11f",
+      "f11f",
+      "upper11b",
+      "foot11b"
+     ],
+     "on": "k11f",
+     "from": "+x"
+    },
+    {
+     "add": "k11b",
+     "on": "crank_pin11",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_11f",
+      "pin2_11f",
+      "pin3_11f",
+      "pin4_11f",
+      "pin1_11b",
+      "pin2_11b",
+      "pin3_11b",
+      "pin4_11b"
+     ],
+     "on": "k11f",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "右側の脚を通す（外側の3組）",
+   "note": "円板、間隔管、組んだ脚、次の円板の順。\nピンは円板の穴に接着。\nとなりの円板は45度ずつ先へ回して接着。\n1組ごとに、軸が1回転するか確かめる。",
+   "moves": [
+    {
+     "add": "disc9",
+     "on": "journal_r1",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf10",
+      "spacer_rb10"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "crank_pin9",
+     "on": "disc9",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc10",
+     "on": "crank_pin9",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf11",
+      "spacer_rb11"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "crank_pin10",
+     "on": "disc10",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc11",
+     "on": "crank_pin10",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf12",
+      "spacer_rb12"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "crank_pin11",
+     "on": "disc11",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc11e",
+     "on": "crank_pin11",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_rf13",
+      "spacer_rb13"
+     ],
+     "on": "rail_rf",
+     "from": "+x"
+    },
+    {
+     "add": "journal_end_r",
+     "on": "disc11e",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "rib_r2",
+     "on": "journal_end_r",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "左側の棒を差す",
+   "note": "真ちゅうの棒2本と木の丸棒2本を、あばら板に接着。\nほかの板で平行を確かめる。",
+   "moves": [
+    {
+     "add": [
+      "rail_lf",
+      "rail_lb",
+      "dowel_lf",
+      "dowel_lb"
+     ],
+     "on": "rib_l0",
+     "from": "-x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "左側の脚を組む（内側の3組）",
+   "note": "組み方は前と同じ。\nどの関節も軽く動くこと。",
+   "moves": [
+    {
+     "add": "k5f",
+     "on": "crank_pin5",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper5f",
+      "foot5f",
+      "j5b",
+      "c5b",
+      "f5b"
+     ],
+     "on": "k5f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j5f",
+      "c5f",
+      "f5f",
+      "upper5b",
+      "foot5b"
+     ],
+     "on": "k5f",
+     "from": "+x"
+    },
+    {
+     "add": "k5b",
+     "on": "crank_pin5",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_5f",
+      "pin2_5f",
+      "pin3_5f",
+      "pin4_5f",
+      "pin1_5b",
+      "pin2_5b",
+      "pin3_5b",
+      "pin4_5b"
+     ],
+     "on": "k5f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k4f",
+     "on": "crank_pin4",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper4f",
+      "foot4f",
+      "j4b",
+      "c4b",
+      "f4b"
+     ],
+     "on": "k4f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j4f",
+      "c4f",
+      "f4f",
+      "upper4b",
+      "foot4b"
+     ],
+     "on": "k4f",
+     "from": "+x"
+    },
+    {
+     "add": "k4b",
+     "on": "crank_pin4",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_4f",
+      "pin2_4f",
+      "pin3_4f",
+      "pin4_4f",
+      "pin1_4b",
+      "pin2_4b",
+      "pin3_4b",
+      "pin4_4b"
+     ],
+     "on": "k4f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k3f",
+     "on": "crank_pin3",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper3f",
+      "foot3f",
+      "j3b",
+      "c3b",
+      "f3b"
+     ],
+     "on": "k3f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j3f",
+      "c3f",
+      "f3f",
+      "upper3b",
+      "foot3b"
+     ],
+     "on": "k3f",
+     "from": "+x"
+    },
+    {
+     "add": "k3b",
+     "on": "crank_pin3",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_3f",
+      "pin2_3f",
+      "pin3_3f",
+      "pin4_3f",
+      "pin1_3b",
+      "pin2_3b",
+      "pin3_3b",
+      "pin4_3b"
+     ],
+     "on": "k3f",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "左側の脚を通す（内側の3組）",
+   "note": "円板、間隔管、組んだ脚、次の円板の順。\nピンは円板の穴に接着。\nとなりの円板は45度ずつ先へ回して接着。\n1組ごとに、軸が1回転するか確かめる。",
+   "moves": [
+    {
+     "add": "disc5e",
+     "on": "axle",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf00",
+      "spacer_lb00"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "crank_pin5",
+     "on": "disc5e",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc5",
+     "on": "crank_pin5",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf01",
+      "spacer_lb01"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "crank_pin4",
+     "on": "disc5",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc4",
+     "on": "crank_pin4",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf02",
+      "spacer_lb02"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "crank_pin3",
+     "on": "disc4",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc3",
+     "on": "crank_pin3",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf03",
+      "spacer_lb03"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "journal_l1",
+     "on": "disc3",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "rib_l1",
+     "on": "journal_l1",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "左側の脚を組む（外側の3組）",
+   "note": "組み方は前と同じ。\nどの関節も軽く動くこと。",
+   "moves": [
+    {
+     "add": "k2f",
+     "on": "crank_pin2",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper2f",
+      "foot2f",
+      "j2b",
+      "c2b",
+      "f2b"
+     ],
+     "on": "k2f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j2f",
+      "c2f",
+      "f2f",
+      "upper2b",
+      "foot2b"
+     ],
+     "on": "k2f",
+     "from": "+x"
+    },
+    {
+     "add": "k2b",
+     "on": "crank_pin2",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_2f",
+      "pin2_2f",
+      "pin3_2f",
+      "pin4_2f",
+      "pin1_2b",
+      "pin2_2b",
+      "pin3_2b",
+      "pin4_2b"
+     ],
+     "on": "k2f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k1f",
+     "on": "crank_pin1",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper1f",
+      "foot1f",
+      "j1b",
+      "c1b",
+      "f1b"
+     ],
+     "on": "k1f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j1f",
+      "c1f",
+      "f1f",
+      "upper1b",
+      "foot1b"
+     ],
+     "on": "k1f",
+     "from": "+x"
+    },
+    {
+     "add": "k1b",
+     "on": "crank_pin1",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_1f",
+      "pin2_1f",
+      "pin3_1f",
+      "pin4_1f",
+      "pin1_1b",
+      "pin2_1b",
+      "pin3_1b",
+      "pin4_1b"
+     ],
+     "on": "k1f",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "k0f",
+     "on": "crank_pin0",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "upper0f",
+      "foot0f",
+      "j0b",
+      "c0b",
+      "f0b"
+     ],
+     "on": "k0f",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "j0f",
+      "c0f",
+      "f0f",
+      "upper0b",
+      "foot0b"
+     ],
+     "on": "k0f",
+     "from": "+x"
+    },
+    {
+     "add": "k0b",
+     "on": "crank_pin0",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin1_0f",
+      "pin2_0f",
+      "pin3_0f",
+      "pin4_0f",
+      "pin1_0b",
+      "pin2_0b",
+      "pin3_0b",
+      "pin4_0b"
+     ],
+     "on": "k0f",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "左側の脚を通す（外側の3組）",
+   "note": "円板、間隔管、組んだ脚、次の円板の順。\nピンは円板の穴に接着。\nとなりの円板は45度ずつ先へ回して接着。\n1組ごとに、軸が1回転するか確かめる。",
+   "moves": [
+    {
+     "add": "disc2e",
+     "on": "journal_l1",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf10",
+      "spacer_lb10"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "crank_pin2",
+     "on": "disc2e",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc2",
+     "on": "crank_pin2",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf11",
+      "spacer_lb11"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "crank_pin1",
+     "on": "disc2",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc1",
+     "on": "crank_pin1",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf12",
+      "spacer_lb12"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "crank_pin0",
+     "on": "disc1",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "disc0",
+     "on": "crank_pin0",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": [
+      "spacer_lf13",
+      "spacer_lb13"
+     ],
+     "on": "rail_lf",
+     "from": "-x"
+    },
+    {
+     "add": "journal_end_l",
+     "on": "disc0",
+     "from": "-x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "rib_l2",
+     "on": "journal_end_l",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "背骨を上からはめる",
+   "note": "6枚のあばら板の切り欠きに、同時に押しこむ。\nまっすぐ立っているのを見てから接着。",
+   "moves": [
+    {
+     "add": "spine",
+     "on": "rib_r0",
+     "from": "+z",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "tail",
+     "on": "spine",
+     "from": "-x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "時計を取り付ける",
+   "note": "後ろから入れ、2枚のかさ歯車をかみ合わせる。\n短い柱を背骨の穴に差す。\n板の足は、あばら板の内側に接着。",
+   "moves": [
+    {
+     "add": "tower_in",
+     "on": "spine",
+     "from": "+y",
+     "by": "press",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "胴の軸を前から通す",
+   "note": "軸を背骨、時計の板、大きな歯車、つめ車に通す。\n接着するのは、つめ車と胴とハンドルだけ。\n大きな歯車は軸の上で回ること。",
+   "moves": [
+    {
+     "add": "arbor1",
+     "on": "spine",
+     "from": "-y"
+    },
+    {
+     "add": "drum_",
+     "on": "arbor1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "winder",
+     "on": "arbor1",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "首を付ける",
+   "note": "小さいクランクと棒を軸の端へ。\n首の軸をあばら板に接着し、首を通す。\n棒の上の端と首をピンでつなぐ。",
+   "moves": [
+    {
+     "add": "nod_crank",
+     "on": "journal_end_r",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "nod_pin",
+     "on": "nod_crank",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "neck_shaft",
+     "on": "rib_r2",
+     "from": "+x",
+     "by": "press",
+     "glue": true
+    },
+    {
+     "add": "nod_rod",
+     "on": "nod_pin",
+     "from": "+x"
+    },
+    {
+     "add": "eye0",
+     "on": "neck",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "eye1",
+     "on": "neck",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "neck",
+     "on": "neck_shaft",
+     "from": "+x"
+    },
+    {
+     "add": "nod_pin2",
+     "on": "neck",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "おもりをつるす",
+   "note": "糸の端を胴に結び、もう一方をおもりの輪に結ぶ。\n糸の長さは、おもりがいちばん下で床から 15 mm 上に止まるように。\nおもりは約1.1 kg。足や指の上に落とさないこと。",
+   "moves": [
+    {
+     "add": "weight",
+     "on": "spine",
+     "from": "-z"
+    },
+    {
+     "add": "cord",
+     "on": "weight",
+     "from": "-y"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "pin1_0f",
+  "pin2_0f",
+  "pin4_0f",
+  "pin3_0f",
+  "pin1_0b",
+  "pin2_0b",
+  "pin4_0b",
+  "pin3_0b",
+  "pin1_1f",
+  "pin2_1f",
+  "pin4_1f",
+  "pin3_1f",
+  "pin1_1b",
+  "pin2_1b",
+  "pin4_1b",
+  "pin3_1b",
+  "pin1_2f",
+  "pin2_2f",
+  "pin4_2f",
+  "pin3_2f",
+  "pin1_2b",
+  "pin2_2b",
+  "pin4_2b",
+  "pin3_2b",
+  "pin1_3f",
+  "pin2_3f",
+  "pin4_3f",
+  "pin3_3f",
+  "pin1_3b",
+  "pin2_3b",
+  "pin4_3b",
+  "pin3_3b",
+  "pin1_4f",
+  "pin2_4f",
+  "pin4_4f",
+  "pin3_4f",
+  "pin1_4b",
+  "pin2_4b",
+  "pin4_4b",
+  "pin3_4b",
+  "pin1_5f",
+  "pin2_5f",
+  "pin4_5f",
+  "pin3_5f",
+  "pin1_5b",
+  "pin2_5b",
+  "pin4_5b",
+  "pin3_5b",
+  "pin1_6f",
+  "pin2_6f",
+  "pin4_6f",
+  "pin3_6f",
+  "pin1_6b",
+  "pin2_6b",
+  "pin4_6b",
+  "pin3_6b",
+  "pin1_7f",
+  "pin2_7f",
+  "pin4_7f",
+  "pin3_7f",
+  "pin1_7b",
+  "pin2_7b",
+  "pin4_7b",
+  "pin3_7b",
+  "pin1_8f",
+  "pin2_8f",
+  "pin4_8f",
+  "pin3_8f",
+  "pin1_8b",
+  "pin2_8b",
+  "pin4_8b",
+  "pin3_8b",
+  "pin1_9f",
+  "pin2_9f",
+  "pin4_9f",
+  "pin3_9f",
+  "pin1_9b",
+  "pin2_9b",
+  "pin4_9b",
+  "pin3_9b",
+  "pin1_10f",
+  "pin2_10f",
+  "pin4_10f",
+  "pin3_10f",
+  "pin1_10b",
+  "pin2_10b",
+  "pin4_10b",
+  "pin3_10b",
+  "pin1_11f",
+  "pin2_11f",
+  "pin4_11f",
+  "pin3_11f",
+  "pin1_11b",
+  "pin2_11b",
+  "pin4_11b",
+  "pin3_11b",
+  "bevel_crank",
+  "pinion24",
+  "pinion30",
+  "bevel_small",
+  "pinion18",
+  "cord"
+ ]
+}

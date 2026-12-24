@@ -1,0 +1,19 @@
+partdown 2
+part "小さい歯車" {
+  material "PLA"
+  made by print(walls: 4, infill: 40)
+  color "#c9a24b"
+  param teeth: count = 18 in 12..60 "歯の数"
+  param m: length = 1.5 "モジュール"
+  param width: length = 7 in 5..10 "歯幅"
+  sketch gear_plan on yz(16.5) { teeth_line = round(gear(teeth, module: m, backlash: 0.2, turn: 0 deg), 0.2) }
+  wheel = extrude(gear_plan, width)
+  // Shallow dish round the hub.
+  sketch dish_plan on wheel.end { dish = circle(r: 10) - circle(r: 7) }
+  dish = cut(dish_plan, depth: 1.2)
+  // D-shaped bore, same fit as the eccentrics.
+  sketch bore_plan on yz(16) { bore = circle(d: 8.2) & rect(20, 20, center: [0, 3.1 - 10]) }
+  bore = cut(bore_plan)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(wheel.start, at: [6, 0])
+}

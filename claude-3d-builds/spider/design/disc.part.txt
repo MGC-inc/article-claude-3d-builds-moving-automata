@@ -1,0 +1,10 @@
+partdown 2
+part "銅のブレーキ円板" {
+  material "Copper" (density: 0.00896 g/mm3)
+  made by laser
+  color "#b8693d"
+  // Turns between two magnets. The currents that they stir up in the copper hold the speed down.
+  sketch plan on xy { outline = circle(d: 30) - circle(d: 5) }
+  plate = extrude(plan, 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

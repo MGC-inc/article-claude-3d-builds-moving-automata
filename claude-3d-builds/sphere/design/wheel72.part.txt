@@ -1,0 +1,15 @@
+partdown 2
+part "大きな歯車（72枚）" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param teeth: count = 72 "歯の数"
+  sketch plan on xy {
+    teeth_line = round(gear(72, module: 1, backlash: 0.25), 0.2)
+    spoke = stroke([0, 0], spline([[24.37121, 3.86002], [33.22562, 2.87765]]), width: 2.9)
+    windows = round(circle(r: 31.35) - circle(r: 18) - spin(spoke, count: 6), 1.53)
+    outline = teeth_line - windows - circle(d: 5.2) - spin(circle(d: 2, center: [10.92423, -9.83622]), count: 2)
+  }
+  plate = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

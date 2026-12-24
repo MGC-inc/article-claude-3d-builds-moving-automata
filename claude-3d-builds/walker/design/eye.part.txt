@@ -1,0 +1,10 @@
+partdown 2
+part "真ちゅうの目" {
+  material "360 brass"
+  bought
+  designation "真ちゅうの玉 直径5 mm"
+  color "#c9a24b"
+  sketch side on xz { half = path([0, -2.5], arc([0, 2.5], through: [2.5, 0])) }
+  ball_ = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

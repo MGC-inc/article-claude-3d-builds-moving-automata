@@ -1,0 +1,20 @@
+partdown 2
+part "中間のあばら板" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  // Laser cut from 4 mm birch plywood. Carries the crankshaft, the leg rods and the spine.
+  sketch plan on xy {
+    hub = circle(d: 17)
+    ends = circle(d: 13, center: [38, -7.8]) + circle(d: 13, center: [-38, -7.8])
+    arm = stroke([38, -7.8], spline([[43.5, 14], [39, 50.39194], [22, 84.65846], [3, 103.78389]]), width: 7.5)
+    strut = stroke([0, 0], spline([[14, -9], [27, -10], [38, -7.8]]), width: 8)
+    brow = stroke([-39, 47], spline([[-14, 48], [0, 50], [14, 48], [39, 47]]), width: 6.5)
+    bosses = circle(d: 10, center: [14, 48]) + circle(d: 10, center: [-14, 48])
+    cap = rect(20, 29.09533, center: [0, 111.33155], corner: 3)
+    solid = round(hub + ends + arm + mirror(arm, across: y) + strut + mirror(strut, across: y) + brow + bosses + cap, 2)
+    outline = solid - circle(d: 6.3) - circle(d: 3, center: [38, -7.8]) - circle(d: 3, center: [-38, -7.8]) - circle(d: 4, center: [14, 48]) - circle(d: 4, center: [-14, 48]) - rect(6.1, 60, center: [0, 143.33155])
+  }
+  plate = extrude(plan, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

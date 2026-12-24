@@ -1,0 +1,9 @@
+partdown 2
+part "首を動かす小さいクランク" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  sketch plan on xy { outline = circle(d: 19) - circle(d: 6) - circle(d: 3, center: [6, 0]) }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

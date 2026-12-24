@@ -1,0 +1,25 @@
+partdown 2
+part "首（左半分）" {
+  material "PLA"
+  made by print(walls: 3, infill: 20)
+  color "#5a6068"
+  param arm: length = 14 "てこの長さ"
+  shape = import("neck_shape.part")
+  // Seat for the red crown.
+  crown_seat = cut(above: xy(25.2))
+  // Eye: a small round socket.
+  sketch eye_plan on yz(-4.6) { eye = circle(d: 2.6, center: [-79.5, 22.8]) }
+  eye = cut(eye_plan, depth: 5.4)
+  half_cut = cut(above: yz)
+  // Lever that the rod pushes. Only on this half, so it prints flat.
+  sketch lever_plan on yz(-4.4) { lever = slot(from: [4, 0], to: [arm, 0], width: 8.4) }
+  lever = extrude(lever_plan, 4.4)
+  sketch key_plan on yz { keys = repeat(circle(d: 1.95), at: [[-22, 3.6], [-70, 21]]) }
+  key_holes = cut(key_plan, depth: 6, both: true)
+  sketch pivot_plan on yz { pivot = circle(d: 4.4) + circle(d: 4.4, center: [arm, 0]) }
+  pivot = cut(pivot_plan, depth: 40, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame lever_pin = place(origin: [0, arm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -40, 10], z: [1, 0, 0])
+  color eye.start "#c9a24b"
+}

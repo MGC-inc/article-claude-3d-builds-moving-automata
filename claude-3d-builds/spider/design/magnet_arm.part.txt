@@ -1,0 +1,13 @@
+partdown 2
+part "磁石の腕" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by saw then drill
+  color "#7a4e33"
+  // Reaches round the copper disc and holds the second magnet 1 mm from it. Local z is across the body.
+  sketch plan on xy { outline = circle(d: 13) + rect(7, 13, center: [-9.3, 0]) }
+  arm = extrude(plan, 6)
+  sketch foot_ on xy { s = rect(5.4, 13, center: [-10.1, 0]) }
+  foot = extrude(foot_, 14)
+  seat = hole(arm.end, at: [[0, 0]], d: 10, depth: 3.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

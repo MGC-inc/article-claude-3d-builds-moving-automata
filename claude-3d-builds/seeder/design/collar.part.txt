@@ -1,0 +1,13 @@
+partdown 2
+part "止め輪" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "セットカラー 内径{b} 外径{d} 幅8"
+  color "#8d9297"
+  param b: length = 15
+  param d: length = 25
+  sketch plan on xy { s = circle(d: d) - circle(d: b) }
+  ring_ = extrude(plan, 8)
+  soft = chamfer(edges(ring_.end, ring_.sides), 0.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

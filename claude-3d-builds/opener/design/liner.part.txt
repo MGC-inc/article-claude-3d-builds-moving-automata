@@ -1,0 +1,10 @@
+partdown 2
+part "すべり止め（かべ）" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  made by print
+  color "#3a4044"
+  // Soft lining of the nest: the bottle is pressed against it.
+  sketch plan on xy(17.2) { s = (circle(r: 37.1) - circle(r: 34.05)) & polygon([[4, 0], [4, 80], [-80, 80], [-80, -40], [-34, -40], [0, 0]]) }
+  wall = extrude(plan, 82)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

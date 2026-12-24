@@ -1,0 +1,10 @@
+partdown 2
+part "タッピンねじ" {
+  material "304 stainless"
+  bought
+  designation "タッピンねじ 3 × 10 mm"
+  color "#b4bac0"
+  sketch side on xz { s = path([0, -7], line([1.25, -6]), line([1.25, 0]), line([2.9, 0]), arc([0, 1.8], through: [2.2, 1.3])) }
+  screw = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

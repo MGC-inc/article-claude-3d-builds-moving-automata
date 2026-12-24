@@ -1,0 +1,9 @@
+partdown 2
+part "すべり止め（底）" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  made by print
+  color "#3a4044"
+  sketch plan on xy(14) { s = circle(r: 37.2) }
+  pad = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "止めるための円板" {
+  material "PLA"
+  made by print
+  color "#d9483b"
+  // Twelve notches, one for every 30 degrees.
+  param r: length = 46
+  param b: length = 25
+  sketch plan on xy { s = circle(r: r) - circle(d: b) - spin(rect(14, 8.4, center: [r, 0]), count: 12) }
+  body = extrude(plan, 5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

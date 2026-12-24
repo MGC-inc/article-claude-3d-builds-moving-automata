@@ -1,0 +1,14 @@
+partdown 2
+part "ピン" {
+  material "PLA"
+  made by print(walls: 4, infill: 100)
+  color "#c9a24b"
+  param length: length = 50 in 10..80 "長さ"
+  // Along +z, starting at the origin. A flat lets it print lying down.
+  sketch rod_plan on xy { rod = circle(d: 4) }
+  rod = extrude(rod_plan, length)
+  tips = chamfer(edges(rod.start + rod.end, rod.sides), 0.4)
+  flat = cut(below: xz(-1.6))
+  frame end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 1.6, length / 2], z: [0, 1, 0])
+}

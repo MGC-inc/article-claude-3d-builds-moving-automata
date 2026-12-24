@@ -1,0 +1,14 @@
+partdown 2
+part "真ちゅうの柱" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  param gap: length = 20 "板と板のあいだ"
+  param end: length = 4 "手前の板に入る長さ"
+  param far: length = 4 "奥の板に入る長さ"
+  sketch side on xz {
+    half = path([0, -end], line([2, -end]), line([2, 0]), line([3.6, 0]), line([3.6, 1.5]), arc([3.6, gap - 1.5], through: [2.3, gap / 2]), line([3.6, gap]), line([2, gap]), line([2, gap + far]), line([0, gap + far]))
+  }
+  pillar = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

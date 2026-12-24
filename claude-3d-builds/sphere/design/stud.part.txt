@@ -1,0 +1,12 @@
+partdown 2
+part "つり合いのおもり" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  param h: length = 5 "おもりの厚さ"
+  param lift: length = 1 "輪からの高さ"
+  param r: length = 4.6 "半径"
+  sketch side on xz { half = polygon([[0, -2], [1, -2], [1, 2], [1.8, 2], [1.8, lift + 2], [r - 0.3, lift + 2], [r, lift + 2.4], [r, lift + h + 1.6], [r - 0.4, lift + h + 2], [0, lift + h + 2]]) }
+  stud = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

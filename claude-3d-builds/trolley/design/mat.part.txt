@@ -1,0 +1,12 @@
+partdown 2
+part "すべり止めマット" {
+  material "EPDM rubber" (density: 0.0012 g/mm3)
+  bought
+  designation "ゴムマット 3 mm、切って使う"
+  color "#4b5257"
+  sketch plan on xy { s = rect(696.0, 340.0, center: [408.0, 0], corner: 10) }
+  sheet = extrude(plan, 3)
+  sketch lines_ on xy(3) { s = repeat(slot(from: [90.0, 0], to: [726.0, 0], width: 5), at: [[0, -150], [0, -130], [0, -110], [0, -90], [0, -70], [0, -50], [0, -30], [0, -10], [0, 10], [0, 30], [0, 50], [0, 70], [0, 90], [0, 110], [0, 130], [0, 150]]) }
+  grooves = cut(lines_, depth: 1.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

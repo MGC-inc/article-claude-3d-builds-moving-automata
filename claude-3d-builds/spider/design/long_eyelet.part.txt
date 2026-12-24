@@ -1,0 +1,12 @@
+partdown 2
+part "長い軸受け" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  param d: length = 7 "外径"
+  param b: length = 4.1 "内径"
+  param l: length = 7 "長さ"
+  sketch plan on xy { t = circle(d: d) - circle(d: b) }
+  tube_ = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

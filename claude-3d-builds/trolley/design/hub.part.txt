@@ -1,0 +1,14 @@
+partdown 2
+part "車輪の芯" {
+  material "PA12" (density: 0.00101 g/mm3)
+  bought
+  designation "ウレタン車輪 100 × 32 mm の芯"
+  color "#e9ecee"
+  sketch rim_ on xy(-14) { s = circle(r: 40) - circle(r: 34) }
+  rim = extrude(rim_, 28)
+  sketch web_ on xy(-3) { s = circle(r: 35) - circle(d: 8) - spin(circle(d: 14, center: [23, 0]), count: 6) }
+  web = extrude(web_, 6)
+  sketch boss_ on xy(-17) { s = circle(d: 20) - circle(d: 8) }
+  boss = extrude(boss_, 34)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

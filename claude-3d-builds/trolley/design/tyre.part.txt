@@ -1,0 +1,10 @@
+partdown 2
+part "車輪のゴム" {
+  material "Polyurethane" (density: 0.0012 g/mm3)
+  bought
+  designation "ウレタン車輪 100 × 32 mm"
+  color "#8d959b"
+  sketch side on xz { s = path([40, -14], line([46, -15]), arc([50, -10], through: [49, -13.6]), line([50, 10]), arc([46, 15], through: [49, 13.6]), line([40, 14])) }
+  tyre = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

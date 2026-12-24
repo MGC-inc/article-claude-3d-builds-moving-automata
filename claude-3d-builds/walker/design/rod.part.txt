@@ -1,0 +1,13 @@
+partdown 2
+part "丸棒" {
+  material "1018 steel"
+  bought
+  designation "鋼の丸棒 直径{d} × {l} mm"
+  color "#a9adb3"
+  param d: length = 6
+  param l: length = 100
+  sketch plan on xy { rod = circle(d: d) }
+  rod = extrude(plan, l)
+  soft = chamfer(edges(rod.start + rod.end, rod.sides), 0.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

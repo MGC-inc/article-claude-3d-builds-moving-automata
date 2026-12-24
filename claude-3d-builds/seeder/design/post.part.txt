@@ -1,0 +1,14 @@
+partdown 2
+part "カバーの支柱" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "六角スペーサー M4 × 21 mm"
+  color "#8d9297"
+  sketch plan on xy { s = ngon(6, across: 8) }
+  post = extrude(plan, 21.5)
+  sketch h_ on xy(24) { s = circle(d: 8) }
+  head = extrude(h_, 2)
+  sketch s_ on xy(21.4) { s = circle(d: 4) }
+  screw = extrude(s_, 2.7)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

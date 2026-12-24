@@ -1,0 +1,9 @@
+partdown 2
+part "車輪の軸" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  sketch side on xz { half = polygon([[0, 0], [1.5, 0], [1.5, 14.1], [3.2, 14.1], [2.6, 15.1], [0, 15.1]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

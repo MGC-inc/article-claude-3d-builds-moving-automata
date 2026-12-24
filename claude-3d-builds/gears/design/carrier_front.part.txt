@@ -1,0 +1,10 @@
+partdown 2
+part "うで（まえ）" {
+  material "PLA"
+  made by print
+  color "#d9483b"
+  sketch plan on xy(26) { s = round(circle(r: 38) + spin(slot(from: [0, 0], to: [0, 60.0], width: 24), count: 3), 10) - circle(r: 27) - spin(circle(d: 8, center: [0, 60.0]), count: 3) - circle(d: 6, center: [0, 43]) }
+  plate = extrude(plan, 5)
+  soft = chamfer(edges(plate.end, plate.sides), 0.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "口金" {
+  material "S45C steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 345 MPa)
+  made by machine then drill then grind
+  color "#b4bac1"
+  // The back lies on x = 0, the gripping face at x = thick. Both jaws use the same part.
+  param width: length = 60 in 50..80 "幅"
+  param height: length = 36 "高さ"
+  param thick: length = 8 in 6..12 "厚さ"
+  sketch face_plan on yz { face = rect(width, height, center: [0, height / 2]) }
+  plate = extrude(face_plan, thick)
+  screws = hole(plate.end, at: [[-20, 11], [20, 11]], d: 5.5, countersink_d: 11)
+  // V grooves hold round bar, lying or standing.
+  sketch level_v on xz { v = polygon([[thick + 1, 22], [thick + 1, 28], [thick - 2, 25]]) }
+  v_level = cut(level_v)
+  sketch upright_v on xy { v = polygon([[thick + 1, -3], [thick + 1, 3], [thick - 2, 0]]) }
+  v_upright = cut(upright_v)
+  broken_edges = chamfer(edges(plate.end, plate.side(top)), 0.6)
+  frame back = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame holes = axis(screws, at: plate.end)
+}

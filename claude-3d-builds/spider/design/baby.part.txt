@@ -1,0 +1,14 @@
+partdown 2
+part "小さな子ども" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by turn
+  color "#e8d3ab"
+  // A ball with two sockets for its eyes and one for its rod.
+  sketch side on xz { half = path([0, -6.8], arc([0, 6.8], through: [6.8, 0])) }
+  ball = revolve(side, axis: y)
+  sketch socket on xy(-6.8) { b = circle(d: 3, center: [-0.65, 0]) }
+  socket_cut = cut(socket, depth: 8, both: true)
+  sketch sockets on xz(10) { e = circle(d: 3.5, center: [2.8, 1.6]) + circle(d: 3.5, center: [-2.8, 1.6]) }
+  sockets_cut = cut(sockets, depth: 11.8, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

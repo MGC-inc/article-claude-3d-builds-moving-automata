@@ -1,0 +1,14 @@
+partdown 2
+part "持ち手の横パイプ" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by saw then weld then coat
+  color "#2f5d46"
+  param l: length = 200
+  sketch plan on xy { s = circle(d: 20) - circle(d: 17) }
+  pipe = extrude(plan, l)
+  sketch c0 on place(origin: [0, 0, 0], z: [-0.57947, -0.78808, -0.20771], x: [0, -0.20771, 0.78808]) { s = circle(d: 25.1) }
+  cope0 = cut(c0, depth: 90, both: true)
+  sketch c1 on place(origin: [0, 0, l], z: [-0.57947, -0.78808, 0.20771], x: [0, 0.20771, 0.78808]) { s = circle(d: 25.1) }
+  cope1 = cut(c1, depth: 90, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

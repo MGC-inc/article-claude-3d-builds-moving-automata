@@ -1,0 +1,22 @@
+partdown 2
+part "首のロッド" {
+  material "PLA"
+  made by print(walls: 4, infill: 60)
+  color "#c9a24b"
+  param length: length = 116.9 in 100..130 "中心から中心まで"
+  sketch rod_plan on yz(0.3) {
+    ring = circle(r: 13.4)
+    stem = polygon([[8, -5], [30, -2.6], [length, -2.6], [length, 2.6], [30, 2.6], [8, 5]])
+    eye = circle(r: 4.2, center: [length, 0])
+    hole = circle(r: 10.25)
+    rod = round(ring + stem + eye, 3) - hole
+  }
+  rod = extrude(rod_plan, 4.7)
+  soft = chamfer(edges(rod.end), 0.5)
+  sketch peg_plan on yz(0.3) { peg = circle(d: 4, center: [length, 0]) }
+  peg = extrude(peg_plan, 4.4, down: true)
+  peg_tip = chamfer(edges(peg.end, peg.sides), 0.5)
+  frame big = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame small = place(origin: [0, length, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(rod.end, at: [0, 0])
+}

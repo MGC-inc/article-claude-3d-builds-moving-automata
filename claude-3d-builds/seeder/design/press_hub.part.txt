@@ -1,0 +1,13 @@
+partdown 2
+part "後ろの車輪の芯" {
+  material "PETG"
+  made by print
+  color "#f2ead6"
+  sketch rim_ on xy(-22) { r = circle(r: 64.0) - circle(r: 59.0) }
+  rim = extrude(rim_, 44)
+  sketch web_ on xy(-3) { s = round(circle(r: 60.0) - circle(r: 54.0) + spin(rect(56, 13, center: [30, 0]), count: 5) + circle(d: 44), 5) - circle(d: 12.3) }
+  web = extrude(web_, 6)
+  sketch hub_ on xy(-25.5) { h = circle(d: 26) - circle(d: 12.3) }
+  hub = extrude(hub_, 51)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,62 @@
+partdown 2
+part "風切羽（黒）" {
+  material "PLA"
+  made by print(walls: 3, infill: 100)
+  color "#5a6068"
+  // Origin: the hinge, dropped to the wing's flat underside. Glued under the white wing.
+  // Secondaries, then six long fingers at the tip.
+  sketch plan on xy {
+    f0 = slot(from: [18, -8], to: [17, 27], width: 9.4)
+    f1 = slot(from: [26, -8], to: [26, 29], width: 9.4)
+    f2 = slot(from: [34, -8], to: [35, 30], width: 9.4)
+    f3 = slot(from: [42, -8], to: [44, 30], width: 9.4)
+    f4 = slot(from: [50, -8], to: [54, 29], width: 9.4)
+    f5 = slot(from: [58, -8], to: [64, 27], width: 9.4)
+    f6 = slot(from: [66, -8], to: [75, 25], width: 9.4)
+    f7 = slot(from: [72, -9], to: [87, 23], width: 9.2, end_width: 8)
+    f8 = slot(from: [78, -10], to: [100, 20], width: 8.8, end_width: 7)
+    f9 = slot(from: [84, -12], to: [113, 15], width: 8.4, end_width: 6)
+    f10 = slot(from: [88, -14], to: [124, 8], width: 8, end_width: 5.4)
+    f11 = slot(from: [92, -17], to: [132, -1], width: 7.6, end_width: 5)
+    f12 = slot(from: [92, -20], to: [135, -10], width: 7, end_width: 4.6)
+    bone = polygon([[13.5, -16], [92, -24], [96, -14], [80, -4], [13.5, 4]], corner: 2)
+  }
+  feathers = extrude(plan, 2, down: true)
+  // Every second feather lies 0.7 lower, so the edge reads as overlapping feathers.
+  sketch low_plan on xy {
+    o1 = slot(from: [26, -8], to: [26, 29], width: 9.4)
+    o3 = slot(from: [42, -8], to: [44, 30], width: 9.4)
+    o5 = slot(from: [58, -8], to: [64, 27], width: 9.4)
+    o7 = slot(from: [72, -9], to: [87, 23], width: 9.2, end_width: 8)
+    o9 = slot(from: [84, -12], to: [113, 15], width: 8.4, end_width: 6)
+    o11 = slot(from: [92, -17], to: [132, -1], width: 7.6, end_width: 5)
+    e0 = slot(from: [18, -8], to: [17, 27], width: 9.4)
+    e2 = slot(from: [34, -8], to: [35, 30], width: 9.4)
+    e4 = slot(from: [50, -8], to: [54, 29], width: 9.4)
+    e6 = slot(from: [66, -8], to: [75, 25], width: 9.4)
+    e8 = slot(from: [78, -10], to: [100, 20], width: 8.8, end_width: 7)
+    e10 = slot(from: [88, -14], to: [124, 8], width: 8, end_width: 5.4)
+    e12 = slot(from: [92, -20], to: [135, -10], width: 7, end_width: 4.6)
+    low = o1 + o3 + o5 + o7 + o9 + o11 - (e0 + e2 + e4 + e6 + e8 + e10 + e12)
+  }
+  low_feathers = cut(low_plan, depth: 0.7)
+  // Quills.
+  sketch quill_plan on xy {
+    q0 = stroke([[17.5, 9.5], [17, 27]], width: 0.5)
+    q1 = stroke([[26, 10.5], [26, 29]], width: 0.5)
+    q2 = stroke([[34.5, 11], [35, 30]], width: 0.5)
+    q3 = stroke([[43, 11], [44, 30]], width: 0.5)
+    q4 = stroke([[52, 10.5], [54, 29]], width: 0.5)
+    q5 = stroke([[61, 9.5], [64, 27]], width: 0.5)
+    q6 = stroke([[70.5, 8.5], [75, 25]], width: 0.5)
+    q7 = stroke([[79.5, 7], [87, 23]], width: 0.5)
+    q8 = stroke([[89, 5], [100, 20]], width: 0.5)
+    q9 = stroke([[98.5, 1.5], [113, 15]], width: 0.5)
+    q10 = stroke([[106, -3], [124, 8]], width: 0.5)
+    q11 = stroke([[112, -9], [132, -1]], width: 0.5)
+    q12 = stroke([[113.5, -15], [135, -10]], width: 0.5)
+  }
+  quills = cut(quill_plan, depth: 1.1)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(feathers.end, at: [40, 0])
+}

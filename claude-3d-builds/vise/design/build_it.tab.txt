@@ -1,0 +1,331 @@
+{
+ "title": "Build it",
+ "about": "材料と、削る順番、組み立て方",
+ "show": "build",
+ "format": "2.126",
+ "buy": [
+  {
+   "name": "鋼の角材 SS400",
+   "note": "本体用 70 × 65 × 150 mm を1個、動く側のあご用 60 × 65 × 50 mm を1個",
+   "count": 2
+  },
+  {
+   "name": "鋼板 SS400 厚さ 6 mm",
+   "note": "30 × 30 mm。抜け止め板用",
+   "count": 1
+  },
+  {
+   "name": "S45C 磨き平鋼 9 × 38 mm",
+   "note": "長さ 130 mm。口金2枚分",
+   "count": 1
+  },
+  {
+   "name": "ねじゆるみ止め剤（高強度）",
+   "note": "ハンドルナットの固定用",
+   "count": 1
+  },
+  {
+   "name": "グリース・切削油"
+  }
+ ],
+ "tools": [
+  "フライス盤とバイス",
+  "エンドミル 直径 8・10・12 mm（10 mm は首下 52 mm の長いものも）",
+  "R3 のラジアスエンドミル（内側の角用）",
+  "タップ M5・M10 と下穴ドリル 4.2・8.5 mm",
+  "六角レンチ 3 mm",
+  "90° 面取りカッター"
+ ],
+ "making": [
+  {
+   "parts": [
+    "body.part"
+   ],
+   "steps": [
+    {
+     "title": "六面を直角に出す",
+     "note": "幅 {body.width as length}、高さ {body.top as length}、長さ 146 mm に。\nここの直角が、口金の平行を決めます。",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+z",
+      "-z"
+     ]
+    },
+    {
+     "title": "横に寝かせて輪郭を削る",
+     "note": "口金の座、ベッド、ねじ台を1回のつかみで。\n両側面の長い溝もこの向きで。",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "-y",
+      "+y"
+     ]
+    },
+    {
+     "title": "上から案内溝と角を削る",
+     "note": "溝幅は {body.slot_w as length}。あごの舌を合わせながら仕上げる。",
+     "by": "mill",
+     "with": "machine",
+     "from": "+z"
+    },
+    {
+     "title": "裏返して抜け止めの溝を掘る",
+     "note": "深さ 9 mm。ゴム足の座ぐりも4か所。",
+     "by": "mill",
+     "with": "machine",
+     "from": "-z"
+    },
+    {
+     "title": "両端から穴をあける",
+     "note": "ねじ台は下穴 8.5 mm。\n口金の穴は、固定あごの外側から 4.2 mm で貫通。内側からはドリルが入りません。",
+     "by": "drill",
+     "with": "machine",
+     "from": [
+      "+x",
+      "-x"
+     ]
+    },
+    {
+     "title": "M10 と M5 のタップを立てる",
+     "note": "M10 はフライス盤の主軸で案内して、まっすぐに。",
+     "by": "thread"
+    },
+    {
+     "title": "角を落として塗る",
+     "note": "さび止めの下塗りのあと、緑を吹く。\nベッドの上、案内溝、口金の座、ねじ穴は塗らない（マスキング）。\n5 mm おきの目盛りは、塗る前に彫刻刃かけがき針で。",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "jaw.part"
+   ],
+   "steps": [
+    {
+     "title": "六面を出して輪郭を削る",
+     "note": "本体と同じ幅 {jaw.width as length} に。",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "-y",
+      "+z"
+     ]
+    },
+    {
+     "title": "下から舌と押し金の入る穴を削る",
+     "note": "舌の幅は 15.9 mm。溝にすき間なく入り、手で動くまで少しずつ。\n穴は 10 mm の長いエンドミルで、浅く何度も。",
+     "by": "mill",
+     "with": "machine",
+     "from": "-z"
+    },
+    {
+     "title": "M5 の穴を4つあける",
+     "by": "drill",
+     "with": "machine"
+    },
+    {
+     "title": "タップを立てる",
+     "by": "thread"
+    },
+    {
+     "title": "本体と一緒に塗る",
+     "by": "coat",
+     "with": "spray"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "jaw_plate.part"
+   ],
+   "steps": [
+    {
+     "title": "口金を2枚そろえて削る",
+     "note": "2枚を重ねてつかみ、高さをそろえる。\nV溝は 90° カッターで深さ 2 mm。",
+     "by": "mill",
+     "with": "machine",
+     "from": [
+      "+x",
+      "+z"
+     ]
+    },
+    {
+     "title": "皿穴をあける",
+     "note": "5.5 mm の貫通穴に、90° の皿もみ。ねじの頭が面より出ないこと。",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "keeper.part"
+   ],
+   "steps": [
+    {
+     "title": "抜け止め板を削る",
+     "by": "mill",
+     "with": "machine",
+     "from": "-z"
+    },
+    {
+     "title": "皿穴を2つあける",
+     "by": "drill",
+     "with": "machine"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "口金を本体に付ける",
+   "note": "上から差し込み、座に下端を当てる。\nM5 皿ねじ2本を、短い六角レンチで内側から締める。",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": "plate_fixed",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "screws_fixed",
+     "on": "plate_fixed",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key",
+     "slide": [
+      18,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "口金を動くあごに付ける",
+   "note": "2枚の口金の上端がそろうように。",
+   "moves": [
+    {
+     "add": "plate_moving",
+     "on": "jaw",
+     "from": "-x"
+    },
+    {
+     "add": "screws_moving",
+     "on": "plate_moving",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "送りねじを本体に通す",
+   "note": "先の丸い側を内側へ。薄くグリースを塗る。",
+   "moves": [
+    {
+     "add": "lead_screw",
+     "on": "body",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "押し金を先端にはめる",
+   "note": "カチッと音がするまで押し込む。首を振れば正常。",
+   "moves": [
+    {
+     "add": "pad",
+     "on": "lead_screw",
+     "from": "+z",
+     "by": "snap",
+     "slide": [
+      -14,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "動くあごを上からかぶせる",
+   "note": "舌を案内溝へ、押し金をあごの穴へ。\n溝とベッドに薄くグリース。",
+   "moves": [
+    {
+     "add": "jaw",
+     "on": "body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "裏から抜け止め板を付ける",
+   "note": "M5 皿ねじ2本。締めたあとも、あごが手で軽く動くこと。",
+   "moves": [
+    {
+     "on": "body",
+     "up": "-z"
+    },
+    {
+     "add": "keeper",
+     "on": "jaw",
+     "from": "-z"
+    },
+    {
+     "add": "screws_keeper",
+     "on": "keeper",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "ゴム足を貼る",
+   "moves": [
+    {
+     "add": [
+      "foot_a",
+      "foot_b",
+      "foot_c",
+      "foot_d"
+     ],
+     "on": "body",
+     "from": "-z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "ハンドルを固定する",
+   "note": "油をふき取り、ゆるみ止め剤を付けてナットを奥までねじ込む。\n24時間おく。これがないと、開くときにナットだけ回ります。\n使うときは、ハンドル側を机のふちから少し出す。棒を片側へ寄せると、机に当たります。",
+   "moves": [
+    {
+     "on": "body",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "tee_nut",
+      "bar"
+     ],
+     "on": "lead_screw",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "bar"
+ ]
+}

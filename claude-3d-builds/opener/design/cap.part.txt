@@ -1,0 +1,14 @@
+partdown 2
+part "ふた" {
+  material "PP" (density: 0.000905 g/mm3)
+  bought
+  designation "30 mm のふたの例。道具の部品ではない"
+  color "#3d78c2"
+  // Stand-in. Local z = 0 is its top.
+  sketch o_ on xy(-16) { s = circle(r: 15.0) }
+  body = extrude(o_, 16)
+  soft = fillet(edges(body.end, body.sides), 1.2)
+  sketch i_ on xy(-1.8) { s = circle(r: 13.1) }
+  hollow = cut(i_, depth: 40)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

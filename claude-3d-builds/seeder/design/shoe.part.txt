@@ -1,0 +1,20 @@
+partdown 2
+part "みぞ切り" {
+  material "304 stainless"
+  made by laser then bend
+  color "#b9bdc1"
+  // Opens the furrow, and the seed falls between its two cheeks. Local z = 0 is the point of the shoe.
+  sketch side_ on xz(-13) { s = round(path([37.5, 100], spline([[50, 54], [45, 16], [26, 0]]), line([-26, 6]), line([-26, 92]), line([24, 92]), line([24.5, 100])), 3) }
+  body = extrude(side_, 26)
+  sketch taper_ on xy(-1) { s = rect(140, 60) - path([52, 0], line([22, 9]), line([-30, 9]), line([-30, -9]), line([22, -9])) }
+  taper = cut(taper_, depth: 49, both: true)
+  sketch slot_ on xy(93) { s = rect(42, 21, center: [-5, 0], corner: 2) }
+  chute = cut(slot_, depth: 40)
+  sketch slot2_ on xy(60) { s = rect(46, 13, center: [-9, 0], corner: 1) }
+  chute2 = cut(slot2_, depth: 61)
+  sketch stem_ on xz(-26.8) { s = rect(13, 82, center: [31, 109], corner: 2) }
+  stem = extrude(stem_, 53.6)
+  sketch sl_ on xz(-20) { s = slot(from: [31, 106], to: [31, 141], width: 6.6) }
+  adjust = cut(sl_, depth: 160, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

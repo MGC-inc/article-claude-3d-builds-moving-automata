@@ -1,0 +1,14 @@
+partdown 2
+part "ふたの帽子" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by turn
+  color "#7a4e33"
+  // The lid that it wears. Hollow underneath, so that it sits on the head.
+  sketch side on xz { half = path([0, 0], line([6.6, 0]), line([7.3, 0.6]), arc([0, 4.8], through: [4.9, 3.4]), line([0, 0])) }
+  cap = revolve(side, axis: y)
+  sketch knob_ on xz { half = path([0, 4.2], line([1, 4.2]), arc([0, 7.6], through: [1.8, 6.1]), line([0, 4.2])) }
+  knob = revolve(knob_, axis: y)
+  sketch hollow_ on xz { half = path([0, -10], line([6, -10]), line([6, -1]), line([5.4991, 0]), arc([0, 2.8], through: [3.6, 1.7689]), line([0, -10])) }
+  hollow = cut(hollow_, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

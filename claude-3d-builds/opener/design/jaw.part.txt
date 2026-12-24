@@ -1,0 +1,14 @@
+partdown 2
+part "つめ" {
+  material "PETG"
+  made by print
+  color "#ee6f4a"
+  // Drawn closed on a 30 mm cap. The harder the cap resists, the tighter it wedges. Local origin on the pivot, x outward.
+  sketch plan on xy(-18.6) {
+    s = round(circle(d: 11.5) + polygon([[-8.02604, 0.99438], [-14.51713, 0.6542], [-15.86242, 5.67488], [-8.42069, 8.66367], [-3.22775, 5.92709], [0, 5], [0, -5]]) + slot(from: [0, 0], to: [1.80925, 12.87348], width: 10), 0.6) - circle(r: 15.04, center: [-27.0, 0]) - repeat(circle(r: 0.7), at: [[-12.08217, 1.56793], [-12.27559, 2.86213], [-12.58107, 4.13456], [-12.99629, 5.37552]]) - circle(d: 5.2)
+  }
+  body = extrude(plan, 12.2)
+  sketch pin_ on xy(-6.4) { s = circle(d: 5, center: [1.80925, 12.87348]) }
+  pin_hole = cut(pin_, depth: 9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

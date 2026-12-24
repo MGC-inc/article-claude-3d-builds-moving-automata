@@ -1,0 +1,16 @@
+partdown 2
+part "首の形" {
+  material "PLA"
+  color "#5a6068"
+  // Shape shared by both halves of the neck and the red crown.
+  // Rings along the neck, from the ball to the tip of the bill, in the plane x = 0.
+  let cy = [0, -8, -18, -30, -43, -56, -67, -76, -85, -94, -104, -115]
+  let cz = [0, 0.4, 2.4, 6.6, 12.4, 17.6, 20.8, 21.8, 21, 19.4, 17.4, 15.2]
+  let lean = [0, 8, 16, 23, 24, 20, 12, 0, -9, -11, -11.5, -11.5]
+  let half_w = [6.4, 6.4, 5.8, 5.1, 4.6, 4.5, 5.2, 5.9, 5, 2.9, 2, 1.1]
+  let half_h = [6.6, 6.6, 6, 5.3, 4.8, 4.8, 5.9, 6.6, 5.4, 3, 2.1, 1.2]
+  let rings = plot(i, from: 0, to: 11, count: 12, at: plot(a, from: 0, to: 360, count: 17, at: [half_w[i] * cos(a * 1 deg), cy[i] + half_h[i] * sin(a * 1 deg) * sin(lean[i] * 1 deg), cz[i] + half_h[i] * sin(a * 1 deg) * cos(lean[i] * 1 deg)]))
+  neck = sew([rings])
+  sketch ball_half on xz { half = circle(r: 9.1) & rect(20, 40, center: [-10, 0]) }
+  ball = revolve(ball_half, axis: y)
+}

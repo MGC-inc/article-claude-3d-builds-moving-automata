@@ -1,0 +1,9 @@
+partdown 2
+part "アンクルの軸" {
+  material "1018 steel"
+  made by turn
+  color "#a9adb3"
+  sketch side on xz { half = polygon([[0, -4], [1.5, -4], [1.5, 15.2], [2.6, 15.2], [2.2, 16], [0, 16]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

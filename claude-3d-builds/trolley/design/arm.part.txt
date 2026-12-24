@@ -1,0 +1,16 @@
+partdown 2
+part "車輪の腕" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  made by laser then bend then weld
+  color "#34393d"
+  // Welded to the rail. The ribs keep clear of the deck when the wheels are folded.
+  sketch rib_ on xy(-42) { s = round(circle(r: 17) + polygon([[2, -16.8], [64, 10], [64, 24], [14.5, 24], [12, 11]]), 1.5) - circle(d: 28) }
+  rib_a = extrude(rib_, 6)
+  sketch rib2_ on xy(36) { s = round(circle(r: 17) + polygon([[2, -16.8], [64, 10], [64, 24], [14.5, 24], [12, 11]]), 1.5) - circle(d: 28) }
+  rib_b = extrude(rib2_, 6)
+  sketch plate_ on xy(-42) { s = rect(49.5, 5, center: [39.25, 21.5]) }
+  plate = extrude(plate_, 84)
+  sketch lug_ on xy(-36) { s = polygon([[0, -16.8], [-17.9, -9.6], [-17.9, -4], [-10, 0], [0, 0]]) - circle(d: 28) }
+  stop_lug = extrude(lug_, 72)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

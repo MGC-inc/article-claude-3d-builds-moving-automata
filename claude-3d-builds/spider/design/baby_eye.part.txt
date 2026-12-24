@@ -1,0 +1,10 @@
+partdown 2
+part "子どもの目" {
+  material "Black glass" (density: 0.0025 g/mm3)
+  bought
+  designation "黒いガラスのボタン 直径3.4 mm"
+  color "#17120f"
+  sketch side on xz { half = path([0, -1.7], arc([0, 1.7], through: [1.7, 0])) }
+  ball = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

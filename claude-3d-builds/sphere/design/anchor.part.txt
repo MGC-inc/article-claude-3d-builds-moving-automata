@@ -1,0 +1,17 @@
+partdown 2
+part "アンクル" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  // Pallets with locking faces on arcs about their own arbor, and sloping ends that push the pendulum. Drawn about that arbor.
+  sketch plan on xy {
+    left_ = path([-19.57718, -21.93438], line([-16.40766, -21.19079]), arc([-22.0869, -15.17991], through: [-19.48052, -18.40571]), line([-24.22963, -16.65256]), arc([-19.57718, -21.93438], through: [-22.06204, -19.4332]))
+    right_ = path([17.84589, -19.99463], line([17.99943, -23.24658]), arc([24.22963, -16.65256], through: [21.37039, -20.19132]), line([22.0869, -15.17991]), arc([17.84589, -19.99463], through: [20.111, -17.71464]))
+    arms = stroke([-22.87696, -16.31798], spline([[-11, -2.5], [0, 1.5], [11, -2.5], [22.87696, -16.31798]]), width: 4)
+    outline = left_ + right_ + round(arms + circle(d: 11), 1) - circle(d: 3.1)
+  }
+  plate = extrude(plan, 3)
+  sketch hub_ on xy(2.5) { hub = circle(d: 9) - circle(d: 3.1) }
+  hub = extrude(hub_, 5.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

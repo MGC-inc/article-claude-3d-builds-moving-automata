@@ -1,0 +1,11 @@
+partdown 2
+part "座金" {
+  material "304 stainless"
+  bought
+  designation "座金 内径8 厚さ {t} mm"
+  color "#b4bac0"
+  param t: length = 0.9
+  sketch plan on xy { s = circle(d: 14) - circle(d: 8.1) }
+  ring_ = extrude(plan, t)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

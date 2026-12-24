@@ -1,0 +1,11 @@
+partdown 2
+part "レールの軸受け" {
+  material "PA12"
+  made by print
+  color "#c9cdd0"
+  // Holds the turning rail to the side of the deck. Local x is outward, y down, z along the rail.
+  sketch plan on xy(-13) { s = round(circle(r: 21) + rect(24, 19.6, center: [-6, 0]), 3) & rect(80, 80, center: [22, 0]) - circle(d: 28.3) }
+  body = extrude(plan, 26)
+  soft = chamfer(edges(body.start, body.sides) + edges(body.end, body.sides), 0.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

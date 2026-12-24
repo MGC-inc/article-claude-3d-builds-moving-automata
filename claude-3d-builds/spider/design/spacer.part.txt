@@ -1,0 +1,13 @@
+partdown 2
+part "間の輪" {
+  material "360 brass" (density: 0.0085 g/mm3)
+  bought
+  designation "真ちゅうの間の輪 内径{b} × 外径{d} × 長さ{l} mm"
+  color "#c9a24b"
+  param d: length = 6 "外径"
+  param b: length = 3.1 "内径"
+  param l: length = 4.8 "長さ"
+  sketch plan on xy { t = circle(d: d) - circle(d: b) }
+  tube_ = extrude(plan, l)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

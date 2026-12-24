@@ -1,0 +1,9 @@
+partdown 2
+part "中の歯車の軸" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  made by turn
+  color "#b9bdc1"
+  sketch side on xz { s = polygon([[0, 0], [6, 0], [6, 4], [9, 4], [9, 6], [6, 6], [6, 23.6], [0, 23.6]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

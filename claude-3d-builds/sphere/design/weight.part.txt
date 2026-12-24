@@ -1,0 +1,13 @@
+partdown 2
+part "真ちゅうのおもり" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  // Local z points down.
+  sketch side on xz { half = path([0, -26], line([17, -26]), arc([22.0, -21], center: [17, -21], way: ccw), line([22.0, 24]), line([20, 26]), line([0, 26])) }
+  body = revolve(side, axis: y)
+  sketch grooves on xz { g = rect(1.4, 1.2, center: [22.0, -16]) + rect(1.4, 1.2, center: [22.0, -13]) + rect(1.4, 1.2, center: [22.0, 18]) }
+  grooves_ = cut(grooves, axis: y)
+  eye_ = tube(along: [[-3, 0, -25], [-3, 0, -31], [3, 0, -31], [3, 0, -25]], d: 1.8, bend: 2.9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

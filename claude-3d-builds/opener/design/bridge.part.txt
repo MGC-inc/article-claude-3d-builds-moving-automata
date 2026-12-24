@@ -1,0 +1,14 @@
+partdown 2
+part "支柱の上のつなぎ" {
+  material "PETG"
+  made by print
+  color "#efebe3"
+  sketch plan on xy { s = slot(from: [0, -30.0], to: [0, 30.0], width: 26) }
+  body = extrude(plan, 16)
+  sketch h_ on xy { s = circle(d: 10.1, center: [0, 30.0]) + circle(d: 10.1, center: [0, -30.0]) }
+  holes_ = cut(h_, depth: 23, both: true)
+  soft = fillet(edges(body.end, body.sides), 4)
+  sketch m_ on xy { s = circle(d: 10.1) }
+  magnet_hole = cut(m_, depth: 6.2, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

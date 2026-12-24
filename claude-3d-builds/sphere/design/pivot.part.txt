@@ -1,0 +1,17 @@
+partdown 2
+part "輪の軸" {
+  material "360 brass"
+  made by machine
+  color "#c9a24b"
+  param l: length = 24 "輪からの長さ"
+  // Local z points away from the middle. The fork holds the edge of the ring's plate.
+  sketch fork_plan on xz { fork = rect(8, 8.1, center: [0, 0.05], corner: 1.5) }
+  fork = extrude(fork_plan, 6.6, both: true)
+  sketch slot_plan on xz { slot = rect(20, 20, center: [0, -7.45]) }
+  slot = cut(slot_plan, depth: 4.04, both: true)
+  sketch eye_plan on xz { eye_ = circle(d: 2.6) }
+  eye_cut = cut(eye_plan, both: true)
+  sketch shaft_plan on xy(3.4) { shaft = circle(d: 4) }
+  shaft = extrude(shaft_plan, l - 3.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

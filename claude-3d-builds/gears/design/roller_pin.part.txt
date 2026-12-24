@@ -1,0 +1,12 @@
+partdown 2
+part "コロの軸" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "段付きボルト 軸径5 × 28 mm、M5"
+  color "#b4bac0"
+  sketch side on xz { s = polygon([[0, -14], [2.5, -14], [2.5, 0], [3.6, 0], [3.6, 10], [2.5, 10], [2.5, 27.7], [5, 27.7], [5, 30.5], [0, 30.5]]) }
+  pin = revolve(side, axis: y)
+  sketch n_ on xy(-12.2) { s = ngon(6, across: 8) }
+  nut = extrude(n_, 4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

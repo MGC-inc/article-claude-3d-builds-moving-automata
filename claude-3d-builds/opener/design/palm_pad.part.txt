@@ -1,0 +1,9 @@
+partdown 2
+part "手のひらのパッド" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  made by print
+  color "#3a4044"
+  sketch side on xz { s = path([28.1, 9], line([30.6, 9]), arc([30.6, 17], through: [31.6, 13]), line([28.1, 17])) }
+  ring_ = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

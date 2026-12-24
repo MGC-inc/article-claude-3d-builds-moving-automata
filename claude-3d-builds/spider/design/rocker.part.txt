@@ -1,0 +1,15 @@
+partdown 2
+part "脚を支える棒" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param l: length = 68.3 "穴から穴まで"
+  param dz: length = 4 "脚とのずれ"
+  sketch plan on xy {
+    waist = path([0, -3.4], arc([l, -3.4], through: [l / 2, -2.2]), line([l, 3.4]), arc([0, 3.4], through: [l / 2, 2.2]))
+    outline = round(waist + circle(d: 10) + circle(d: 10, center: [l, 0]), 2) - circle(d: 3.1) - circle(d: 3.1, center: [l, 0])
+  }
+  plate = extrude(plan, 3)
+  frame tip = place(origin: [l, 0, dz], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

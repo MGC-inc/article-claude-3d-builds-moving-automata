@@ -1,0 +1,72 @@
+partdown 2
+part "胴体（右半分）" {
+  material "PLA"
+  made by print(walls: 3, infill: 10, supports: false)
+  color "#f0ebdf"
+  // Origin: middle of the body, 172 above the desk. The bird flies toward -y.
+  // Nine rings, 15 apart, from the throat to the tail.
+  param width: ratio = 1 in 0.9..1.2 "太さ"
+  let ys = [-46, -31, -16, -1, 14, 29, 44, 59, 74]
+  let half_w = [13, 18.4, 22, 23, 22, 18.6, 13.4, 7.8, 3.2]
+  let mid_z = [1.6, 1, 0, 0, 1, 3, 5.4, 7.4, 8.6]
+  let up = [11.6, 16.5, 20.3, 21, 19, 15, 10, 5.8, 2.6]
+  let down = [11.6, 18.2, 23, 25, 24, 20.5, 14.4, 8, 3]
+  let rings = plot(i, from: 0, to: 8, count: 9, at: plot(a, from: 0, to: 360, count: 25, at: [width * half_w[i] * cos(a * 1 deg), ys[i], mid_z[i] + up[i] * max(sin(a * 1 deg), 0) + down[i] * min(sin(a * 1 deg), 0)]))
+  shape = sew([rings])
+  // Throat cut square, where the ball of the neck turns.
+  throat = cut(above: xz(43.5))
+
+  // Neck rod's way in from below, and the post's hole.
+  sketch post_plan on xy(-15) { post = circle(d: 14.6) }
+  post_hole = cut(post_plan, depth: 20)
+  // Room for the wing levers and links.
+  sketch chamber_plan on xz(8) { chamber = rect(24.4, 34, center: [0, -1]) }
+  chamber = cut(chamber_plan, depth: 12.4)
+  // Way in for the hinge barrel, from the inside, as the half closes.
+  sketch barrel_way on xz { way = rect(31, 9, center: [0, 6]) }
+  barrel_slot = cut(barrel_way, depth: 28.8, both: true)
+  sketch lever_way on xz(3.9) { way = rect(10, 19.5, center: [12.5, 4]) }
+  lever_slot = cut(lever_way, depth: 7.8)
+  // Wing hinge pocket, and the wedge that the wing sweeps.
+  let h = [15.5, 6]
+  let u = 50 deg
+  let d = -27 deg
+  sketch sweep_plan on xz {
+    barrel = circle(r: 4.7, center: h)
+    wedge = polygon([[15.5, 6], [15.5 - 4 * sin(u), 6 + 4 * cos(u)], [15.5 - 4 * sin(u) + 30 * cos(u), 6 + 4 * cos(u) + 30 * sin(u)], [15.5 + 30 * cos(d) + 4 * sin(d), 6 + 30 * sin(d) - 4 * cos(d)], [15.5 + 4 * sin(d), 6 - 4 * cos(d)]])
+    pocket = barrel + wedge
+  }
+  wing_pocket = cut(sweep_plan, depth: 28.8, both: true)
+  // Hinge pin: pushed in from behind, 0.1 a side, stops at the front.
+  sketch pin_plan on xz(22) { pin = circle(d: 4.2, center: h) }
+  pin_hole = cut(pin_plan, depth: 70)
+
+  // Flange of the post, held between the two halves.
+  sketch flange_plan on xy(-17.9) { flange = rect(24.4, 17.4, corner: 2.2) }
+  flange_pocket = cut(flange_plan, depth: 3.7)
+
+  // Neck: a ball in the throat, its lever behind, and the rod from below.
+  sketch ball_half on xz(40) { half = circle(r: 9.6, center: [0, 2]) & rect(20, 40, center: [-10, 2]) }
+  ball_room = cut(ball_half, axis: y)
+  sketch lever_plan on xy(13) { lever = rect(11.4, 20, center: [0, -30]) }
+  lever_room = cut(lever_plan, depth: 50)
+  sketch pivot_plan on yz { pivot = circle(d: 4.2, center: [-40, 2]) }
+  pivot = cut(pivot_plan, depth: 26, both: true)
+
+  // Slot for the tail fan, and one for the legs. Open across the middle, so both can go in sideways.
+  sketch tail_plan on xy(9.9) { tail = rect(40, 40, center: [0, 75.3]) }
+  tail_slot = cut(tail_plan, depth: 2.4)
+  sketch legs_plan on xy(3.1) { legs = rect(12.4, 54.2, center: [0, 72.9]) }
+  legs_nest = cut(legs_plan, depth: 3.2)
+  // Right half only. The left one is its mirror image.
+  half_cut = cut(below: yz)
+  // Four stubs of 1.75 filament line the halves up while the glue sets.
+  sketch key_plan on yz { keys = repeat(circle(d: 1.95), at: [[-17.4, 13], [-14, -11], [28, 9], [28, -10]]) }
+  key_holes = cut(key_plan, depth: 10, both: true)
+
+  frame seat = place(origin: [0, 0, -18], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [15.5, 0, 6], z: [0, 1, 0], x: [1, 0, 0])
+  frame neck = place(origin: [0, -40, 2], z: [1, 0, 0], x: [0, 1, 0])
+  frame tail = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 10, 0], z: [-1, 0, 0])
+}

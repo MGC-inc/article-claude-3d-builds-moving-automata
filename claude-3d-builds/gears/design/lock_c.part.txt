@@ -1,0 +1,13 @@
+partdown 2
+part "うでを止める板" {
+  material "PLA"
+  made by print
+  color "#d9483b"
+  // Slides up and down; its tip drops into a notch and holds the disc.
+  sketch plan on xy(-16.0) { s = round(rect(8, 20, center: [0, 50.4]) + rect(12, 63.599999999999994, center: [0, 86.2]) + rect(58, 12, center: [-23.0, 118]) + rect(12, 40, center: [-46, 132.0]), 1.2) }
+  bar = extrude(plan, 5)
+  sketch k_ on xz(-152) { s = rect(28, 30, center: [-46, -1.0], corner: 4) }
+  knob = extrude(k_, 12)
+  soft = fillet(edges(knob.start, knob.sides) + edges(knob.end, knob.sides), 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

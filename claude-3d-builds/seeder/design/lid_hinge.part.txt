@@ -1,0 +1,11 @@
+partdown 2
+part "ふたのちょうつがい" {
+  material "304 stainless"
+  made by laser then bend
+  color "#b9bdc1"
+  sketch plan on xz(-24) { s = circle(d: 10) + rect(10, 8, center: [0, -4]) }
+  block = extrude(plan, 48)
+  sketch pin_ on xz(-42) { s = circle(d: 4) }
+  pin = extrude(pin_, 84)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

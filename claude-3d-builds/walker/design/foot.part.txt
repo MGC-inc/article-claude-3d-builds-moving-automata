@@ -1,0 +1,18 @@
+partdown 2
+part "足の三角の脚板" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  // Laser cut from 3 mm birch plywood.
+  // The rounded tip draws the calculated path, 4 mm above the table.
+  sketch plan on xy {
+    web = path([0, 0], arc([36.7, 0], through: [16.92585, 2.64042]), arc([-7.74659, 48.38378], through: [12.93622, 21.61761]), arc([0, 0], through: [-1.29657, 22.65551]))
+    eyes = circle(r: 5, center: [0, 0]) + circle(r: 5, center: [36.7, 0]) + circle(r: 4, center: [-7.74659, 48.38378])
+    window = round(offset(web, -5.2), 1.5)
+    outline = round(web + eyes, 2) - window
+  }
+  plate = extrude(plan, 3)
+  bores = hole(plate.top, at: [[0, 0], [36.7, 0]], d: 3.2)
+  frame p1 = place(origin: [36.7, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

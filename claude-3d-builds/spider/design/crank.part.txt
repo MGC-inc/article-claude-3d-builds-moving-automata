@@ -1,0 +1,11 @@
+partdown 2
+part "クランク" {
+  material "Black walnut" (density: 0.00061 g/mm3)
+  made by laser
+  color "#7a4e33"
+  sketch plan on xy {
+    outline = round(circle(d: 14) + stroke([0, 0], spline([[7, 1.6], [11.2, 0]]), width: 7.5) + circle(d: 9.5, center: [11.2, 0]) + stroke([0, 0], spline([[-6, -1], [-11, 1]]), width: 9) + circle(d: 13, center: [-11, 0]), 2) - circle(d: 5) - circle(d: 4, center: [11.2, 0]) - circle(d: 7, center: [-11, 0])
+  }
+  plate = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

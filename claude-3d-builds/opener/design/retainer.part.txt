@@ -1,0 +1,10 @@
+partdown 2
+part "おさえの輪" {
+  material "PETG"
+  made by print
+  color "#efebe3"
+  // Keeps the carrier in the head. Four small screws.
+  sketch plan on xy { s = circle(r: 57) - circle(r: 46.6) - repeat(circle(d: 3.4), at: [[-4.67155, 53.39604], [-41.05998, 34.45342], [-41.05998, -34.45342], [-4.67155, -53.39604]]) - polygon([[-50, 40], [-90, 40], [-90, -40], [-50, -40]]) }
+  ring_ = extrude(plan, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

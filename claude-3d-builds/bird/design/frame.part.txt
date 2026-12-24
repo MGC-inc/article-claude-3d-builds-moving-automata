@@ -1,0 +1,46 @@
+partdown 2
+part "フレーム" {
+  material "PLA"
+  made by print(walls: 4, infill: 30)
+  color "#5d7c8a"
+  // Origin: bottom of the foot, under the crank shaft. Assembly z = 8 here.
+  param gap: length = 21 in 20..26 "左右の板のあいだ"
+  param t: length = 5.5 in 4..8 "板の厚さ"
+  param shaft_d: length = 8 "軸の直径"
+  let za = 50
+  let yb = -40.5
+  let top = 100
+  let x_in = gap / 2
+
+  sketch foot_plan on xy { foot = rect(gap + 2 * t, 88, center: [0, -16]) }
+  foot = extrude(foot_plan, 5)
+
+  // One side plate: an arch below, a tapering column above.
+  sketch cheek_plan on yz(x_in) {
+    // Round over the front shaft, then one sweep up to the bridge.
+    side = path([-60, 0], line([-53, 48]), arc([-37, 62.2], radius: 13, way: cw), arc([-13, top], radius: 44, way: ccw), line([13, top]), arc([28, 0], radius: 190, way: ccw))
+    plate = round(side, 2)
+    arch = polygon([[-50, 5], [-46, 24], [-17, 42], [12, 24], [18, 5]], corner: [4, 6, 2, 6, 4])
+    slot = slot(from: [0, 66], to: [0, 84], width: 9)
+    base = rect(88, 4, center: [-16, 2])
+    cheek = plate - arch - slot + base
+  }
+  right_cheek = extrude(cheek_plan, t)
+  left_cheek = mirror(right_cheek, across: yz)
+  // The bridge ties the two plates and carries the post. Its sloped underside prints without support.
+  sketch bridge_plan on xz { bridge = polygon([[-x_in - 1, top], [x_in + 1, top], [x_in + 1, top - 11.85], [x_in, top - 10.85], [5.65, top - 6], [-5.65, top - 6], [-x_in, top - 10.85], [-x_in - 1, top - 11.85]]) }
+  bridge = extrude(bridge_plan, 24, both: true)
+
+  // Bores for both shafts: 0.2 a side.
+  sketch bore_plan on yz(-30) { bore_a = circle(d: shaft_d + 0.4, center: [0, za]) + circle(d: shaft_d + 0.4, center: [yb, za]) }
+  bores = cut(bore_plan, both: true, depth: 200)
+  sketch socket_plan on xy(top) { socket = rect(11.3, 11.3, corner: 1.5) }
+  socket = cut(socket_plan, depth: 6)
+  edge_soft = chamfer(edges(right_cheek.end, right_cheek.sides) + edges(left_cheek.right_cheek.end, left_cheek.right_cheek.sides), 0.8)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft_a = place(origin: [0, 0, za], z: [1, 0, 0], x: [0, 1, 0])
+  frame shaft_b = place(origin: [0, yb, za], z: [1, 0, 0], x: [0, 1, 0])
+  frame post_seat = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}

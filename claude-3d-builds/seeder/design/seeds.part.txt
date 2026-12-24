@@ -1,0 +1,10 @@
+partdown 2
+part "大豆（つめた種）" {
+  material "Soybean" (density: 0.00075 g/mm3)
+  bought
+  designation "大豆の種（直径 約7.5 mm）"
+  color "#e3c27a"
+  // Stand-in for a heap of loose seed: a mesh with the bumps of the outer layer.
+  heap = import("heap_dbe523.stl")
+  frame base = place(origin: [0, 0, -0.7], z: [0, 0, 1], x: [1, 0, 0])
+}

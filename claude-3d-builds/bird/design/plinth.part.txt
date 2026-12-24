@@ -1,0 +1,36 @@
+partdown 2
+part "台座" {
+  material "PLA"
+  made by print(walls: 3, infill: 100)
+  or made by machine, material "Walnut" (density: 0.00064 g/mm3)
+  color "#4f6b78"
+  param d: length = 124 in 100..150 "台座の直径"
+  param h: length = 11 in 8..20 "台座の高さ"
+  let cy = -14
+
+  // A round disc, set forward because the neck and the gears reach forward.
+  sketch disc_plan on xy { disc = circle(d: d, center: [0, cy]) }
+  disc = extrude(disc_plan, h)
+  // Undercut foot, so the disc seems to float above the desk.
+  foot_shadow = chamfer(edges(disc.bottom, disc.sides), 4)
+  top_edge = fillet(edges(disc.top, disc.sides), 2.5)
+  // Ripples on water: rings round the place where the crane stands.
+  sketch ripple_plan on disc.top {
+    ring_a = circle(r: 55, center: [0, cy]) - circle(r: 54, center: [0, cy])
+    ring_b = circle(r: 51, center: [0, cy]) - circle(r: 49.8, center: [0, cy])
+    ring_c = circle(r: 46, center: [0, cy]) - circle(r: 44.6, center: [0, cy])
+  }
+  ripples = cut(ripple_plan, depth: 0.8)
+  // The frame's foot sits 3 deep in this pocket and is glued there.
+  sketch pocket_plan on disc.top { pocket = rect(32.4, 88.4, center: [0, -16]) }
+  pocket = cut(pocket_plan, depth: 3)
+  // Rubber feet stick in these, so the stand doesn't slide when the crank is turned.
+  foot_recess = hole(disc.bottom, at: ring(center: [0, -cy], d: 96, count: 4, start: 45 deg), d: 12.6, depth: 1.5)
+  let q = 48 * cos(45 deg)
+  frame foot_a = place(origin: [q, cy + q, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_b = place(origin: [-q, cy + q, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_c = place(origin: [-q, cy - q, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_d = place(origin: [q, cy - q, 1.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, h - 3], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

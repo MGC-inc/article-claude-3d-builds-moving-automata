@@ -1,0 +1,14 @@
+partdown 2
+part "軸受け" {
+  material "S45C steel" (density: 0.00785 g/mm3)
+  bought
+  designation "フランジ付き玉軸受け 内径{b} 外径{d}"
+  color "#9aa0a6"
+  param b: length = 15
+  param d: length = 28
+  sketch side on xz { s = polygon([[b / 2, 0], [d / 2, 0], [d / 2, 4], [d / 2 + 2, 4], [d / 2 + 2, 5.5], [b / 2, 5.5]]) }
+  body = revolve(side, axis: y)
+  sketch groove_ on xz { s = rect((d - b) / 2 * 0.5, 1.6, center: [(d + b) / 4, 5.6]) }
+  groove = cut(groove_, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

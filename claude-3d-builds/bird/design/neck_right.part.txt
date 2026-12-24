@@ -1,0 +1,20 @@
+partdown 2
+part "首（右半分）" {
+  material "PLA"
+  made by print(walls: 3, infill: 20)
+  color "#5a6068"
+  shape = import("neck_shape.part")
+  // Seat for the red crown.
+  crown_seat = cut(above: xy(25.2))
+  // Eye: a small round socket.
+  sketch eye_plan on yz(10) { eye = circle(d: 2.6, center: [-79.5, 22.8]) }
+  eye = cut(eye_plan, depth: 5.4)
+  half_cut = cut(below: yz)
+  sketch key_plan on yz { keys = repeat(circle(d: 1.95), at: [[-22, 3.6], [-70, 21]]) }
+  key_holes = cut(key_plan, depth: 6, both: true)
+  sketch pivot_plan on yz { pivot = circle(d: 4.4) }
+  pivot = cut(pivot_plan, depth: 40, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -40, 10], z: [-1, 0, 0])
+  color eye.floor "#c9a24b"
+}

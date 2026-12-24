@@ -1,0 +1,14 @@
+partdown 2
+part "つまみの留め" {
+  material "PLA"
+  made by print(walls: 3, infill: 100)
+  color "#c9a24b"
+  // Glued on the end of the peg, so the knob turns but stays on.
+  sketch disc_plan on yz(20) { disc = circle(d: 12) }
+  disc = extrude(disc_plan, 3.4)
+  soft = fillet(edges(disc.end, disc.sides), 1)
+  sketch bore_plan on yz(22.2) { bore = circle(d: 7.2) }
+  bore = cut(bore_plan, depth: 10)
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(disc.end, at: [0, 0])
+}

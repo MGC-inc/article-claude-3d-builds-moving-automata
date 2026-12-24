@@ -1,0 +1,9 @@
+partdown 2
+part "クランクピン" {
+  material "360 brass"
+  made by turn
+  color "#c9a24b"
+  sketch side on xz { half = polygon([[0, 0], [2, 0], [2, 15.3], [3.2, 15.3], [2.8, 16.3], [0, 16.3]]) }
+  pin = revolve(side, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

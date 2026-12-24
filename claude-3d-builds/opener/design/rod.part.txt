@@ -1,0 +1,11 @@
+partdown 2
+part "支柱" {
+  material "304 stainless"
+  bought
+  designation "丸棒 直径10 × 315 mm"
+  color "#b4bac0"
+  sketch plan on xy { s = circle(d: 10) }
+  rod = extrude(plan, 315.0)
+  ends = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 0.8)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

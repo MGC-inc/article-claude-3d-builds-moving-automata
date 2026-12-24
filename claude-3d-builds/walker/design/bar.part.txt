@@ -1,0 +1,19 @@
+partdown 2
+part "脚の棒" {
+  material "Birch plywood" (density: 0.00068 g/mm3)
+  made by laser
+  color "#e8d3ab"
+  param l: length = 50 in 30..80 "穴から穴まで"
+  // Laser cut from 3 mm birch plywood.
+  sketch plan on xy {
+    waist = path([0, -3.2], arc([l, -3.2], through: [l / 2, -2.2]), line([l, 3.2]), arc([0, 3.2], through: [l / 2, 2.2]))
+    a = circle(d: 9.6)
+    b = circle(d: 9.6, center: [l, 0])
+    outline = round(waist + a + b, 2)
+  }
+  plate = extrude(plan, 3)
+  bores = hole(plate.top, at: [[0, 0], [l, 0]], d: 3.2)
+  frame b = place(origin: [l, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bl = place(origin: [l, 0, -3.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

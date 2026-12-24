@@ -1,0 +1,15 @@
+partdown 2
+part "自在車のフォーク" {
+  material "SS400 steel" (density: 0.00785 g/mm3)
+  bought
+  designation "自在キャスター 車輪100 mm・高さ128 mm"
+  color "#c9cdd0"
+  // Folded steel yoke. Local origin on the swivel axis, on top of the mounting plate.
+  sketch top_ on xy(-20) { s = round(circle(d: 46) + rect(40, 42, center: [-12.0, 0]), 5) }
+  top = extrude(top_, 4.6)
+  sketch leg_ on xz(-21) { s = round(polygon([[-22, -16], [22, -16], [-9.0, -80], [-39.0, -80]]) + circle(r: 15, center: [-24.0, -78]), 4) - circle(d: 8, center: [-24.0, -78]) }
+  leg_a = extrude(leg_, 3)
+  sketch leg2_ on xz(18) { s = round(polygon([[-22, -16], [22, -16], [-9.0, -80], [-39.0, -80]]) + circle(r: 15, center: [-24.0, -78]), 4) - circle(d: 8, center: [-24.0, -78]) }
+  leg_b = extrude(leg2_, 3)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,391 @@
+{
+ "title": "Try it",
+ "about": "ぜんまいを巻いて歩かせる",
+ "show": "world",
+ "format": "2.126",
+ "physics": 6,
+ "result": "simulated",
+ "place": {
+  "like": "dining_table",
+  "edge": -1700,
+  "wall": 500
+ },
+ "joints": {
+  "spring": {
+   "spring": "0.0001400 N·m/deg",
+   "rest": -240,
+   "friction": "0.002 N·m"
+  },
+  "crank": {
+   "friction": "0.002 N·m",
+   "damping": "0.0000500 N·m·s/deg"
+  },
+  "peek": {
+   "friction": "0.01 N"
+  },
+  "look": {
+   "friction": "0.0001 N·m"
+  },
+  "look_r": {
+   "friction": "0.0001 N·m"
+  },
+  "j_link": {
+   "friction": "0.00002 N·m"
+  },
+  "j_tie": {
+   "friction": "0.00002 N·m"
+  },
+  "click0": {
+   "spring": "0.00001 N·m/deg",
+   "rest": 12,
+   "friction": "0 N·m",
+   "sound": "ratchet"
+  },
+  "click1": {
+   "spring": "0.00001 N·m/deg",
+   "rest": 12,
+   "friction": "0 N·m",
+   "sound": "ratchet"
+  },
+  "j_legFR": {
+   "friction": "0.0003 N·m"
+  },
+  "j_rockFR": {
+   "friction": "0.0003 N·m"
+  },
+  "w_FR": {
+   "friction": "0.0001 N·m"
+  },
+  "fc_FR": {
+   "spring": "0.000004 N·m/deg",
+   "rest": 14,
+   "friction": "0 N·m"
+  },
+  "j_legRR": {
+   "friction": "0.0003 N·m"
+  },
+  "j_rockRR": {
+   "friction": "0.0003 N·m"
+  },
+  "w_RR": {
+   "friction": "0.0001 N·m"
+  },
+  "fc_RR": {
+   "spring": "0.000004 N·m/deg",
+   "rest": 14,
+   "friction": "0 N·m"
+  },
+  "j_legFL": {
+   "friction": "0.0003 N·m"
+  },
+  "j_rockFL": {
+   "friction": "0.0003 N·m"
+  },
+  "w_FL": {
+   "friction": "0.0001 N·m"
+  },
+  "fc_FL": {
+   "spring": "0.000004 N·m/deg",
+   "rest": 14,
+   "friction": "0 N·m"
+  },
+  "j_legRL": {
+   "friction": "0.0003 N·m"
+  },
+  "j_rockRL": {
+   "friction": "0.0003 N·m"
+  },
+  "w_RL": {
+   "friction": "0.0001 N·m"
+  },
+  "fc_RL": {
+   "spring": "0.000004 N·m/deg",
+   "rest": 14,
+   "friction": "0 N·m"
+  }
+ },
+ "design": {
+  "standIns": {
+   "mid": [],
+   "hoop_r": [],
+   "hoop_l": [],
+   "side_r": [],
+   "side_l": [],
+   "eye_kr": [],
+   "eye_mr": [],
+   "eye_ir": [],
+   "eye_br": [],
+   "eye_wr": [],
+   "eye_kl": [],
+   "eye_ml": [],
+   "eye_il": [],
+   "eye_sl": [],
+   "eye_im": [],
+   "eye_sm": [],
+   "eye_bm": [],
+   "eye_wm": [],
+   "rib0": [],
+   "rib1": [],
+   "rib2": [],
+   "rib3": [],
+   "rib4": [],
+   "rib5": [],
+   "rib6": [],
+   "shaft_k": [],
+   "crank_r": [],
+   "cpin_r": [],
+   "sp_ci_r": [],
+   "sp_co_r": [],
+   "crank_l": [],
+   "cpin_l": [],
+   "sp_ci_l": [],
+   "sp_co_l": [],
+   "k20": [],
+   "k16": [],
+   "k64": [],
+   "shaft_i": [],
+   "i40": [],
+   "i24": [],
+   "great": [],
+   "shaft_s": [],
+   "s48": [],
+   "shaft_b1": [],
+   "b16": [],
+   "b48": [],
+   "shaft_b2": [],
+   "c16": [],
+   "disc": [],
+   "magnet_in": [],
+   "magnet_out": [],
+   "magnet_arm": [],
+   "shaft_m": [],
+   "pawl_pin0": [],
+   "pawl_pin1": [],
+   "mainspring": [],
+   "post": [],
+   "m36": [],
+   "shaft_w": [],
+   "w36": [],
+   "key": [],
+   "leg_FR": [],
+   "rock_FR": [],
+   "hip_FR": [],
+   "knee_FR": [],
+   "axle_FR": [],
+   "sp_hip_FR": [],
+   "sp_knee_FR": [],
+   "sp_axle_FR": [],
+   "fpin_FR": [],
+   "sp_pawl_FR": [],
+   "leg_RR": [],
+   "rock_RR": [],
+   "hip_RR": [],
+   "knee_RR": [],
+   "axle_RR": [],
+   "sp_hip_RR": [],
+   "sp_knee_RR": [],
+   "sp_axle_RR": [],
+   "fpin_RR": [],
+   "sp_pawl_RR": [],
+   "leg_FL": [],
+   "rock_FL": [],
+   "hip_FL": [],
+   "knee_FL": [],
+   "axle_FL": [],
+   "sp_hip_FL": [],
+   "sp_knee_FL": [],
+   "sp_axle_FL": [],
+   "fpin_FL": [],
+   "sp_pawl_FL": [],
+   "leg_RL": [],
+   "rock_RL": [],
+   "hip_RL": [],
+   "knee_RL": [],
+   "axle_RL": [],
+   "sp_hip_RL": [],
+   "sp_knee_RL": [],
+   "sp_axle_RL": [],
+   "fpin_RL": [],
+   "sp_pawl_RL": [],
+   "cam": [],
+   "lifter": [],
+   "roller": [],
+   "roller_pin": [],
+   "baby": [],
+   "hat": [],
+   "baby_eye0": [],
+   "baby_eye1": [],
+   "bevel_s": [],
+   "shaft_v": [],
+   "bevel_v": [],
+   "bracket": [],
+   "halo_front": [],
+   "halo_back": [],
+   "eye_v": [],
+   "eye_lift": [],
+   "eye_top_r": [],
+   "eye_axle_r": [],
+   "eye_r": [],
+   "iris_r": [],
+   "pupil_r": [],
+   "lever_r": [],
+   "eye_top_l": [],
+   "eye_axle_l": [],
+   "eye_l": [],
+   "iris_l": [],
+   "pupil_l": [],
+   "lever_l": [],
+   "eye_crank": [],
+   "spin_v": [],
+   "spin_1": [],
+   "spin_2": [],
+   "spin_3": [],
+   "link": [],
+   "tie": []
+  }
+ },
+ "camera": {
+  "from": [
+   30,
+   16
+  ],
+  "at": [
+   0,
+   -150,
+   0
+  ],
+  "span": 620
+ },
+ "scenes": [
+  {
+   "title": "巻いて歩かせる",
+   "floor": {
+    "z": -78.66
+   },
+   "seconds": 42,
+   "expect": [
+    "design stays upright",
+    "travel of mid over 1200 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 6,
+     "drive": "turnkey",
+     "to": -1080,
+     "grip": "key",
+     "most": "30 N",
+     "steady": true,
+     "button": "ぜんまいを巻く"
+    }
+   ],
+   "camera": {
+    "from": [
+     35,
+     14
+    ],
+    "at": [
+     "mid",
+     0,
+     -20,
+     0
+    ],
+    "span": 420
+   },
+   "readouts": [
+    {
+     "name": "歩いた距離",
+     "travel": "mid"
+    },
+    {
+     "name": "クランクの回転",
+     "turns": "crank"
+    }
+   ]
+  },
+  {
+   "title": "近くで見る",
+   "floor": {
+    "z": -78.66
+   },
+   "seconds": 18,
+   "expect": [
+    "design stays upright",
+    "turns of crank over 3"
+   ],
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 4,
+     "drive": "turnkey",
+     "to": -720,
+     "grip": "key",
+     "most": "30 N",
+     "steady": true,
+     "button": "ぜんまいを巻く"
+    }
+   ],
+   "camera": {
+    "from": [
+     24,
+     12
+    ],
+    "at": [
+     "mid",
+     0,
+     -10,
+     14
+    ],
+    "span": 300
+   },
+   "readouts": [
+    {
+     "name": "歩いた距離",
+     "travel": "mid"
+    },
+    {
+     "name": "クランクの回転",
+     "turns": "crank"
+    }
+   ]
+  }
+ ],
+ "grips": {
+  "key": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    13
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "thumb": [
+    1,
+    0,
+    0
+   ]
+  },
+  "design": {
+   "kind": "wrap",
+   "at": [
+    -20,
+    10,
+    66
+   ],
+   "from": [
+    -0.75,
+    0.45,
+    0.5
+   ],
+   "thumb": [
+    0,
+    -1,
+    0
+   ]
+  }
+ }
+}
